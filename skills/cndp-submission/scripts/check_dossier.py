@@ -240,9 +240,9 @@ class Controle:
         if chemin is None:
             return 0, 0
         rel = chemin.relative_to(self.dossier).as_posix()
-        if chemin in self.envoyes:
+        if chemin in self.envoyes and rel not in self.reutilisations:
             self.anomalies.append(f"[{nom_c}] doublon : {rel} déjà dans « {self.envoyes[chemin]} »")
-        self.envoyes[chemin] = nom_c
+        self.envoyes.setdefault(chemin, nom_c)
         taille = chemin.stat().st_size
         if taille > TAILLE_MAX_PIECE:
             self.anomalies.append(f"[{nom_c}] pièce de plus de {TAILLE_MAX_PIECE // 1_000_000} Mo, non lue : {rel}")
@@ -321,7 +321,7 @@ def main() -> int:
         return 2
 
     print("\n== Résultat")
-    for x in ctl.revues_requises:
+    for x in dict.fromkeys(ctl.revues_requises):  # une seule fois par fichier, même joint à plusieurs courriels
         print(" ? REVUE : " + x)
     for x in ctl.anomalies:
         print(" - " + x)

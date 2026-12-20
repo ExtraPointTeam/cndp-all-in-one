@@ -78,6 +78,17 @@ TRACEURS = [
     ("OneSignal", r"onesignal", ["*.onesignal.com"]),
     ("Google reCAPTCHA", r"recaptcha", ["www.google.com", "www.gstatic.com", "www.recaptcha.net"]),
     ("Google Fonts", r"fonts\.googleapis\.com|fonts\.gstatic\.com", ["fonts.googleapis.com", "fonts.gstatic.com"]),
+    ("HubSpot", r"hs-scripts\.com|hubspot", ["*.hs-scripts.com", "*.hsforms.com", "*.hubspot.com", "*.hs-analytics.net"]),
+    ("Cloudflare Web Analytics", r"cloudflareinsights", ["*.cloudflareinsights.com"]),
+    ("Google Maps", r"maps\.googleapis\.com|google\.com/maps", ["maps.googleapis.com", "maps.gstatic.com", "www.google.com"]),
+    ("YouTube (intégration)", r"youtube(?:-nocookie)?\.com/(?:embed|iframe_api)", ["www.youtube.com", "www.youtube-nocookie.com", "*.ytimg.com"]),
+    ("X (Twitter) Pixel", r"static\.ads-twitter\.com|\btwq\(", ["*.ads-twitter.com", "*.twitter.com", "*.x.com"]),
+    ("Pinterest Tag", r"pintrk\(|s\.pinimg\.com/ct", ["*.pinimg.com", "*.pinterest.com"]),
+    ("Snap Pixel", r"sc-static\.net|\bsnaptr\(", ["*.sc-static.net", "*.snapchat.com"]),
+    ("Zendesk", r"zdassets\.com|zendesk", ["*.zdassets.com", "*.zendesk.com"]),
+    ("Mailchimp", r"mailchimp|chimpstatic", ["*.mailchimp.com", "*.chimpstatic.com", "*.list-manage.com"]),
+    ("Brevo (Sendinblue)", r"sendinblue|sibautomation|brevo", ["*.sendinblue.com", "*.brevo.com", "*.sibautomation.com"]),
+    ("Vercel Analytics", r"@vercel/analytics|_vercel/insights", ["vitals.vercel-insights.com"]),
 ]
 
 # Indices de catégories de données dans le code (noms de champs, API).
@@ -171,6 +182,11 @@ def date_valide(v) -> bool:
         return False
 
 
+def cite_article(base: str, numero: str) -> bool:
+    """Vrai si le fondement écrit cite l'article « numero » (et non, par exemple, 120 pour 12)."""
+    return re.search(rf"(?<!\d){numero}(?!\d)", base) is not None
+
+
 def fondement(t: dict) -> str:
     """Fondement écrit d'une dérogation ou d'une dispense, ou chaîne vide."""
     d = t.get("derogation")
@@ -190,12 +206,12 @@ def verifier_categories(nom: str, t: dict, erreurs: list, avertissements: list) 
         if c == "cnie":
             erreurs.append(f"{nom} : numéro de CNIE sans autorisation (F112 ou F113 attendu, art. 12, 1°, e)")
         elif c == "infractions":
-            if "49" not in base:
+            if not cite_article(base, "49"):
                 erreurs.append(f"{nom} : infractions : réservées aux organismes de l'art. 49 ; "
                                "à justifier par « derogation » (fondement et justification)")
-        elif c == "sante" and "22" in base:
+        elif c == "sante" and cite_article(base, "22"):
             avertissements.append(f"{nom} : santé sous déclaration (art. 22) : conditions non vérifiables par l'outil")
-        elif c in DONNEES_SENSIBLES - {"sante", "genetique"} and "12" in base:
+        elif c in DONNEES_SENSIBLES - {"sante", "genetique"} and cite_article(base, "12"):
             avertissements.append(f"{nom} : {c} : dispense d'association (art. 12, 1°, a) non vérifiable par l'outil")
         else:
             erreurs.append(f"{nom} : {c} hors autorisation (F112 ou F113 attendu, art. 12 et 21), "

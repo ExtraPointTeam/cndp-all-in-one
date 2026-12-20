@@ -6,6 +6,15 @@
 
 ## Version history
 
+### 1.2.0 — 20 December 2026
+
+- Corrections following a full code review of the scripts.
+- `check_dossier.py`: a file listed in `reutilisations` and attached to several emails is no longer reported as a duplicate; each review request is printed once.
+- `garde_nda.py`: file names such as “secretariat” or “secretaire” are no longer taken for a confidentiality marker; “secret”, “secrets” and “NDA” stay detected.
+- `garde_code.py`: a derogation citing “art. 120” or “art. 249” no longer passes for Article 12 or 49 (exact article number); 11 more trackers detected (HubSpot, Cloudflare Web Analytics, Google Maps, YouTube embed, X pixel, Pinterest, Snap, Zendesk, Mailchimp, Brevo, Vercel Analytics).
+- `nettoyer_metadonnees.py`: files are always closed after reading or writing.
+- Three new automated tests (28 in total).
+
 ### 1.1.0 — 20 December 2026
 
 - Corrections following a legal, privacy and code audit of the four skills.
@@ -34,6 +43,15 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.2.0 — 20 décembre 2026
+
+- Corrections issues d'une revue complète du code des scripts.
+- `check_dossier.py` : un fichier listé dans `reutilisations` et joint à plusieurs courriels n'est plus signalé comme doublon ; chaque demande de revue est affichée une seule fois.
+- `garde_nda.py` : les noms de fichiers comme « secretariat » ou « secretaire » ne sont plus pris pour un marqueur de confidentialité ; « secret », « secrets » et « NDA » restent détectés.
+- `garde_code.py` : une dérogation citant « art. 120 » ou « art. 249 » ne vaut plus pour l'article 12 ou 49 (numéro d'article exact) ; 11 traceurs de plus détectés (HubSpot, Cloudflare Web Analytics, Google Maps, YouTube intégré, pixel X, Pinterest, Snap, Zendesk, Mailchimp, Brevo, Vercel Analytics).
+- `nettoyer_metadonnees.py` : les fichiers sont toujours refermés après lecture ou écriture.
+- Trois nouveaux tests automatisés (28 au total).
 
 ### 1.1.0 — 20 décembre 2026
 
@@ -64,6 +82,15 @@
 
 ## Historial de versiones
 
+### 1.2.0 — 20 de diciembre de 2026
+
+- Correcciones tras una revisión completa del código de los scripts.
+- `check_dossier.py`: un archivo indicado en `reutilisations` y adjunto a varios correos ya no se señala como duplicado; cada solicitud de revisión se muestra una sola vez.
+- `garde_nda.py`: nombres de archivo como «secretariat» o «secretaire» ya no se toman por un marcador de confidencialidad; «secret», «secrets» y «NDA» siguen detectándose.
+- `garde_code.py`: una excepción que cita «art. 120» o «art. 249» ya no vale para el artículo 12 o 49 (número exacto de artículo); 11 rastreadores más detectados (HubSpot, Cloudflare Web Analytics, Google Maps, YouTube incrustado, píxel de X, Pinterest, Snap, Zendesk, Mailchimp, Brevo, Vercel Analytics).
+- `nettoyer_metadonnees.py`: los archivos se cierran siempre tras leerse o escribirse.
+- Tres nuevas pruebas automatizadas (28 en total).
+
 ### 1.1.0 — 20 de diciembre de 2026
 
 - Correcciones derivadas de una auditoría jurídica, de confidencialidad y del código de las cuatro skills.
@@ -92,6 +119,15 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.2.0 — 20 dicembre 2026
+
+- Correzioni derivate da una revisione completa del codice degli script.
+- `check_dossier.py`: un file elencato in `reutilisations` e allegato a più e-mail non viene più segnalato come duplicato; ogni richiesta di revisione è stampata una sola volta.
+- `garde_nda.py`: nomi di file come «secretariat» o «secretaire» non sono più scambiati per un indicatore di riservatezza; «secret», «secrets» e «NDA» restano rilevati.
+- `garde_code.py`: una deroga che cita «art. 120» o «art. 249» non vale più per l'articolo 12 o 49 (numero di articolo esatto); rilevati 11 tracker in più (HubSpot, Cloudflare Web Analytics, Google Maps, YouTube incorporato, pixel X, Pinterest, Snap, Zendesk, Mailchimp, Brevo, Vercel Analytics).
+- `nettoyer_metadonnees.py`: i file vengono sempre chiusi dopo lettura o scrittura.
+- Tre nuovi test automatici (28 in totale).
 
 ### 1.1.0 — 20 dicembre 2026
 
@@ -123,6 +159,15 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.2.0 — 20 دجنبر 2026
+
+- تصحيحات ناتجة عن مراجعة كاملة لشيفرة السكربتات.
+- `check_dossier.py`: لم يعد الملف المدرج في `reutilisations` والمرفق بعدة رسائل إلكترونية يُعدّ تكرارًا؛ ويُعرض كل طلب مراجعة مرة واحدة.
+- `garde_nda.py`: لم تعد أسماء ملفات مثل «secretariat» أو «secretaire» تُعدّ علامة سرّية؛ وتبقى «secret» و«secrets» و«NDA» مكتشَفة.
+- `garde_code.py`: لم يعد الاستثناء الذي يذكر «art. 120» أو «art. 249» صالحًا للمادة 12 أو 49 (رقم المادة الدقيق)؛ كما اكتُشف 11 متتبعًا إضافيًا (HubSpot وCloudflare Web Analytics وGoogle Maps وYouTube المضمّن وبكسل X وPinterest وSnap وZendesk وMailchimp وBrevo وVercel Analytics).
+- `nettoyer_metadonnees.py`: تُغلَق الملفات دائمًا بعد القراءة أو الكتابة.
+- ثلاثة اختبارات آلية جديدة (28 في المجموع).
 
 ### 1.1.0 — 20 دجنبر 2026
 

@@ -92,6 +92,14 @@ class Dossier(Base):
         self.assertIn("chaîne interdite n° 1", r.stdout)
         self.assertNotIn("SECRET-FICTIF", r.stdout)
 
+    def test_piece_reutilisee_dans_plusieurs_courriels_sans_doublon(self):
+        (self.d / "d").mkdir()
+        self.ecrire("d/a.txt", "contenu")
+        r = self.controle({"courriels": [{"pieces": ["a.txt"]}, {"pieces": ["a.txt"]}], "reutilisations": ["a.txt"]})
+        self.assertNotIn("doublon", r.stdout, r.stdout)
+        r = self.controle({"courriels": [{"pieces": ["a.txt"]}, {"pieces": ["a.txt"]}]})
+        self.assertIn("doublon", r.stdout)
+
 
 class Code(Base):
     def perimetre(self, traitements=(), **champs):
@@ -157,6 +165,23 @@ class Code(Base):
         p = self.perimetre([self.traitement(categories=["sante"], derogation=derogation)])
         self.assertEqual(self.run_script("garde_code", "verifier", "--perimetre", p).returncode, 0)
 
+    def test_derogation_cite_le_numero_exact_de_l_article(self):
+        for fondement in ("art. 120 loi 09-08", "art. 220"):
+            derogation = {"fondement": fondement, "justification": "x (fictif)"}
+            p = self.perimetre([self.traitement(categories=["sante"], derogation=derogation)])
+            r = self.run_script("garde_code", "verifier", "--perimetre", p)
+            self.assertNotIn("art. 22) : conditions", r.stdout)
+        derogation = {"fondement": "art. 249", "justification": "x (fictif)"}
+        p = self.perimetre([self.traitement(categories=["infractions"], derogation=derogation)])
+        self.assertEqual(self.run_script("garde_code", "verifier", "--perimetre", p).returncode, 1)
+
+    def test_traceurs_ajoutes_signales(self):
+        repo = self.depot('<script src="https://static.cloudflareinsights.com/beacon.min.js"></script>\n'
+                          '<script src="//js.hs-scripts.com/1.js"></script>\n', "index.html")
+        r = self.scanner(self.perimetre(), repo)
+        self.assertIn("cloudflare", r.stdout.lower(), r.stdout)
+        self.assertIn("hubspot", r.stdout.lower(), r.stdout)
+
     def test_fichier_protege_non_lu_et_signale(self):
         repo = self.depot("cin = 1\n", "prive.py")
         (repo / ".cndp-protege").write_text("prive.py\n", encoding="utf-8")
@@ -189,6 +214,14 @@ class Garde(Base):
         for donnees in ("", "{}", "[]", "42", {"tool_name": "Read"}, {"tool_name": "Read", "tool_input": "x"},
                         {"tool_name": "Read", "tool_input": {}, "cwd": str(self.d / "absent")}):
             self.assertEqual(self.appel(donnees).returncode, 2, donnees)
+
+    def test_marqueurs_sans_faux_positif_secretariat(self):
+        for nom in ("Courrier-secretariat-CNDP.pdf", "secretaire.txt", "agenda.txt"):
+            self.ecrire(nom, "x")
+            self.assertEqual(self.lire(nom).returncode, 0, nom)
+        for nom in ("secrets.json", "NDA-client.pdf"):
+            self.ecrire(nom, "x")
+            self.assertEqual(self.lire(nom).returncode, 2, nom)
 
     def test_un_fichier_imbrique_ne_masque_pas_le_parent(self):
         self.ecrire(".cndp-protege", "private.txt\n")

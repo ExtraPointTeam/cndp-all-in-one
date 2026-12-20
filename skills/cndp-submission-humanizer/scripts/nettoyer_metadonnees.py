@@ -302,7 +302,8 @@ TRACES_PDF = re.compile(rb"%[ \t]*Written by[^\r\n]*|/Producer\s*\([^)]*\)|/Crea
 
 def traces_brutes_pdf(chemin: str) -> list[str]:
     """Cherche dans les octets non compressés ce que les bibliothèques ne montrent pas."""
-    data = open(chemin, "rb").read()
+    with open(chemin, "rb") as f:
+        data = f.read()
     vues = []
     for m in TRACES_PDF.finditer(data):
         brut = m.group(0).decode("latin-1", "replace")
@@ -362,12 +363,14 @@ def effacer_commentaire_entete(chemin: str) -> None:
 
     Même longueur : les positions de la table des objets restent justes.
     """
-    data = bytearray(open(chemin, "rb").read())
+    with open(chemin, "rb") as f:
+        data = bytearray(f.read())
     debut = data[:1024]
     m = re.search(rb"%[ \t]*Written by[^\r\n]*", debut)
     if m:
         data[m.start() + 1:m.end()] = b" " * (m.end() - m.start() - 1)
-        open(chemin, "wb").write(bytes(data))
+        with open(chemin, "wb") as f:
+            f.write(bytes(data))
 
 
 # --- Images -----------------------------------------------------------------

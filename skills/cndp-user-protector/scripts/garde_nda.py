@@ -51,10 +51,10 @@ import unicodedata
 # (vie privée) : elle n'est un marqueur que dans « accord de confidentialité »
 # et ses variantes.
 MARQUEURS = re.compile(
-    r"(?<![a-z])nda|confidentiel|confidential(?!it[ey])|"
+    r"(?<![a-z])ndas?(?![a-z])|confidentiel|confidential(?!it[ey])|"
     r"(?:accord|engagement|clause|convention|contrat)[-_ .]*(?:de[-_ .]*)?confidentialite|"
     r"confidentiality[-_ .]*agreement|non[-_ .]?divulgation|non[-_ .]?disclosure|"
-    r"proprietary|(?<![a-z])secret|سري",
+    r"proprietary|(?<![a-z])secrets?(?![a-z])|سري",
     re.I,
 )
 RECHERCHE_RECURSIVE = re.compile(
