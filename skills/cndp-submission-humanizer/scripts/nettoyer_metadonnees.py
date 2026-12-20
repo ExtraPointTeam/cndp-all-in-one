@@ -7,7 +7,9 @@ Commandes :
       total d'édition, révision, dates de création et de modification, XMP,
       EXIF, commentaires, modifications suivies, manifeste de provenance.
   nettoyer --entree <fichier> --sortie <copie> [--auteur "Raison sociale"]
-      Écrit une copie sans ces métadonnées, puis l'inspecte.
+      Inspecte l'original, puis écrit une copie neuve sans ces métadonnées et la
+      contrôle. Rien n'est écrit si l'original porte un point bloquant, et un
+      fichier existant n'est jamais écrasé.
 
 Formats : .docx .xlsx .pptx (et variantes à macros), .pdf, .jpg/.jpeg, .png.
 
@@ -16,7 +18,10 @@ Ce que le script ne fait jamais :
     logiciel : il retire, il ne fabrique pas. --auteur ne fait qu'inscrire
     la raison sociale de l'entreprise comme auteur et dernier modificateur ;
   - modifier les dates du fichier sur le disque ;
-  - retirer un manifeste de provenance (C2PA) : il le signale.
+  - modifier un fichier signé ou portant un manifeste de provenance (C2PA) :
+    il refuse, car toute réécriture casserait la signature ou le lien ;
+  - retirer les données personnalisées (customXml), parfois liées à des champs :
+    il les signale.
 
 Les dates internes des archives Office sont mises à la valeur neutre
 1980-01-01 00:00 : le format ZIP n'admet pas de date vide, et cette valeur
@@ -27,8 +32,9 @@ et de modification du document, qui sont retirées.
 L'inspection affiche le nom des champs trouvés, jamais leur valeur : un nom
 d'auteur est une donnée de personne.
 
-Code de sortie : 0 = rien à signaler ; 1 = point bloquant (commentaires,
-modifications suivies, PDF protégé…) ; 2 = erreur d'utilisation.
+Codes de sortie : 0 = rien à signaler ; 1 = point bloquant (commentaires,
+modifications suivies, signature, provenance, PDF protégé…) ; 2 = impossible ;
+3 = copie écrite, mais des éléments restent à revoir à la main.
 """
 from __future__ import annotations
 
@@ -37,7 +43,9 @@ import os
 import re
 import struct
 import sys
+import tempfile
 import zipfile
+import zlib
 
 OOXML = {".docx", ".docm", ".dotx", ".xlsx", ".xlsm", ".pptx", ".pptm"}
 DATE_NEUTRE = (1980, 1, 1, 0, 0, 0)
@@ -55,6 +63,30 @@ APP_A_RETIRER = ["TotalTime", "Application", "AppVersion", "Company", "Manager",
                  "HyperlinkBase", "DocSecurity"]
 
 
+TAILLE_MAX = 100_000_000
+ZIP_MAX = 500_000_000
+ENTREES_MAX = 5000
+PAGES_MAX = 2000
+RE_REVISIONS = re.compile(r"<(?:\w+:)?(?:ins|del|moveFrom|moveTo|cellIns|cellDel|cellMerge|numberingChange|"
+                          r"(?:r|p|tbl|tblPrEx|tr|tc|sect|tblGrid)\w*Change)\b")
+C2PA = "manifeste de provenance C2PA"
+
+
+def lire_octets(chemin: str) -> bytes:
+    if os.path.getsize(chemin) > TAILLE_MAX:
+        raise ValueError(f"fichier de plus de {TAILLE_MAX // 1_000_000} Mo")
+    with open(chemin, "rb") as f:
+        return f.read()
+
+
+def verifier_archive(z: zipfile.ZipFile) -> None:
+    infos = z.infolist()
+    if len(infos) > ENTREES_MAX or sum(i.file_size for i in infos) > ZIP_MAX:
+        raise ValueError("archive trop volumineuse une fois décompressée")
+    if any(i.file_size > 10_000_000 and i.file_size > 200 * max(i.compress_size, 1) for i in infos):
+        raise ValueError("taux de compression anormal")
+
+
 def echapper(t: str) -> str:
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -68,8 +100,13 @@ def balises(xml: str) -> dict[str, str]:
 
 def inspecter_ooxml(chemin: str):
     trouve, bloquants = [], []
+    if os.path.getsize(chemin) > TAILLE_MAX:
+        raise ValueError("fichier trop volumineux")
     with zipfile.ZipFile(chemin) as z:
+        verifier_archive(z)
         noms = set(z.namelist())
+        if any(n.startswith("_xmlsignatures/") for n in noms):
+            bloquants.append("document signé : toute réécriture invaliderait la signature")
         for partie in ("docProps/core.xml", "docProps/app.xml"):
             if partie in noms:
                 for k, v in balises(z.read(partie).decode("utf-8", "replace")).items():
@@ -82,7 +119,7 @@ def inspecter_ooxml(chemin: str):
             trouve.append("docProps/custom.xml : propriétés personnalisées")
         dates = sorted({i.date_time for i in z.infolist()})
         if dates and dates != [DATE_NEUTRE]:
-            trouve.append(f"dates internes de l'archive : de {fmt(dates[0])} à {fmt(dates[-1])}")
+            trouve.append("dates internes de l'archive présentes")
         rsid = suivies = False
         for nom in sorted(noms):
             if RE_COMMENTAIRES.search(nom):
@@ -92,17 +129,20 @@ def inspecter_ooxml(chemin: str):
                 if re.search(r'(?:author|userId|name|initials|displayName|providerId)="[^"]+"', xml):
                     trouve.append(f"noms d'auteurs de commentaires ou de révisions : {nom}")
             elif nom.startswith("customXml/"):
-                trouve.append(f"données personnalisées (SharePoint, formulaires) : {nom}")
+                trouve.append(f"données personnalisées (SharePoint, formulaires), conservées : {nom}")
             elif RE_MEDIA.search(nom):
                 try:
                     for x in inspecter_image_octets(z.read(nom), nom):
-                        trouve.append(f"image intégrée {nom} : {x}")
+                        if x.startswith(C2PA):
+                            bloquants.append(f"image intégrée {nom} : {x}")
+                        else:
+                            trouve.append(f"image intégrée {nom} : {x}")
                 except ValueError:
                     trouve.append(f"image intégrée {nom} : illisible, à vérifier à la main")
             elif nom.startswith("word/") and nom.endswith(".xml"):
                 xml = z.read(nom).decode("utf-8", "replace")
-                suivies = suivies or re.search(r"<w:(?:ins|del|moveFrom|moveTo)\b", xml) is not None
-                rsid = rsid or re.search(r'w:rsid\w*="', xml) is not None
+                suivies = suivies or RE_REVISIONS.search(xml) is not None
+                rsid = rsid or re.search(r"\w+:rsid\w*=[\"']", xml) is not None
         if suivies:
             bloquants.append("modifications suivies non acceptées (corps, en-têtes, pieds de page ou notes)")
         if rsid:
@@ -116,16 +156,12 @@ def inspecter_ooxml(chemin: str):
     return trouve, bloquants
 
 
-def fmt(d) -> str:
-    return "%04d-%02d-%02d %02d:%02d" % d[:5]
-
-
 def nettoyer_ooxml(entree: str, sortie: str, auteur: str | None) -> None:
     with zipfile.ZipFile(entree) as zin, zipfile.ZipFile(sortie, "w", zipfile.ZIP_DEFLATED) as zout:
         for info in zin.infolist():
             nom = info.filename
             donnees = zin.read(nom)
-            if nom == "docProps/custom.xml" or nom.startswith("customXml/"):
+            if nom == "docProps/custom.xml":
                 continue
             if RE_PERSONNES.search(nom):
                 donnees = RE_ATTR_PERSONNE.sub(r'\1=""', donnees.decode("utf-8", "replace")).encode("utf-8")
@@ -136,7 +172,6 @@ def nettoyer_ooxml(entree: str, sortie: str, auteur: str | None) -> None:
                     pass  # image illisible : laissée telle quelle, l'inspection de la copie la signale
             elif nom.endswith(".rels"):
                 xml = donnees.decode("utf-8", "replace")
-                xml = re.sub(r'<Relationship[^>]*Target="[^"]*customXml/[^"]*"[^>]*/>', "", xml)
                 xml = re.sub(r'<Relationship[^>]*/attachedTemplate"[^>]*/>', "", xml)
                 donnees = xml.encode("utf-8")
             if nom == "docProps/core.xml":  # noqa: SIM114
@@ -158,7 +193,7 @@ def nettoyer_ooxml(entree: str, sortie: str, auteur: str | None) -> None:
                 donnees = xml.encode("utf-8")
             elif nom == "[Content_Types].xml":
                 xml = donnees.decode("utf-8", "replace")
-                xml = re.sub(r'<Override[^>]*PartName="/(?:docProps/custom\.xml|customXml/[^"]*)"[^>]*/>', "", xml)
+                xml = re.sub(r'<Override[^>]*PartName="/docProps/custom\.xml"[^>]*/>', "", xml)
                 donnees = xml.encode("utf-8")
             elif nom == "xl/workbook.xml":
                 xml = donnees.decode("utf-8", "replace")
@@ -169,7 +204,7 @@ def nettoyer_ooxml(entree: str, sortie: str, auteur: str | None) -> None:
             elif nom.startswith("word/") and nom.endswith(".xml"):
                 xml = donnees.decode("utf-8", "replace")
                 xml = re.sub(r"<w:attachedTemplate\b[^>]*/>", "", xml)
-                xml = re.sub(r'\s+w:rsid\w*="[0-9A-Fa-f]+"', "", xml)
+                xml = re.sub(r"""\s+\w+:rsid\w*=(["'])[0-9A-Fa-f]+\1""", "", xml)
                 xml = re.sub(r"<w:rsids>.*?</w:rsids>", "", xml, flags=re.S)
                 donnees = xml.encode("utf-8")
             nouvelle = zipfile.ZipInfo(nom, DATE_NEUTRE)
@@ -199,42 +234,64 @@ def ouvrir_pdf():
 
 def inspecter_pdf(chemin: str):
     trouve, bloquants = [], []
+    data = lire_octets(chemin)
+    if not data.startswith(b"%PDF-"):
+        raise ValueError("en-tête PDF absent")
     genre, lib = ouvrir_pdf()
+    signe = b"/ByteRange" in data
     if genre == "pymupdf":
-        doc = lib.open(chemin)
-        if doc.needs_pass:
-            return [], ["PDF protégé par mot de passe : la CNDP doit pouvoir l'ouvrir"]
-        for k, v in (doc.metadata or {}).items():
-            if v and k not in ("format", "encryption"):
-                trouve.append(f"Info : {k} présent ({len(str(v))} caractères)")
-        if doc.get_xml_metadata():
-            trouve.append("bloc XMP")
-        nb = sum(1 for page in doc for a in (page.annots() or []) if a.type[1] in ("Text", "FreeText", "Highlight", "Popup"))
-        if nb:
-            bloquants.append(f"{nb} annotation(s) ou commentaire(s)")
-        doc.close()
+        with lib.open(chemin) as doc:
+            if doc.needs_pass:
+                return [], ["PDF protégé par mot de passe : la CNDP doit pouvoir l'ouvrir"]
+            if doc.page_count > PAGES_MAX:
+                raise ValueError("PDF de trop de pages")
+            for k, v in (doc.metadata or {}).items():
+                if v and k not in ("format", "encryption"):
+                    trouve.append(f"Info : {k} présent ({len(str(v))} caractères)")
+            if doc.get_xml_metadata():
+                trouve.append("bloc XMP")
+            signe = signe or doc.get_sigflags() > 0
+            types = [a.type[1] for page in doc for a in (page.annots() or [])]
+            annotations = sum(1 for t in types if t not in ("Link", "Widget"))
+            champs = sum(1 for page in doc for _ in (page.widgets() or []))
+            joints = doc.embfile_count()
+            actifs = any(re.search(r"/(?:JavaScript|JS|Launch)\b", doc.xref_object(x, compressed=True))
+                         for x in range(1, doc.xref_length()))
+            couches = bool(doc.get_ocgs())
     elif genre == "pypdf":
         r = lib.PdfReader(chemin)
         if r.is_encrypted:
             return [], ["PDF protégé par mot de passe : la CNDP doit pouvoir l'ouvrir"]
+        if len(r.pages) > PAGES_MAX:
+            raise ValueError("PDF de trop de pages")
         for k, v in (r.metadata or {}).items():
             if v:
                 trouve.append(f"Info : {k} présent ({len(str(v))} caractères)")
-        if "/Metadata" in r.trailer["/Root"]:
+        racine = r.trailer["/Root"]
+        if "/Metadata" in racine:
             trouve.append("bloc XMP")
-        nb = 0
-        for page in r.pages:
-            for a in page.get("/Annots") or []:
-                try:
-                    sous_type = a.get_object().get("/Subtype")
-                except Exception:
-                    sous_type = None
-                if sous_type in ("/Text", "/FreeText", "/Highlight", "/Popup", "/Ink", "/StrikeOut", "/Underline"):
-                    nb += 1
-        if nb:
-            bloquants.append(f"{nb} annotation(s) ou commentaire(s)")
+        types = [a.get_object().get("/Subtype") for page in r.pages for a in (page.get("/Annots") or [])]
+        annotations = sum(1 for t in types if t not in ("/Link", "/Widget"))
+        champs = types.count("/Widget")
+        joints = len(r.attachments)
+        actifs = bool(re.search(rb"/(?:JavaScript|JS|Launch)\b", data))
+        couches = "/OCProperties" in racine
     else:
-        bloquants.append("aucune bibliothèque PDF (installer pymupdf ou pypdf) : contrôle impossible")
+        return [], ["aucune bibliothèque PDF (installer pymupdf ou pypdf) : contrôle impossible"]
+    if signe:
+        bloquants.append("PDF signé ou certifié : toute réécriture invaliderait la signature")
+    if b"c2pa" in data.lower():
+        bloquants.append(C2PA + " : réécriture refusée")
+    if annotations:
+        bloquants.append(f"{annotations} annotation(s) ou commentaire(s)")
+    if joints:
+        bloquants.append(f"{joints} fichier(s) joint(s) dans le PDF")
+    if actifs:
+        bloquants.append("contenu actif (script ou lancement de programme)")
+    if champs:
+        trouve.append(f"formulaire à champs ({champs}) : relire les valeurs, champs masqués compris")
+    if couches:
+        trouve.append("calques (contenu pouvant être masqué)")
     trouve.extend(traces_brutes_pdf(chemin))
     return trouve, bloquants
 
@@ -263,17 +320,15 @@ def nettoyer_pdf(entree: str, sortie: str, auteur: str | None) -> None:
     meta = {"author": auteur or "", "creator": "", "producer": "", "title": "", "subject": "",
             "keywords": "", "creationDate": "", "modDate": "", "trapped": ""}
     if genre == "pymupdf":
-        doc = lib.open(entree)
-        titre = (doc.metadata or {}).get("title") or ""
-        meta["title"] = titre
-        doc.set_metadata(meta)
-        doc.del_xml_metadata()
-        catalogue = doc.pdf_catalog()
-        if doc.xref_get_key(catalogue, "Info")[0] != "null":
-            doc.xref_set_key(catalogue, "Info", "null")
-        # réécriture complète : les anciennes révisions et leurs métadonnées disparaissent
-        doc.save(sortie, garbage=4, deflate=True, clean=True, incremental=False)
-        doc.close()
+        with lib.open(entree) as doc:
+            meta["title"] = (doc.metadata or {}).get("title") or ""
+            doc.set_metadata(meta)
+            doc.del_xml_metadata()
+            catalogue = doc.pdf_catalog()
+            if doc.xref_get_key(catalogue, "Info")[0] != "null":
+                doc.xref_set_key(catalogue, "Info", "null")
+            # réécriture complète : les anciennes révisions et leurs métadonnées disparaissent
+            doc.save(sortie, garbage=4, deflate=True, clean=True, incremental=False)
         effacer_commentaire_entete(sortie)
     elif genre == "pypdf":
         r = lib.PdfReader(entree)
@@ -332,32 +387,64 @@ def fin_image_jpeg(data: bytes, i: int) -> int:
         if 0xD0 <= m <= 0xD7 or m == 0x01:
             i += 2
             continue
-        longueur = struct.unpack(">H", data[i + 2:i + 4])[0]
-        i += 2 + longueur
+        i += 2 + longueur_jpeg(data, i)
         if m == 0xDA:  # données compressées : jusqu'au prochain vrai marqueur
             while i + 1 < n and not (data[i] == 0xFF and data[i + 1] not in (0x00, 0xFF) and not 0xD0 <= data[i + 1] <= 0xD7):
                 i += 1
-    return n
+    raise ValueError("JPEG tronqué : fin d'image absente")
+
+
+def longueur_jpeg(data: bytes, i: int) -> int:
+    if i + 4 > len(data):
+        raise ValueError("JPEG tronqué")
+    longueur = struct.unpack(">H", data[i + 2:i + 4])[0]
+    if longueur < 2 or i + 2 + longueur > len(data):
+        raise ValueError("JPEG tronqué")
+    return longueur
 
 
 def segments_jpeg(data: bytes):
     """Segments d'en-tête, puis l'image (0xDA, jusqu'à EOI), puis ce qui suit EOI (None)."""
     if data[:2] != b"\xff\xd8":
         raise ValueError("JPEG invalide")
-    i = 2
-    while i < len(data):
+    i, cadre = 2, False
+    while i + 1 < len(data):
         if data[i] != 0xFF:
             raise ValueError("JPEG invalide")
         marqueur = data[i + 1]
         if marqueur == 0xDA:
+            if not cadre:
+                raise ValueError("JPEG sans en-tête d'image")
             fin = fin_image_jpeg(data, i)
             yield marqueur, data[i:fin]
             if fin < len(data) and data[fin:].strip(b"\x00"):
                 yield None, data[fin:]
             return
-        longueur = struct.unpack(">H", data[i + 2:i + 4])[0]
+        longueur = longueur_jpeg(data, i)
+        cadre = cadre or (0xC0 <= marqueur <= 0xCF and marqueur not in (0xC4, 0xC8, 0xCC))
         yield marqueur, data[i:i + 2 + longueur]
         i += 2 + longueur
+    raise ValueError("JPEG sans image")
+
+
+def orientation_exif(tiff: bytes) -> int:
+    """Valeur du champ Orientation (1 = droite) d'un bloc EXIF, ou 1 s'il est absent."""
+    try:
+        o = {b"II": "<", b"MM": ">"}[tiff[:2]]
+        debut = struct.unpack(o + "I", tiff[4:8])[0]
+        for k in range(struct.unpack(o + "H", tiff[debut:debut + 2])[0]):
+            e = tiff[debut + 2 + 12 * k:debut + 14 + 12 * k]
+            if struct.unpack(o + "H", e[:2])[0] == 0x0112:
+                v = struct.unpack(o + "H", e[8:10])[0]
+                return v if 1 <= v <= 8 else 1
+    except (KeyError, struct.error):
+        pass
+    return 1
+
+
+def exif_orientation_seule(v: int) -> bytes:
+    """Bloc EXIF réduit à l'orientation, pour que la photo ne pivote pas."""
+    return b"MM\x00*\x00\x00\x00\x08\x00\x01\x01\x12\x00\x03\x00\x00\x00\x01" + struct.pack(">H", v) + b"\x00" * 6
 
 
 def inspecter_jpeg_octets(data: bytes) -> list[str]:
@@ -369,25 +456,39 @@ def inspecter_jpeg_octets(data: bytes) -> list[str]:
         elif m == 0xE2 and seg[4:8] == b"MPF\x00":
             trouve.append("index d'images secondaires (MPF)")
         elif m == 0xE1:
-            trouve.append("EXIF" if seg[4:10] == b"Exif\x00\x00" else "XMP (APP1)")
+            if seg[4:10] != b"Exif\x00\x00":
+                trouve.append("XMP (APP1)")
+            elif seg[10:] != exif_orientation_seule(orientation_exif(seg[10:])):
+                trouve.append("EXIF")
         elif m == 0xED:
             trouve.append("IPTC (APP13)")
         elif m == 0xFE:
             trouve.append("commentaire JPEG")
         elif m == 0xEB and b"jumb" in seg[:64]:
-            trouve.append("manifeste de provenance C2PA (conservé, voir l'aide)")
+            trouve.append(C2PA)
         elif 0xE3 <= m <= 0xEF and m not in (0xEE,):
             trouve.append(f"segment APP{m - 0xE0}")
     return trouve
 
 
+def separer(trouve: list[str]):
+    return [t for t in trouve if not t.startswith(C2PA)], \
+        [t + " : réécriture refusée" for t in trouve if t.startswith(C2PA)]
+
+
 def inspecter_jpeg(chemin: str):
-    return inspecter_jpeg_octets(open(chemin, "rb").read()), []
+    return separer(inspecter_jpeg_octets(lire_octets(chemin)))
 
 
 def nettoyer_jpeg_octets(data: bytes) -> bytes:
     garder = bytearray(b"\xff\xd8")
-    for m, seg in segments_jpeg(data):
+    segments = list(segments_jpeg(data))
+    for m, seg in segments:
+        if m == 0xE1 and seg[4:10] == b"Exif\x00\x00" and orientation_exif(seg[10:]) != 1:
+            bloc = b"Exif\x00\x00" + exif_orientation_seule(orientation_exif(seg[10:]))
+            garder += b"\xff\xe1" + struct.pack(">H", len(bloc) + 2) + bloc
+            break
+    for m, seg in segments:
         if m is None:
             continue  # ce qui suit la fin de l'image principale
         if m in (0xE1, 0xED, 0xFE) or (0xE3 <= m <= 0xEF and m not in (0xEB, 0xEE)):
@@ -399,7 +500,8 @@ def nettoyer_jpeg_octets(data: bytes) -> bytes:
 
 
 def nettoyer_jpeg(entree: str, sortie: str) -> None:
-    open(sortie, "wb").write(nettoyer_jpeg_octets(open(entree, "rb").read()))
+    with open(sortie, "wb") as f:
+        f.write(nettoyer_jpeg_octets(lire_octets(entree)))
 
 
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
@@ -407,41 +509,62 @@ PNG_A_RETIRER = {b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"tIME"}
 
 
 def morceaux_png(data: bytes):
+    """Blocs d'un PNG complet : IHDR en tête, CRC justes, IDAT présent, IEND à la fin."""
     if data[:8] != PNG_SIG:
         raise ValueError("PNG invalide")
-    i = 8
+    i, vus = 8, []
     while i < len(data):
+        if i + 12 > len(data):
+            raise ValueError("PNG tronqué")
         longueur = struct.unpack(">I", data[i:i + 4])[0]
         genre = data[i + 4:i + 8]
-        yield genre, data[i:i + 12 + longueur]
+        morceau = data[i:i + 12 + longueur]
+        if len(morceau) != 12 + longueur or zlib.crc32(morceau[4:-4]) != struct.unpack(">I", morceau[-4:])[0]:
+            raise ValueError("PNG tronqué ou somme de contrôle fausse")
+        if not vus and genre != b"IHDR":
+            raise ValueError("PNG sans en-tête IHDR")
+        vus.append(genre)
+        yield genre, morceau
         i += 12 + longueur
+        if genre == b"IEND":
+            break
+    if b"IDAT" not in vus or vus[-1:] != [b"IEND"]:
+        raise ValueError("PNG incomplet")
+    if data[i:].strip(b"\x00"):
+        raise ValueError("données après la fin du PNG")
 
 
 def inspecter_png_octets(data: bytes) -> list[str]:
     trouve = []
     for genre, morceau in morceaux_png(data):
+        if genre == b"eXIf" and morceau[8:-4] == exif_orientation_seule(orientation_exif(morceau[8:-4])):
+            continue
         if genre in PNG_A_RETIRER:
-            extrait = morceau[8:8 + 40].split(b"\x00")[0].decode("latin-1", "replace")
-            trouve.append(f"{genre.decode()} {extrait}")
+            trouve.append(f"bloc {genre.decode()}")
         elif genre == b"caBX":
-            trouve.append("manifeste de provenance C2PA (conservé, voir l'aide)")
+            trouve.append(C2PA)
     return trouve
 
 
 def inspecter_png(chemin: str):
-    return inspecter_png_octets(open(chemin, "rb").read()), []
+    return separer(inspecter_png_octets(lire_octets(chemin)))
 
 
 def nettoyer_png_octets(data: bytes) -> bytes:
     garder = bytearray(PNG_SIG)
     for genre, morceau in morceaux_png(data):
-        if genre not in PNG_A_RETIRER:
+        if genre == b"eXIf" and orientation_exif(morceau[8:-4]) != 1:
+            bloc = genre + exif_orientation_seule(orientation_exif(morceau[8:-4]))
+            morceau = struct.pack(">I", len(bloc) - 4) + bloc + struct.pack(">I", zlib.crc32(bloc))
+            garder += morceau
+        elif genre not in PNG_A_RETIRER:
             garder += morceau
     return bytes(garder)
 
 
 def nettoyer_png(entree: str, sortie: str) -> None:
-    open(sortie, "wb").write(nettoyer_png_octets(open(entree, "rb").read()))
+    with open(sortie, "wb") as f:
+        f.write(nettoyer_png_octets(lire_octets(entree)))
 
 
 def inspecter_image_octets(data: bytes, nom: str) -> list[str]:
@@ -471,20 +594,53 @@ def inspecter(chemin: str):
     return [], [f"format {ext or 'sans extension'} non pris en charge : vérifier ses propriétés à la main"]
 
 
-def afficher(chemin: str) -> int:
+def controler(chemin: str):
+    """(trouvé, bloquants), ou None si le fichier est illisible ou invalide."""
     try:
-        trouve, bloquants = inspecter(chemin)
-    except Exception as e:
-        print(f"{chemin} : illisible ({type(e).__name__})")
-        return 1
-    print(f"{chemin}")
+        return inspecter(chemin)
+    except Exception as e:  # le détail d'une erreur peut reprendre le contenu : type seul
+        motif = str(e) if type(e) is ValueError else type(e).__name__
+        print(f"{chemin} : illisible ou invalide ({motif})")
+        return None
+
+
+def imprimer(chemin: str, trouve, bloquants) -> None:
+    print(chemin)
     if not trouve and not bloquants:
         print("  aucune métadonnée signalée")
     for t in trouve:
         print(f"  - {t}")
     for b in bloquants:
         print(f"  ! BLOQUANT : {b}")
-    return 1 if bloquants else 0
+
+
+def afficher(chemin: str) -> int:
+    resultat = controler(chemin)
+    if resultat is None:
+        return 1
+    imprimer(chemin, *resultat)
+    return 1 if resultat[1] else 0
+
+
+def residus(trouve: list[str], ext: str, auteur: str | None) -> list[str]:
+    """Ce qui reste dans la copie et que le nettoyage n'annonce pas vouloir garder."""
+    admis = [r"Info : title ", r"Info : /Title ", r"docProps/core\.xml : title ", r"formulaire à champs",
+             r"noms d'auteurs de commentaires", r"données personnalisées \("]
+    if auteur:
+        admis += [r"Info : (?:author|/Author) ", r"docProps/core\.xml : (?:creator|lastModifiedBy) ",
+                  r"docProps/app\.xml : Company "]
+    if ext == ".pdf":
+        admis.append(r"Info : /Producer present \(0")
+    return [t for t in trouve if not any(re.match(a, t) for a in admis)]
+
+
+def publier(temporaire: str, sortie: str) -> None:
+    """Met la copie en place sans jamais écraser un fichier."""
+    if os.name == "nt":
+        os.rename(temporaire, sortie)
+    else:
+        os.link(temporaire, sortie)
+        os.remove(temporaire)
 
 
 def meme_fichier(a: str, b: str) -> bool:
@@ -519,28 +675,50 @@ def main() -> int:
     if not os.path.isfile(a.entree):
         print(f"Erreur : fichier introuvable : {a.entree}", file=sys.stderr)
         return 2
-    if meme_fichier(a.entree, a.sortie):
-        print("Erreur : la sortie doit être une copie, pas le fichier d'origine.", file=sys.stderr)
+    if meme_fichier(a.entree, a.sortie) or os.path.lexists(a.sortie):
+        print("Erreur : la sortie doit être un fichier neuf, jamais l'original ni un fichier existant.", file=sys.stderr)
         return 2
     ext = extension(a.entree)
+    if extension(a.sortie) != ext:
+        print(f"Erreur : la copie doit garder l'extension {ext}.", file=sys.stderr)
+        return 2
     fonctions = {".pdf": lambda e, s: nettoyer_pdf(e, s, a.auteur), ".jpg": nettoyer_jpeg, ".jpeg": nettoyer_jpeg,
                  ".png": nettoyer_png}
     fonction = (lambda e, s: nettoyer_ooxml(e, s, a.auteur)) if ext in OOXML else fonctions.get(ext)
     if fonction is None:
         print(f"Erreur : format {ext} non pris en charge.", file=sys.stderr)
         return 2
-    temporaire = os.path.join(os.path.dirname(os.path.abspath(a.sortie)),
-                              f".{os.path.basename(a.sortie)}.{os.getpid()}.tmp")
-    try:
-        fonction(a.entree, temporaire)  # l'original n'est jamais ouvert en écriture
-        os.replace(temporaire, a.sortie)
-    except Exception as e:  # toute erreur : rien n'est écrit à la place de la sortie
-        if os.path.exists(temporaire):
-            os.remove(temporaire)
-        print(f"Erreur : {e}", file=sys.stderr)
+    avant = controler(a.entree)
+    if avant is None:
         return 2
-    print("Copie écrite. Contrôle de la copie :")
-    return afficher(a.sortie)
+    if avant[1]:
+        imprimer(a.entree, *avant)
+        print("Aucune copie écrite : résoudre d'abord ces points à la source.")
+        return 1
+    temporaire = None
+    try:
+        fd, temporaire = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(a.sortie)), suffix=ext)
+        os.close(fd)
+        fonction(a.entree, temporaire)  # l'original n'est jamais ouvert en écriture
+        apres = inspecter(temporaire)
+        if apres[1]:
+            imprimer(a.sortie, *apres)
+            print("Aucune copie écrite : la copie produite porte un point bloquant.")
+            return 1
+        publier(temporaire, a.sortie)
+    except Exception as e:  # toute erreur : rien n'est écrit à la place de la sortie
+        print(f"Erreur : nettoyage impossible ({type(e).__name__}).", file=sys.stderr)
+        return 2
+    finally:
+        if temporaire and os.path.exists(temporaire):
+            os.remove(temporaire)
+    print("Copie écrite. Contrôle de la copie (comparer aussi son rendu à l'original) :")
+    imprimer(a.sortie, *apres)
+    restes = residus(apres[0], ext, a.auteur)
+    if restes:
+        print(f"PARTIEL : {len(restes)} élément(s) restant(s) à revoir avant tout envoi.")
+        return 3
+    return 0
 
 
 if __name__ == "__main__":

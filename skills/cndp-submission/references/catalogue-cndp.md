@@ -10,11 +10,11 @@ Sommaire : 1. Mode de travail — 2. Types de demandes — 3. Formulaires PDF �
 |---|---|---|
 | **A. En ligne, téléchargement par l'agent** (recommandé) | Liste les fichiers (nom, adresse cndp.ma), les télécharge depuis www.cndp.ma seulement, les range à l'emplacement donné par l'utilisateur (par défaut `05-Textes/Formulaires-vierges/` du dossier de travail), relit les pages en ligne utiles, compare au catalogue et signale les écarts | Donne son accord et l'emplacement |
 | **B. En ligne, téléchargement par l'utilisateur** | Donne la liste des adresses officielles (§3), puis contrôle les fichiers reçus | Télécharge depuis ces adresses, dit où il a posé les fichiers |
-| **C. Hors ligne** | Travaille sur ce catalogue, le dit dans chaque livrable, marque « version à confirmer » au suivi | Accepte le risque d'un formulaire changé ; peut le lever plus tard par A ou B |
+| **C. Hors ligne** | Travaille sur ce catalogue, le dit dans chaque livrable, marque « version à confirmer » au suivi | Fait vérifier le formulaire officiel par A ou B avant de signer |
 
 Contrôle d'un formulaire reçu (modes A et B) : le fichier commence par `%PDF`, s'ouvre, a le nombre de pages du §3 et la même structure de sections ; noter au registre (ligne V) l'adresse, la date, la taille et la version imprimée s'il y en a une. Écart de structure = relire le formulaire entier et suivre le nouveau. Ne jamais prendre un formulaire sur un site miroir ou de partage de documents : on y trouve d'anciennes versions, souvent sans date visible.
 
-En mode C, le dépôt reste possible ; le rapport final cite ce risque, levé par une vérification au plus tard avant la signature.
+En mode C, le dossier se prépare mais reste un brouillon « NON PRÊT » : ni signature ni envoi avant d'avoir vérifié le formulaire officiel en vigueur.
 
 ## 2. Types de demandes (sigles de la CNDP)
 

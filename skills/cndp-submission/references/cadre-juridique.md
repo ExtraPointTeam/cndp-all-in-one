@@ -43,7 +43,9 @@ Sources officielles :
 - e) **données comportant le numéro de la carte d'identité nationale** ;
 - f) interconnexion de fichiers aux finalités principales différentes.
 
-Données de santé : déclaration seulement pour les finalités de l'art. 22 (médecine préventive, diagnostics, soins par un praticien tenu au secret, sélection pour un droit ou une prestation).
+Avant le régime : la loi s'applique-t-elle (art. 2 : responsable établi au Maroc ou utilisant des moyens situés au Maroc ; exclusions de l'usage personnel ou domestique, de la défense nationale et de la sûreté de l'État, des traitements relevant d'une législation particulière) ? Est-ce un registre public (art. 18) ? Une exception des art. 12, 21 ou 22 joue-t-elle ?
+
+**Données de santé.** Par dérogation à l'art. 21, simple déclaration (art. 22) quand le traitement a pour seule finalité : la médecine préventive, les diagnostics médicaux, l'administration de soins ou de traitements ou la gestion des services de santé, et qu'il est effectué par un praticien de santé soumis au secret professionnel ou par toute autre personne également soumise à une obligation de secret ; ou la sélection des personnes susceptibles de bénéficier d'un droit, d'une prestation ou d'un contrat, dès lors qu'elles n'en sont exclues par aucune disposition légale ou réglementaire. Hors ces cas : art. 12, 1° et 21 (autorisation de la loi, à défaut de la Commission, aux conditions de l'art. 21). Une délibération sectorielle s'examine à part : lire son champ et ses conditions, ne pas les supposer.
 
 **Déclaration préalable** dans tous les autres cas (art. 12, 2°), avant la mise en œuvre (art. 14), pour un traitement ou un ensemble de traitements de même finalité ou de finalités liées.
 
@@ -115,9 +117,9 @@ Les peines d'emprisonnement s'appliquent avec l'amende « ou l'une de ces deux p
 - Elle abroge la loi 41-90 sur les tribunaux administratifs (art. 644) ; entrée en vigueur six mois après publication (art. 643).
 
 ## 11. Points pratiques tranchés (positions défendables, à appliquer sauf texte nouveau)
-- **Registraire de nom de domaine** (et son revendeur) : ni sous-traitant ni destinataire du traitement déclaré ; aucun document ni F118.
+- **Registraire de nom de domaine** (et son revendeur) : en général ni sous-traitant ni destinataire du traitement déclaré, dès lors qu'il ne reçoit aucune donnée de ce traitement ; le vérifier et le noter, sans exemption d'office.
 - **Messagerie choisie par la personne** (par exemple elle demande à être contactée par une application de messagerie, l'entreprise lui écrit depuis son téléphone) : l'application achemine un message à la demande de la personne, comme un opérateur téléphonique ; pas de F118 si le fichier n'y est pas importé et si aucune intégration n'envoie de messages automatiquement. Le citer comme moyen de contact dans la déclaration. Si la messagerie est intégrée au produit (API, envoi en masse, synchronisation de contacts), c'est un sous-traitant et un transfert.
-- **Grands prestataires à accord de traitement public** (CDN, mesure d'audience, cloud) : l'accord public accepté en ligne et la liste de ses sous-traitants suffisent comme garanties jointes au F118.
+- **Grands prestataires à accord de traitement public** (CDN, mesure d'audience, cloud) : l'accord public accepté en ligne et la liste de ses sous-traitants peuvent suffire comme garanties jointes au F118, après contrôle de la version, du produit, du compte, de l'acceptation, des sous-traitants et des transferts (interprétation ; la CNDP apprécie les garanties).
 - **Mesure d'audience sans cookie** : aucun cookie déposé, donc la délibération D-939-2025 ne s'applique pas ; le traitement des données de connexion (adresse IP, agent utilisateur) reste à couvrir par une déclaration et, si le prestataire est à l'étranger, par son F118.
 - **Analyse d'impact, délégué à la protection des données, notification des violations** : pas d'obligations de la loi 09-08 en vigueur ; ne les présenter que comme des mesures volontaires réellement prises.
 - **Demande d'accompagnement de la CNDP** : facultative ; ce n'est pas une voie de dépôt.

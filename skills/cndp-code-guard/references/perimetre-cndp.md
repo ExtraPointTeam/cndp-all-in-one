@@ -24,6 +24,7 @@ Le JSON fait foi. Le Markdown est régénéré à partir de lui, jamais modifié
 | `depose` | envoyé, accusé reçu ou attendu | coder derrière une porte fermée |
 | `complement_demande` | la CNDP a demandé un complément | coder derrière une porte fermée |
 | `recepisse` | récépissé de déclaration reçu (F211, F214) | activer |
+| `dispense` | aucune formalité requise par un texte, motivée dans `derogation` | activer |
 | `autorise` | autorisation reçue (F112, F113, F118) | activer |
 | `refuse` | refus de la CNDP | rien : retirer ou ne pas livrer |
 | `retire` | traitement supprimé ou abandonné | rien : retirer le code |
@@ -50,7 +51,7 @@ Pour un transfert (F118), seul `autorise` permet d'envoyer des données au desti
 | `paiement` | carte, RIB, IBAN, historique de paiement | déclaration |
 | `vie_professionnelle` | poste, employeur, CV, salaire | déclaration |
 | `contenu_messages` | messages, tickets, pièces envoyées par la personne | déclaration |
-| `sante` | santé, handicap, données médicales | **autorisation** (art. 21), sauf la déclaration de l'art. 22 (médecine préventive, diagnostic, soins par un praticien tenu au secret) |
+| `sante` | santé, handicap, données médicales | **autorisation** (art. 21), sauf la déclaration de l'art. 22 : médecine préventive, diagnostic, soins ou gestion des services de santé par un praticien ou une personne tenus au secret ; ou sélection des personnes pouvant bénéficier d'un droit, d'une prestation ou d'un contrat sans en être exclues par un texte |
 | `genetique` | données génétiques | **autorisation** |
 | `biometrie` | empreinte, gabarit facial, reconnaissance vocale | **autorisation** : F112 selon les délibérations de la CNDP (contrôle d'accès biométrique, reconnaissance faciale) |
 | `origine_ethnique` | origine raciale ou ethnique | **autorisation** (donnée sensible) |
@@ -91,7 +92,8 @@ Une catégorie absente de cette liste s'écrit en texte dans `donnees` et se sig
         { "destinataire": "Hébergeur de la base de données", "pays": "FR", "formulaire": "F118", "statut": "autorise", "reference": "référence de l'autorisation de transfert" }
       ],
       "conservation": "3 ans après la clôture du compte",
-      "mesures_securite": ["chiffrement en transit", "accès par rôle"]
+      "mesures_securite": ["chiffrement en transit", "accès par rôle"],
+      "chemins": ["src/comptes"]
     }
   ],
   "hotes_ignores": ["*.exemple-entreprise.ma"]
@@ -101,8 +103,12 @@ Une catégorie absente de cette liste s'écrit en texte dans `donnees` et se sig
 Champs :
 
 - `pays` : code ISO à deux lettres ; `MA` pour le Maroc (pas de F118).
-- `role` : `sous-traitant`, `destinataire` ou `autre` (registraire, banque, opérateur qui n'appelle ni contrat de sous-traitance ni F118 : `cndp-submission`, Phase 4).
+- `role` : `sous-traitant`, `destinataire` ou `autre` (il ne reçoit aucune donnée du traitement : champ `justification` obligatoire et aucun `hotes` ; `cndp-submission`, Phase 4).
 - `hotes` : noms d'hôte que le code contacte pour ce destinataire, avec `*.` pour les sous-domaines. C'est ce qui permet à l'outil de relier un appel réseau du code à une ligne déclarée.
+- `transferts` : un par couple destinataire et pays hors du Maroc.
+- `chemins` (facultatif) : dossiers ou fichiers du code qui relèvent de ce traitement ; sans lui, une donnée déclarée pour un autre traitement est signalée à vérifier.
+- `derogation` : `{"fondement": "art. …", "justification": "…"}`, exigé pour une donnée sensible sous déclaration et pour le statut `dispense` ; l'outil ne vérifie pas que les conditions sont remplies.
+- Une déclaration (F211, F214) ne prend pas le statut `autorise`, ni une autorisation le statut `recepisse` ; les deux statuts exigent `reference`. Aucune adresse électronique dans le périmètre.
 - `hotes_ignores` : hôtes de l'entreprise elle-même ou qui ne reçoivent aucune donnée personnelle (documentation, schémas XML). L'outil ne les signale pas. C'est le seul champ qui change sans dépôt : sur l'accord exprès de l'utilisateur, noté au journal du code avec le motif.
 
 ## 5. Le Markdown

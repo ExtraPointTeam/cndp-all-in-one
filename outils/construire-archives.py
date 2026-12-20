@@ -7,14 +7,16 @@ Produit dans dist/ :
 - cndp-all-in-one-plugin.zip : le paquet complet (plugin.json, README.md, LICENSE, pages,
   skills/), pour un annuaire de plugins.
 Contrôles avant construction (arrêt avec code 1 si l'un échoue) :
-- les deux copies de perimetre-cndp.md sont identiques ;
+- les deux copies de perimetre-cndp.md et de protection-utilisateur.md sont identiques ;
+- les deux plugin.json portent la même version ;
 - aucune valeur A-REMPLACER ne subsiste ;
 - chaque skill a un SKILL.md dont le champ name est le nom de son dossier.
-Seuls les fichiers suivis par git entrent dans les archives (avec git), et jamais
-un fichier de secrets, de garde ou de journal (liste REFUSES).
+Seuls les fichiers suivis par git entrent dans les archives, et jamais un fichier de
+secrets, de garde ou de journal (liste REFUSES). Sans git, avec un fichier suivi modifié
+ou avec un lien symbolique, rien n'est construit. dist/SHA256SUMS.txt liste les archives.
 Les dates des entrées ZIP sont fixes, pour des archives reproductibles.
 """
-import fnmatch, os, re, subprocess, sys, zipfile
+import fnmatch, hashlib, json, os, re, subprocess, sys, zipfile
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = os.path.join(RACINE, 'skills')
@@ -23,7 +25,7 @@ PAQUET = 'cndp-all-in-one'
 NOMS = ['cndp-submission', 'cndp-code-guard', 'cndp-user-protector', 'cndp-submission-humanizer']
 DATE = (2026, 12, 20, 0, 0, 0)
 IGNORES = {'.DS_Store', 'Thumbs.db', 'desktop.ini', '__pycache__', '.git'}
-HORS_PAQUET = ('.git', '.claude-plugin', 'dist', 'outils', '.gitignore', '.gitattributes', '.github')
+HORS_PAQUET = ('.git', '.claude-plugin', 'dist', 'outils', '.gitignore', '.gitattributes', '.github', 'tests')
 
 
 # Jamais dans une archive, même suivis par git : secrets, garde et journaux locaux, dossiers de travail.
@@ -31,19 +33,18 @@ REFUSES = ('.env', '.env.*', '*.pem', '*.key', '*.p12', '*.pfx', '.cndp-protege'
            'cndp-perimetre.json', 'PERIMETRE-DECLARE-CNDP.md', 'CNDP-JOURNAL-CODE.md', '*.tmp')
 
 
-def suivis():
-    """Fichiers suivis par git (chemins absolus), ou None hors d'un dépôt git."""
+def git(*args):
     try:
-        r = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files', '-z', '--cached'],
-                           cwd=RACINE, capture_output=True)
+        r = subprocess.run(['git', '-c', 'core.quotePath=false', *args], cwd=RACINE, capture_output=True)
     except OSError:
-        return None
+        sys.exit('Construction arrêtée : git est introuvable.')
     if r.returncode != 0:
-        return None
-    return {os.path.normcase(os.path.join(RACINE, p.decode('utf-8'))) for p in r.stdout.split(b'\0') if p}
+        sys.exit('Construction arrêtée : ce dossier n\'est pas un dépôt git lisible.')
+    return r.stdout
 
 
-SUIVIS = suivis()
+SUIVIS = {os.path.normcase(os.path.join(RACINE, p.decode('utf-8')))
+          for p in git('ls-files', '-z', '--cached').split(b'\0') if p}
 
 
 def fichiers(base):
@@ -53,7 +54,7 @@ def fichiers(base):
             p = os.path.join(racine, n)
             if n in IGNORES or n.endswith('.pyc') or any(fnmatch.fnmatch(n, m) for m in REFUSES):
                 continue
-            if SUIVIS is not None and os.path.normcase(p) not in SUIVIS:
+            if os.path.normcase(p) not in SUIVIS:
                 continue  # fichier non suivi par git : jamais publié
             yield p
 
@@ -76,11 +77,20 @@ def lire(p):
 
 def controles():
     erreurs = []
-    copies = [os.path.join(SKILLS, n, 'references', 'perimetre-cndp.md') for n in ('cndp-submission', 'cndp-code-guard')]
-    if not all(os.path.exists(c) for c in copies):
-        erreurs.append('perimetre-cndp.md absent de cndp-submission ou de cndp-code-guard')
-    elif lire(copies[0]) != lire(copies[1]):
-        erreurs.append('les deux copies de perimetre-cndp.md diffèrent')
+    if git('status', '--porcelain', '--untracked-files=no').strip():
+        erreurs.append('des fichiers suivis sont modifiés : valider avant de construire')
+    if any(champ.startswith(b'120000') for champ in git('ls-files', '-s', '-z').split(b'\0')):
+        erreurs.append('lien symbolique suivi par git')
+    for fichier, second in (('perimetre-cndp.md', 'cndp-code-guard'), ('protection-utilisateur.md', 'cndp-user-protector')):
+        copies = [os.path.join(SKILLS, n, 'references', fichier) for n in ('cndp-submission', second)]
+        if not all(os.path.exists(c) for c in copies):
+            erreurs.append(f'{fichier} absent de cndp-submission ou de {second}')
+        elif lire(copies[0]) != lire(copies[1]):
+            erreurs.append(f'les deux copies de {fichier} diffèrent')
+    versions = {json.loads(lire(os.path.join(RACINE, f)))['version']
+                for f in ('plugin.json', os.path.join('.claude-plugin', 'plugin.json'))}
+    if len(versions) != 1:
+        erreurs.append('les deux plugin.json n\'ont pas la même version')
     for nom in NOMS:
         sk = os.path.join(SKILLS, nom, 'SKILL.md')
         if not os.path.exists(sk):
@@ -117,3 +127,9 @@ for nom in NOMS:
 complet = [(p, os.path.relpath(p, RACINE)) for p in fichiers(RACINE)
            if os.path.relpath(p, RACINE).split(os.sep)[0] not in HORS_PAQUET]
 ecrire(os.path.join(DIST, PAQUET + '-plugin.zip'), complet)
+
+with open(os.path.join(DIST, 'SHA256SUMS.txt'), 'w', encoding='utf-8', newline='\n') as f:
+    for n in sorted(os.listdir(DIST)):
+        if n.endswith(('.zip', '.skill')):
+            with open(os.path.join(DIST, n), 'rb') as a:
+                f.write(f'{hashlib.sha256(a.read()).hexdigest()}  {n}\n')

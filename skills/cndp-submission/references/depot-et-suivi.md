@@ -9,12 +9,12 @@ Trois voies, qui font toutes courir les délais à partir de leur preuve :
 Le formulaire de contact du site de la CNDP et sa demande d'accompagnement ne sont pas des voies de dépôt (pas de pièce jointe, pas d'accusé de dépôt). Un message de contact peut seulement annoncer un dépôt ou poser une question.
 
 ## 2. Dépôt par courriel : méthode
-- Expéditeur : l'adresse de l'entreprise donnée en Phase 0, domaine authentifié (SPF, DKIM, DMARC) ; copie à une seconde adresse de l'entreprise pour garder une trace. L'agent consulte cette boîte dans le webmail ouvert par l'utilisateur (jamais de mot de passe saisi par l'agent), ou se fait transmettre captures et messages.
+- Expéditeur : l'adresse de l'entreprise donnée en Phase 0, domaine authentifié (SPF, DKIM, DMARC) ; copie à une autre adresse de l'entreprise seulement si elle est nécessaire et autorisée ; archiver les originaux envoyés. L'agent consulte cette boîte dans le webmail ouvert par l'utilisateur (jamais de mot de passe saisi par l'agent), ou se fait transmettre captures et messages.
 - Un courriel trop lourd est refusé. Les pièces encodées pèsent environ 4/3 de leur taille sur disque (+ quelques Ko). Viser **moins de 10 Mo encodés par courriel**, sauf limite plus basse annoncée : découper en courriels numérotés « 1/N … N/N » envoyés à la suite, chacun avec la liste de ses pièces.
 - Découpage logique : 1/N bordereau, déclarations et pouvoir du signataire ; 2/N demandes d'autorisation et de transfert ; 3/N statuts et pièces d'information ; 4/N contrats et garanties.
 - Le premier courriel demande l'accusé de réception et le numéro d'enregistrement par retour ; tous rappellent l'objet commun (raison sociale, « dépôt de déclarations et de demandes d'autorisation de transfert »).
 - Après chaque envoi : vérifier « Envoyés », puis la boîte de réception pendant une dizaine de minutes (avis d'échec). Un avis d'échec = dépôt non fait : renvoyer autrement.
-- **Sans accusé de réception de la CNDP sous deux jours ouvrés** : passer au secrétariat ou au recommandé avec le même dossier. Un courriel parti sans avis d'échec ne prouve pas le dépôt.
+- **Sans accusé de réception de la CNDP sous deux jours ouvrés** (repère de suivi, non un délai légal) : relancer et demander la confirmation de l'enregistrement ; puis, au besoin, déposer par le secrétariat ou le recommandé en citant le premier envoi, pour éviter un double dossier. Un courriel parti sans avis d'échec ne prouve pas le dépôt.
 
 ## 3. Manifeste pour le contrôle automatique
 Fichier JSON (par exemple `manifeste-depot.json` dans le dossier de travail), lu par `scripts/check_dossier.py` :
@@ -23,31 +23,42 @@ Fichier JSON (par exemple `manifeste-depot.json` dans le dossier de travail), lu
 {
   "limite_mo_encode": 10,
   "interdits": ["nom-d-outil-de-redaction", "BROUILLON", "à compléter"],
-  "exclus": ["P1-Piece-identite-representant.pdf"],
-  "tolerances": {"C1-Hebergeur-Sous-traitants-2026-10-12.pdf": ["nom-d-outil-de-redaction"]},
+  "attendus": ["00-BORDEREAU.pdf"],
+  "exclus": ["04-Interne/P1-Piece-identite-representant.pdf"],
+  "tolerances": {
+    "03-Pieces/C1-Hebergeur-Sous-traitants-2026-10-12.pdf": {
+      "sha256": "<empreinte du fichier contrôlé>",
+      "chaines": ["nom-d-outil-de-redaction"],
+      "motif": "liste officielle des sous-traitants du prestataire"
+    }
+  },
+  "revues_visuelles": {"03-Pieces/I3-Bandeau-2026-12-01.png": "<empreinte du fichier regardé>"},
   "courriels": [
-    {"nom": "1-sur-4 Declarations", "pieces": ["00-BORDEREAU.pdf", "01-Formulaires/F211-Traitement.pdf", "03-Pieces/P2-Extrait-RC-2026-12-01.pdf"]},
+    {"nom": "1-sur-4 Declarations", "pieces": ["00-BORDEREAU.pdf", "01-Formulaires/F211-Traitement.pdf"]},
     {"nom": "2-sur-4 Transferts", "pieces": ["01-Formulaires/F118-A-Hebergeur.pdf"]}
   ]
 }
 ```
 
-- `pieces` : chemins relatifs au dossier de travail (ou noms de fichiers uniques).
+- `pieces`, `exclus`, `tolerances`, `revues_visuelles` : chemins relatifs au dossier de travail. Un chemin absolu, avec `..` ou qui sort du dossier par un lien est refusé.
+- `attendus` : fichiers qui doivent figurer dans les envois. `reutilisations` : fichiers joints volontairement à plusieurs courriels.
 - `exclus` : fichiers présents dans le dossier mais volontairement non envoyés (pièces internes).
-- `interdits` : chaînes à ne trouver dans aucun PDF envoyé (texte et octets).
-- `tolerances` : chaînes admises dans un fichier précis, quand elles figurent légitimement dans un document officiel d'un tiers (par exemple un fournisseur cité dans la liste des sous-traitants d'un prestataire). Ne jamais modifier un document de tiers pour faire passer le contrôle ; vérifier chaque occurrence avant de la tolérer.
-- Le script signale : fichier manquant ou illisible, PDF chiffré, doublon entre courriels, PDF du dossier ni envoyé ni exclu, taille encodée au-dessus de la limite, chaîne interdite. Codes de sortie : 0 = zéro anomalie et contrôle complet ; 1 = au moins une anomalie ; 2 = aucune anomalie trouvée mais contrôle partiel.
-- Contrôle partiel : sans `pymupdf` ni `pypdf`, le script ne peut ni détecter un PDF protégé par mot de passe ni lire le texte des PDF ; il l'écrit en tête du résultat. Installer l'une des deux bibliothèques (`pip install pymupdf`) puis relancer ; à défaut, faire ces deux vérifications à la main et le noter au journal.
+- `interdits` : chaînes à ne trouver dans aucun fichier envoyé. Le script ne les réaffiche pas.
+- `tolerances` : chaînes admises dans un fichier précis et dans cette version seulement (l'empreinte change si le fichier change). Ne jamais modifier un document de tiers pour faire passer le contrôle ; vérifier chaque occurrence avant de la tolérer.
+- `revues_visuelles` : pages sans texte, images et formats que le script ne lit pas, après les avoir regardés.
+- Empreinte d'un fichier : `python <dossier de cndp-user-protector>/scripts/journal.py empreinte --fichier <fichier>`, ou l'outil SHA-256 du système.
+- Codes de sortie : 0 = aucune anomalie dans les contrôles exécutés ; 1 = au moins une anomalie ; 2 = contrôle impossible (manifeste vide ou invalide) ; 3 = revue requise.
+- Le script ne juge ni le fond juridique ni le rendu : sans `pymupdf` ni `pypdf` (`pip install pymupdf`), il ne lit pas les PDF et demande une revue.
 
 Dossiers parcourus pour les « non envoyés » : `01-Formulaires`, `03-Pieces` et la racine (voir `modeles.md`) ; passer `--dossiers-envoi` pour en changer.
 
 ## 4. Délais et réponses
 - **Déclaration** : récépissé dans les 24 heures de l'accusé, du reçu ou de l'avis de réception, si elle est conforme (loi, art. 19 ; décret, art. 24 et 26). La CNDP peut basculer en autorisation sous 8 jours (art. 20).
-- **Autorisation (F112, F113) et transfert (F118)** : deux mois, prorogeables une fois par décision motivée ; passé ce délai, autorisation réputée accordée (décret, art. 28). Pour un transfert, cet effet tacite vaut pour l'autorisation de l'art. 44, 3° (décret, art. 48, al. 2) ; pour les autres F118, les textes ne fixent pas de délai et la CNDP annonce un avis sous deux mois. La CNDP n'accorde un transfert que si le traitement de base a été déclaré ou autorisé ; le F118 se dépose pourtant avec la déclaration (demande simultanée exigée par F211 et F214) : suivre d'abord le récépissé du traitement de base. À l'échéance, demander par écrit à la CNDP de **constater** l'autorisation tacite et garder cette demande ; l'ouverture reste une décision du responsable.
+- **Autorisation (F112, F113) et transfert (F118)** : deux mois, prorogeables une fois par décision motivée ; passé ce délai, autorisation réputée accordée (décret, art. 28). Pour un transfert, cet effet tacite vaut pour l'autorisation de l'art. 44, 3° (décret, art. 48, al. 2) ; pour les autres F118, les textes ne fixent pas de délai et la CNDP annonce un avis sous deux mois. La CNDP n'accorde un transfert que si le traitement de base a été déclaré ou autorisé ; le F118 se dépose pourtant avec la déclaration (demande simultanée exigée par F211 et F214) : suivre d'abord le récépissé du traitement de base. L'échéance se calcule à partir d'un dépôt dont la complétude est vérifiée, en tenant compte d'une prorogation notifiée. Le silence n'active rien automatiquement : demander par écrit à la CNDP de **constater** l'autorisation, faire valider la situation par le responsable (et, en cas de doute, par un juriste) avant toute ouverture.
 - Noter au suivi : date de l'accusé, échéance de chaque délai, numéros d'enregistrement.
 
 ## 5. Demande de complément
-Demander la référence et le formulaire visés ; répondre par la même voie, avec la pièce ou une preuve équivalente (les pièces internes gardées servent à cela) ; garder le nouvel accusé. Le délai peut repartir de la réception du complément : le noter.
+Demander la référence et le formulaire visés ; répondre par la même voie, avec la pièce ou une preuve équivalente (les pièces internes gardées servent à cela) ; garder le nouvel accusé. Ne pas présumer l'effet sur le délai : le noter, retenir par prudence la date la plus tardive et le faire confirmer (interprétation).
 
 ## 6. Refus
 1. Demander la décision écrite et motivée si elle ne l'est pas.

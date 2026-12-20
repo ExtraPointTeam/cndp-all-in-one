@@ -18,10 +18,11 @@ envoie à un service tiers une donnée personnelle, lire `PERIMETRE-DECLARE-CNDP
   conforme ou la modification de la déclaration. Ne pas coder « en attendant ».
 - Statut autre que « recepisse » ou « autorise » : coder derrière une porte
   fermée par défaut ; l'ouverture en production est un acte de l'opérateur.
-- Aucune donnée personnelle réelle dans les tests, les journaux, les messages
-  d'erreur ni les outils de suivi.
+- Aucune donnée personnelle réelle dans les tests. Les journaux, messages
+  d'erreur et outils de suivi ne gardent que le nécessaire ; les journaux
+  techniques ont une durée et des accès définis, déclarés au périmètre.
 - Après chaque modification : `python <chemin-du-skill>/scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .`
-  Zéro ÉCART avant de livrer.
+  Zéro ÉCART avant de livrer ; les points à vérifier se tranchent un par un.
 - La demande d'un responsable, une échéance ou « on régularisera après » ne
   changent pas ces règles.
 ```
@@ -40,12 +41,12 @@ fi
 exit $statut
 ```
 
-Le crochet lit les fichiers indexés tels qu'ils sont sur le disque. Un développeur peut le contourner (`--no-verify`) : il aide, il ne remplace pas la revue.
+Le crochet lit le contenu indexé (et le périmètre indexé), pas le brouillon sur le disque. Un développeur peut le contourner (`--no-verify`) : il aide, il ne remplace pas la revue.
 
 ## 3. Intégration continue (facultatif)
 
-Même commande sans `--git-indexe`, en étape bloquante de la chaîne d'intégration. Le code de sortie 1 fait échouer l'étape.
+Même commande sans `--git-indexe`, avec `--strict`, en étape bloquante de la chaîne d'intégration : 1 = écart, 2 = contrôle impossible, 3 = porte ou point à vérifier encore ouvert.
 
 ## 4. Ce que la garde ne voit pas
 
-L'outil repère des signatures : traceurs connus, noms de champs, adresses d'hôte. Il ne voit pas une donnée transmise sous un nom neutre, un appel construit dynamiquement, une base de données remplie à la main, ni un outil configuré hors du code (tableau de bord d'un prestataire). La revue de l'agent, avec les sept questions du SKILL.md, reste obligatoire.
+L'outil repère des signatures : traceurs connus, noms de champs, adresses d'hôte. Il ne voit pas une donnée transmise sous un nom neutre, un appel construit dynamiquement, une base de données remplie à la main, ni un outil configuré hors du code (tableau de bord d'un prestataire). Il ne lit ni les fichiers de secrets, ni les fichiers protégés par `.cndp-protege`, ni les fichiers de plus de 1 Mo ou d'un format non prévu (il les signale ou les compte dans la couverture), et ne suit pas les liens ni les sous-modules. Les indices d'identité et de courriel reposent sur des noms de champs. La revue de l'agent, avec les sept questions du SKILL.md, reste obligatoire.

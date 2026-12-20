@@ -31,11 +31,15 @@ Ce qu'il fait :
 - Office : propriétés réduites au titre (et, avec `--auteur`, la raison sociale comme auteur, dernier modificateur et société) ; logiciel, version, temps d'édition, modèle, révision, dates et propriétés personnalisées retirés ; identifiants rsid retirés ; dates internes de l'archive mises à la valeur neutre 1980-01-01 00:00 (plancher du format ZIP, utilisé par les outils de construction reproductible, qui ne se présente pas comme une date réelle).
 - PDF : dictionnaire Info vidé (titre gardé, auteur = raison sociale avec `--auteur`), XMP retiré, réécriture complète sans les anciennes révisions, ligne « Written by… » de l'en-tête effacée ; puis balayage des octets pour signaler toute trace restante.
 - JPEG et PNG : EXIF, XMP, IPTC, commentaires et blocs de texte retirés sans recompresser l'image ; profil de couleur gardé.
-- Après chaque nettoyage, il inspecte la copie : c'est ce contrôle qui compte, pas l'annonce du nettoyage.
+- Les propriétés XML personnalisées liées au contenu (`customXml`) sont gardées et signalées ; l'orientation EXIF d'une image est conservée.
+- Il inspecte l'original avant tout : un blocage n'écrit aucune copie. La copie est un fichier neuf, de même extension, inspecté après écriture : c'est ce contrôle qui compte, pas l'annonce du nettoyage.
+- Codes de sortie : 0 = rien à signaler ; 1 = bloqué ; 2 = impossible ; 3 = traces restantes.
 
 Ce qu'il bloque (code de sortie 1), parce qu'un script ne doit pas trancher à la place de l'auteur :
 - **commentaires** et **modifications suivies** : les accepter ou les supprimer dans le logiciel (Word : Révision > Accepter toutes les modifications ; Révision > Supprimer tous les commentaires), puis relancer ;
 - **annotations** d'un PDF : les retirer à la source et réexporter ;
+- **document signé** (PDF ou Office) et **provenance C2PA** : le joindre tel quel, ou partir de la source non signée ;
+- **pièces jointes** et **contenu actif** (JavaScript, lancement de programme) : les retirer à la source ;
 - **PDF protégé par mot de passe** : la CNDP doit pouvoir l'ouvrir.
 
 Ce qu'il ne fait jamais :
@@ -45,11 +49,13 @@ Ce qu'il ne fait jamais :
 
 ## 3. À faire à la main
 
-- **Word** : Fichier > Informations > Vérifier l'absence de problèmes > Inspecter le document, puis Tout supprimer pour chaque rubrique.
+- **Word**, sur une copie d'un document de l'entreprise : Fichier > Informations > Vérifier l'absence de problèmes > Inspecter le document, puis supprimer rubrique par rubrique ce qui est inutile, en relisant qu'aucun fait du document n'a disparu (en-têtes, pieds de page, texte masqué).
 - **Exporter en PDF depuis Word** : dans les options d'enregistrement, décocher « Propriétés du document ».
 - **Noms de fichiers** : ceux du bordereau, sans version de travail (« v3 », « final-final », « brouillon »), sans nom de personne ni d'outil.
 - **Signature électronique** : nettoyer **avant** de signer ; toute modification après la signature l'invalide.
 - **Courriel** : les en-têtes techniques du webmail ou du logiciel de messagerie ne se modifient pas ; ne pas chercher à le faire.
+
+Une pièce d'un tiers, signée ou probante ne se nettoie pas : la joindre intacte et, si le contrôle du dossier y trouve une chaîne interdite, l'inscrire dans ses `tolerances` avec le motif. Quand un texte ou le destinataire exige une indication de provenance, la garder.
 
 ## 4. Pourquoi ne jamais antidater
 

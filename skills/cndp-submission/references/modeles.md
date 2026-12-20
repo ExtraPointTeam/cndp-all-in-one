@@ -1,5 +1,7 @@
 # Modèles : dossier de travail, registre, suivi, courriels
 
+Le dossier de travail est privé : hors du dépôt de code et des dossiers synchronisés ou partagés, accès limité aux personnes chargées du dossier, durée de conservation décidée ; en cas de litige ou de contrôle, ne rien effacer.
+
 Adapter les noms à la langue de l'utilisateur. Remplacer chaque `<…>`. Ne laisser aucune balise `<…>` dans un document envoyé.
 
 ## 1. Arborescence du dossier de travail
@@ -18,6 +20,7 @@ Adapter les noms à la langue de l'utilisateur. Remplacer chaque `<…>`. Ne lai
 ├── 03-Pieces/                    pièces à remettre, nommées CODE-Sujet-AAAA-MM-JJ.pdf
 ├── 04-Interne/                   pièces gardées (identité, confidentiel), captures sources, formulaires modifiables
 └── 05-Textes/                    loi, décret, délibérations
+    ├── 00-SOURCES.md             registre : texte, article, adresse exacte, dates de publication, d'effet et de contrôle, statut, SHA-256
     └── Formulaires-vierges/      formulaires officiels téléchargés (modes A et B), jamais remplis ici
 ```
 
@@ -98,7 +101,7 @@ Merci de nous adresser l'accusé de réception et le numéro d'enregistrement pa
 Destinataire : CNDP
 Adresse : <adresse de dépôt vérifiée sur cndp.ma le <date>>
 Expéditeur : <adresse de l'entreprise>
-Copie : <seconde adresse de l'entreprise>
+Copie : <autre adresse de l'entreprise, seulement si nécessaire et autorisée>
 Pièces jointes (<n> fichiers, <taille> Mo, ~<taille encodée> Mo encodés) :
   - <fichier> (<taille>)
 Après l'envoi : vérifier « Envoyés », puis la boîte de réception pendant dix minutes.
@@ -145,10 +148,12 @@ Validé par <nom, fonction>, le <date>, par <message / signature de cette fiche>
 # Risques restants — dossier CNDP de <raison sociale>
 | # | Risque | Texte et sanction | Probabilité | Mesure prise | Ce qui reste | Décision de l'utilisateur |
 |---|---|---|---|---|---|---|
-| R-1 | Formulaire modifié depuis le relevé (mode C) | dossier incomplet, rejet (mention du F214) | faible | version à confirmer avant signature | vérification en ligne | <accepté / à lever avant signature> |
-| R-2 | Réponse du prestataire <X> manquante | art. 44, 3° : garanties appréciées par la CNDP | moyenne | DPA public joint, périmètre le plus large déclaré | demande de complément possible | |
+| R-1 | Formulaire modifié depuis le relevé (mode C) | dossier incomplet, rejet (mention du F214) | faible | dossier « NON PRÊT » | vérification en ligne | à lever avant signature |
+| R-2 | Réponse du prestataire <X> manquante | art. 44, 3° : garanties appréciées par la CNDP | moyenne | DPA public joint, pays confirmés et possibles désignés | demande de complément possible | |
 | R-3 | Position I : <sujet> | <articles> | <…> | <raison écrite au registre D-n> | <…> | <option prudente retenue / question posée à la CNDP / risque accepté> |
 ```
+
+Une non-conformité bloquante (fait faux, traitement interdit ou non couvert, mention obligatoire inconnue) ne figure pas ici comme un risque à accepter : elle se corrige avant signature.
 
 ## 10. Délégation de pouvoir de signature (si le signataire n'est pas le représentant légal)
 

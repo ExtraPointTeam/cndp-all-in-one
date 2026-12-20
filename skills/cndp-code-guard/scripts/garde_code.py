@@ -8,15 +8,19 @@ Deux commandes :
   scanner   cherche dans le code les traceurs, les appels réseau et les
             catégories de données personnelles qui sortent du périmètre.
 
-Le script ne lit que des fichiers texte, n'envoie rien sur le réseau et
-n'affiche jamais le contenu d'une ligne au-delà de 120 caractères.
+Le script ne lit que des fichiers texte situés sous la racine, n'envoie rien sur
+le réseau et n'affiche jamais le contenu d'une ligne (sauf --montrer-extraits,
+pour une lecture par l'utilisateur sur son poste). C'est un détecteur d'indices :
+un résultat propre ne prouve pas la conformité.
 
-Codes de sortie : 0 = rien hors périmètre ; 1 = au moins un ECART (ou un
-périmètre invalide) ; 2 = erreur d'utilisation.
+Codes de sortie : 0 = aucun écart ; 1 = au moins un ECART (ou un périmètre
+invalide) ; 2 = contrôle impossible ; 3 = avec --strict, aucun écart mais des
+portes ou des points à vérifier restent ouverts.
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import fnmatch
 import json
 import os
@@ -25,8 +29,8 @@ import subprocess
 import sys
 
 STATUTS_TRAITEMENT = {"a_deposer", "depose", "complement_demande", "recepisse",
-                      "autorise", "refuse", "retire"}
-STATUTS_ACTIFS = {"recepisse", "autorise"}
+                      "autorise", "dispense", "refuse", "retire"}
+STATUTS_ACTIFS = {"recepisse", "autorise", "dispense"}
 STATUTS_TRANSFERT_ACTIFS = {"autorise"}
 ROLES = {"sous-traitant", "destinataire", "autre"}
 
@@ -38,11 +42,12 @@ CATEGORIES = {
     "origine_ethnique", "opinions_politiques", "convictions_religieuses",
     "appartenance_syndicale", "infractions",
 }
-# Catégories qui demandent une autorisation (ou sont interdites) : hors
-# périmètre, c'est un ECART, jamais un simple point à vérifier.
-SENSIBLES = {"cnie", "sante", "genetique", "biometrie", "origine_ethnique",
-             "opinions_politiques", "convictions_religieuses",
-             "appartenance_syndicale", "infractions"}
+# Données sensibles au sens de la loi 09-08, art. 1, 3°.
+DONNEES_SENSIBLES = {"sante", "genetique", "origine_ethnique", "opinions_politiques",
+                     "convictions_religieuses", "appartenance_syndicale"}
+# Autres régimes d'autorisation : CNIE (art. 12, 1°, e), infractions (art. 12, 1°, d et 49),
+# biométrie (délibérations de la CNDP). Hors périmètre, chacune est un ECART.
+SENSIBLES = DONNEES_SENSIBLES | {"cnie", "biometrie", "infractions"}
 
 # Traceurs et services tiers courants : (nom, motif dans le code, hôtes).
 TRACEURS = [
@@ -80,6 +85,9 @@ INDICES = [
     ("date_naissance", r"birth_?date|date_?(?:de_?)?naissance|date_?of_?birth|\bdob\b|birthday"),
     ("cnie", r"\bcnie\b|\bcin\b|national_?id|carte_?nationale|id_?card_?number"),
     ("passeport", r"passport|passeport|titre_?de_?sejour"),
+    ("contact_email", r"\be_?mail\b|e_?mail_?address|courriel|adresse_?[ée]lectronique"),
+    ("identite", r"first_?name|last_?name|full_?name|\bsurname\b|pr[ée]nom|nom_?(?:complet|de_?famille)"),
+    ("donnees_connexion", r"ip_?address|adresse_?ip\b|remote_?addr|x-forwarded-for|user_?agent"),
     ("contact_telephone", r"phone|telephone|t[ée]l[ée]phone|mobile_?number|\bmsisdn\b"),
     ("adresse_postale", r"street|postal_?code|zip_?code|adresse_?postale|address_?line"),
     ("geolocalisation", r"navigator\.geolocation|getCurrentPosition|latitude|longitude|geoloc"),
@@ -92,7 +100,7 @@ INDICES = [
     ("biometrie", r"biometric|biom[ée]tri|finger_?print_?(?:scan|image|template|reader|data)|empreinte_?digitale|face_?(?:id|recognition|template)|reconnaissance_?faciale"),
     ("origine_ethnique", r"ethnic|ethni(?:e|que|city)|\bracial|raciale|origine_?(?:raciale|ethnique)"),
     ("opinions_politiques", r"political|politique_?(?:opinion|parti)|opinion_?politique"),
-    ("convictions_religieuses", r"religion|religious|religieu|confession"),
+    ("convictions_religieuses", r"religion|religious|religieu|confession|philosoph(?:ical|ique)_?(?:belief|conviction)"),
     ("appartenance_syndicale", r"trade_?union|syndica[lt](?!ion)"),
     ("infractions", r"criminal_?record|casier_?judiciaire|conviction_?record|\binfractions?\b|ant[ée]c[ée]dents_?judiciaires"),
 ]
@@ -117,16 +125,81 @@ HOTES_NEUTRES = ["localhost", "127.0.0.1", "0.0.0.0", "example.com", "example.or
                  "json-schema.org", "purl.org", "xmlns.com", "schema.org",
                  "*.schema.org", "tools.ietf.org", "www.ietf.org"]
 
-RE_URL = re.compile(r"https?://([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})")
+RE_URL = re.compile(r"(?:https?|wss?)://((?:\d{1,3}\.){3}\d{1,3}|[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})")
 
 
-def lire_perimetre(chemin: str) -> dict:
-    with open(chemin, encoding="utf-8") as f:
-        return json.load(f)
+class Invalide(Exception):
+    pass
+
+
+def lire_json(octets: bytes):
+    try:
+        return json.loads(octets.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise Invalide(f"JSON ou encodage illisible ({e})") from e
+
+
+def lire_perimetre(chemin: str, indexes: bool = False) -> dict:
+    """Périmètre du disque, ou avec --git-indexe la version indexée quand il est suivi."""
+    if indexes:
+        dossier = os.path.dirname(os.path.abspath(chemin))
+        r = subprocess.run(["git", "show", ":./" + os.path.basename(chemin)], cwd=dossier, capture_output=True)
+        if r.returncode == 0:
+            return lire_json(r.stdout)
+    with open(chemin, "rb") as f:
+        return lire_json(f.read())
 
 
 FORMULAIRES_DECLARATION = {"F211", "F214"}
 FORMULAIRES_AUTORISATION = {"F112", "F113"}
+
+
+def texte_non_vide(v) -> bool:
+    return isinstance(v, str) and bool(v.strip())
+
+
+def liste_de_textes(v, vide_permis=False) -> bool:
+    return isinstance(v, list) and (vide_permis or bool(v)) and all(texte_non_vide(x) for x in v)
+
+
+def date_valide(v) -> bool:
+    if not (isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v)):
+        return False
+    try:
+        return dt.date.fromisoformat(v) <= dt.date.today() + dt.timedelta(days=1)
+    except ValueError:
+        return False
+
+
+def fondement(t: dict) -> str:
+    """Fondement écrit d'une dérogation ou d'une dispense, ou chaîne vide."""
+    d = t.get("derogation")
+    if isinstance(d, dict) and texte_non_vide(d.get("fondement")) and texte_non_vide(d.get("justification")):
+        return d["fondement"].lower()
+    return ""
+
+
+def verifier_categories(nom: str, t: dict, erreurs: list, avertissements: list) -> None:
+    categories = set(t["categories"])
+    for c in sorted(categories - CATEGORIES):
+        erreurs.append(f"{nom} : catégorie inconnue {c!r}")
+    if t.get("formulaire") in FORMULAIRES_AUTORISATION or t.get("statut") in ("refuse", "retire"):
+        return
+    base = fondement(t)
+    for c in sorted(categories & SENSIBLES):
+        if c == "cnie":
+            erreurs.append(f"{nom} : numéro de CNIE sans autorisation (F112 ou F113 attendu, art. 12, 1°, e)")
+        elif c == "infractions":
+            if "49" not in base:
+                erreurs.append(f"{nom} : infractions : réservées aux organismes de l'art. 49 ; "
+                               "à justifier par « derogation » (fondement et justification)")
+        elif c == "sante" and "22" in base:
+            avertissements.append(f"{nom} : santé sous déclaration (art. 22) : conditions non vérifiables par l'outil")
+        elif c in DONNEES_SENSIBLES - {"sante", "genetique"} and "12" in base:
+            avertissements.append(f"{nom} : {c} : dispense d'association (art. 12, 1°, a) non vérifiable par l'outil")
+        else:
+            erreurs.append(f"{nom} : {c} hors autorisation (F112 ou F113 attendu, art. 12 et 21), "
+                           "ou « derogation » écrite (art. 22 pour la santé)")
 
 
 def verifier_perimetre(p: dict, avertissements: list[str] | None = None) -> list[str]:
@@ -137,60 +210,97 @@ def verifier_perimetre(p: dict, avertissements: list[str] | None = None) -> list
     for champ in ("version", "responsable", "verifie_le", "traitements"):
         if champ not in p:
             erreurs.append(f"champ manquant : {champ}")
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(p.get("verifie_le", ""))):
-        erreurs.append("verifie_le doit être une date AAAA-MM-JJ")
+    if p.get("version") != 1:
+        erreurs.append("version : 1 attendu")
+    if not texte_non_vide(p.get("responsable")):
+        erreurs.append("responsable : texte non vide attendu")
+    if not date_valide(p.get("verifie_le")):
+        erreurs.append("verifie_le doit être une date AAAA-MM-JJ réelle et non future")
+    if not liste_de_textes(p.get("hotes_ignores", []), vide_permis=True):
+        erreurs.append("hotes_ignores : liste de textes attendue")
+    else:
+        for h in p.get("hotes_ignores", []):
+            if "*" in h:
+                avertissements.append(f"hotes_ignores : {h} exempte tous les sous-domaines ; préférer des hôtes précis")
+    traitements = p.get("traitements")
+    if not isinstance(traitements, list):
+        return erreurs + ["traitements : liste attendue"]
+    if not traitements:
+        avertissements.append("aucun traitement au périmètre : toute donnée personnelle en sort")
     ids = set()
-    for i, t in enumerate(p.get("traitements") or []):
-        nom = t.get("id") or f"traitement n° {i + 1}"
-        if t.get("id") in ids:
+    for i, t in enumerate(traitements, 1):
+        if not isinstance(t, dict):
+            erreurs.append(f"traitement n° {i} : objet attendu")
+            continue
+        nom = t["id"] if texte_non_vide(t.get("id")) else f"traitement n° {i}"
+        for champ in ("id", "nom"):
+            if not texte_non_vide(t.get(champ)):
+                erreurs.append(f"{nom} : champ manquant ou vide {champ}")
+        if nom in ids:
             erreurs.append(f"{nom} : identifiant en double")
-        ids.add(t.get("id"))
-        for champ in ("id", "nom", "formulaire", "statut", "finalites", "categories"):
-            if champ not in t:
-                erreurs.append(f"{nom} : champ manquant {champ}")
-        if t.get("statut") not in STATUTS_TRAITEMENT:
-            erreurs.append(f"{nom} : statut inconnu {t.get('statut')!r}")
-        for c in t.get("categories") or []:
-            if c not in CATEGORIES:
-                erreurs.append(f"{nom} : catégorie inconnue {c!r}")
+        ids.add(nom)
+        for champ in ("finalites", "categories"):
+            if not liste_de_textes(t.get(champ)):
+                erreurs.append(f"{nom} : {champ} : liste non vide de textes attendue")
+                t = {**t, champ: []}
+        if not liste_de_textes(t.get("chemins", []), vide_permis=True):
+            erreurs.append(f"{nom} : chemins : liste de textes attendue")
         formulaire, statut = t.get("formulaire"), t.get("statut")
-        if statut in STATUTS_ACTIFS and not str(t.get("reference") or "").strip():
+        if not isinstance(statut, str) or statut not in STATUTS_TRAITEMENT:
+            erreurs.append(f"{nom} : statut inconnu {statut!r}")
+            continue
+        if statut == "dispense":
+            if not fondement(t):
+                erreurs.append(f"{nom} : dispense sans « derogation » (fondement et justification)")
+        elif formulaire not in FORMULAIRES_DECLARATION | FORMULAIRES_AUTORISATION:
+            erreurs.append(f"{nom} : formulaire inconnu {formulaire!r} (F211, F214, F112 ou F113)")
+        if statut in ("recepisse", "autorise") and not texte_non_vide(t.get("reference")):
             erreurs.append(f"{nom} : statut {statut} sans la référence du récépissé ou de l'autorisation")
         if formulaire in FORMULAIRES_DECLARATION and statut == "autorise":
             erreurs.append(f"{nom} : une déclaration ({formulaire}) reçoit un récépissé, pas une autorisation")
         if formulaire in FORMULAIRES_AUTORISATION and statut == "recepisse":
             erreurs.append(f"{nom} : une demande d'autorisation ({formulaire}) n'est active qu'au statut autorise")
-        if "cnie" in (t.get("categories") or []) and formulaire not in FORMULAIRES_AUTORISATION:
-            erreurs.append(f"{nom} : numéro de CNIE déclaré sans autorisation (F112 ou F113 attendu)")
-        for c in sorted(set(t.get("categories") or []) & (SENSIBLES - {"cnie", "infractions"})):
-            if formulaire in FORMULAIRES_AUTORISATION:
+        verifier_categories(nom, t, erreurs, avertissements)
+        destinataires, transferts = t.get("destinataires", []), t.get("transferts", [])
+        for champ, v in (("destinataires", destinataires), ("transferts", transferts)):
+            if not (isinstance(v, list) and all(isinstance(x, dict) for x in v)):
+                erreurs.append(f"{nom} : {champ} : liste d'objets attendue")
+        destinataires = [d for d in destinataires if isinstance(d, dict)] if isinstance(destinataires, list) else []
+        transferts = [x for x in transferts if isinstance(x, dict)] if isinstance(transferts, list) else []
+        couples = set()
+        for d in destinataires:
+            qui, pays, role = d.get("nom"), d.get("pays"), d.get("role")
+            if not texte_non_vide(qui):
+                erreurs.append(f"{nom} : destinataire sans nom")
                 continue
-            if c == "sante":
-                avertissements.append(f"{nom} : santé sous {formulaire} : seulement dans le cas de l'art. 22 "
-                                      "(médecine préventive, diagnostic, soins par un praticien tenu au secret)")
-            else:
-                erreurs.append(f"{nom} : catégorie sensible {c} hors autorisation (F112 ou F113 attendu, art. 12 et 21)")
-        if "infractions" in (t.get("categories") or []):
-            erreurs.append(f"{nom} : données d'infractions (loi 09-08, art. 49 et 57) : à justifier par un texte")
-        noms_dest = set()
-        for d in t.get("destinataires") or []:
-            noms_dest.add(d.get("nom"))
-            if d.get("role") not in ROLES:
-                erreurs.append(f"{nom} : rôle inconnu pour {d.get('nom')!r}")
-            if not re.fullmatch(r"[A-Z]{2}", str(d.get("pays", ""))):
-                erreurs.append(f"{nom} : pays ISO à deux lettres attendu pour {d.get('nom')!r}")
-            if d.get("pays") not in (None, "MA") and d.get("role") != "autre":
-                if not any(x.get("destinataire") == d.get("nom") for x in t.get("transferts") or []):
-                    erreurs.append(f"{nom} : {d.get('nom')!r} hors du Maroc sans transfert (F118) décrit")
-        for x in t.get("transferts") or []:
-            if x.get("destinataire") not in noms_dest:
-                erreurs.append(f"{nom} : transfert vers {x.get('destinataire')!r} absent des destinataires")
-            if x.get("statut") not in STATUTS_TRAITEMENT:
-                erreurs.append(f"{nom} : statut de transfert inconnu {x.get('statut')!r}")
-            if x.get("statut") == "recepisse":
+            if role not in ROLES:
+                erreurs.append(f"{nom} : rôle inconnu pour {qui!r}")
+            if not (isinstance(pays, str) and re.fullmatch(r"[A-Z]{2}", pays)):
+                erreurs.append(f"{nom} : pays ISO à deux lettres attendu pour {qui!r}")
+                continue
+            couples.add((qui, pays))
+            if not liste_de_textes(d.get("hotes", []), vide_permis=True):
+                erreurs.append(f"{nom} : hotes de {qui!r} : liste de textes attendue")
+            if role == "autre":
+                if d.get("hotes"):
+                    erreurs.append(f"{nom} : {qui!r} a des hôtes appelés par le code, il reçoit donc des données : "
+                                   "le déclarer sous-traitant ou destinataire")
+                if not texte_non_vide(d.get("justification")):
+                    erreurs.append(f"{nom} : {qui!r} (rôle autre) sans « justification » qu'il ne reçoit aucune donnée")
+            elif pays != "MA" and not any(x.get("destinataire") == qui and x.get("pays") == pays for x in transferts):
+                erreurs.append(f"{nom} : {qui!r} ({pays}) hors du Maroc sans transfert (F118) pour ce pays")
+        for x in transferts:
+            qui, pays, etat = x.get("destinataire"), x.get("pays"), x.get("statut")
+            if (qui, pays) not in couples:
+                erreurs.append(f"{nom} : transfert vers {qui!r} ({pays!r}) absent des destinataires")
+            if x.get("formulaire") != "F118":
+                erreurs.append(f"{nom} : transfert vers {qui!r} : formulaire F118 attendu")
+            if not isinstance(etat, str) or etat not in STATUTS_TRAITEMENT - {"dispense"}:
+                erreurs.append(f"{nom} : statut de transfert inconnu {etat!r}")
+            if etat == "recepisse":
                 erreurs.append(f"{nom} : un transfert (F118) est autorisé, il ne reçoit pas de récépissé")
-            if x.get("statut") in STATUTS_ACTIFS and not str(x.get("reference") or "").strip():
-                erreurs.append(f"{nom} : transfert vers {x.get('destinataire')!r} autorisé sans référence")
+            if etat == "autorise" and not texte_non_vide(x.get("reference")):
+                erreurs.append(f"{nom} : transfert vers {qui!r} autorisé sans référence")
     texte = json.dumps(p, ensure_ascii=False)
     if re.search(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", texte):
         erreurs.append("le périmètre contient une adresse électronique : aucune donnée personnelle n'y a sa place")
@@ -228,6 +338,15 @@ def couvert(hotes_traceur, hotes_declares) -> bool:
     return False
 
 
+def hotes_non_couverts(hotes_traceur, hotes_declares) -> list:
+    """Hôtes connus du traceur qu'aucun hôte déclaré ne couvre."""
+    return [t for t in hotes_traceur if not couvert([t], hotes_declares)]
+
+
+def motif_chemin(rel: str, motifs) -> bool:
+    return any(fnmatch.fnmatch(rel, m) or rel.startswith(m.rstrip("/") + "/") for m in motifs)
+
+
 def index_perimetre(p: dict):
     """Renvoie (hôtes actifs, hôtes en attente, catégories actives, catégories en attente)."""
     hotes_actifs, hotes_attente = [], []
@@ -238,51 +357,80 @@ def index_perimetre(p: dict):
             continue
         actif = statut in STATUTS_ACTIFS
         (cat_actives if actif else cat_attente).update(t.get("categories") or [])
-        transferts = {x.get("destinataire"): x.get("statut") for x in t.get("transferts") or []}
+        transferts = {(x.get("destinataire"), x.get("pays")): x.get("statut") for x in t.get("transferts") or []}
         for d in t.get("destinataires") or []:
             ok = actif
-            if d.get("pays") not in (None, "MA") and d.get("role") != "autre":
-                ok = ok and transferts.get(d.get("nom")) in STATUTS_TRANSFERT_ACTIFS
+            if d.get("pays") != "MA" and d.get("role") != "autre":
+                ok = ok and transferts.get((d.get("nom"), d.get("pays"))) in STATUTS_TRANSFERT_ACTIFS
             (hotes_actifs if ok else hotes_attente).extend(d.get("hotes") or [])
     return hotes_actifs, hotes_attente, cat_actives, cat_attente - cat_actives
 
 
+def git(racine: str, *args: str) -> bytes:
+    r = subprocess.run(["git", "-c", "core.quotePath=false", *args], cwd=racine, capture_output=True)
+    if r.returncode != 0:
+        raise Invalide("impossible de lire les fichiers indexés (git)")
+    return r.stdout
+
+
 def lister_fichiers(racine: str, indexes: bool):
+    """Donne (chemin relatif, lecture, raison d'exclusion) sans jamais suivre un lien hors de la racine."""
     if indexes:
-        haut = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=racine, capture_output=True)
-        r = subprocess.run(["git", "-c", "core.quotePath=false", "diff", "--cached", "--name-only", "-z",
-                            "--diff-filter=ACMR"], cwd=racine, capture_output=True)
-        if haut.returncode != 0 or r.returncode != 0:
-            print("Erreur : impossible de lire les fichiers indexés (git).", file=sys.stderr)
-            sys.exit(2)
-        depot = haut.stdout.decode("utf-8", "replace").strip()
-        base = os.path.normcase(os.path.abspath(racine))
-        for brut in r.stdout.split(b"\0"):
-            if not brut:
+        champs = git(racine, "diff", "--cached", "--raw", "--no-abbrev", "-z", "--no-renames",
+                     "--diff-filter=ACMT", "--relative").split(b"\0")
+        for entete, nom in zip(champs[0::2], champs[1::2]):
+            _, mode, _, blob, _ = entete.decode("ascii").split()
+            rel = nom.decode("utf-8", "replace")
+            if mode in ("120000", "160000"):
+                yield rel, None, "lien symbolique ou sous-module"
                 continue
-            chemin = os.path.abspath(os.path.join(depot, brut.decode("utf-8", "replace")))
-            if os.path.normcase(chemin).startswith(base + os.sep) or os.path.normcase(chemin) == base:
-                yield chemin
+            # Contenu indexé (ce qui sera commité), pas le fichier du disque.
+            yield rel, lambda blob=blob: git(racine, "cat-file", "blob", blob), ""
         return
+    reelle = os.path.realpath(racine)
     for dossier, sous, fichiers in os.walk(racine):
         sous[:] = [s for s in sous if s not in DOSSIERS_IGNORES]
+        for s in list(sous):
+            chemin = os.path.join(dossier, s)
+            if os.path.normcase(os.path.realpath(chemin)) != os.path.normcase(os.path.join(os.path.realpath(dossier), s)):
+                sous.remove(s)
+                yield os.path.relpath(chemin, racine).replace(os.sep, "/"), None, "lien de dossier"
         for f in fichiers:
-            yield os.path.join(dossier, f)
+            chemin = os.path.join(dossier, f)
+            rel = os.path.relpath(chemin, racine).replace(os.sep, "/")
+            dedans = os.path.normcase(os.path.realpath(chemin)).startswith(os.path.normcase(reelle) + os.sep)
+            if os.path.islink(chemin) or not dedans:
+                yield rel, None, "lien symbolique"
+                continue
+
+            def lire(chemin=chemin):
+                with open(chemin, "rb") as f:
+                    return f.read(TAILLE_MAX + 1)
+
+            yield rel, lire, ""
 
 
-def a_scanner(chemin: str) -> bool:
-    nom = os.path.basename(chemin)
-    if nom in FICHIERS_IGNORES or nom.endswith(".min.js") or nom.endswith(".map"):
-        return False
-    if nom.startswith(".env") and nom != ".env.example":
-        return False  # jamais lire un fichier de secrets
-    bas = nom.lower()
-    if not any(bas.endswith(e) for e in EXTENSIONS):
-        return False
+def motifs_proteges(racine: str) -> list[str]:
+    """Motifs de .cndp-protege de la racine : ces fichiers ne sont jamais ouverts."""
     try:
-        return os.path.getsize(chemin) <= TAILLE_MAX
+        with open(os.path.join(racine, ".cndp-protege"), encoding="utf-8-sig", errors="replace") as f:
+            lignes = [x.strip().replace("\\", "/") for x in f]
     except OSError:
-        return False
+        return []
+    return [x + "*" if x.endswith("/") else x for x in lignes if x and not x.startswith(("#", "@"))]
+
+
+def raison_ignoree(rel: str, proteges) -> str:
+    nom = rel.rsplit("/", 1)[-1]
+    if nom in FICHIERS_IGNORES or nom.endswith((".min.js", ".map")):
+        return "fichier généré ou du périmètre"
+    if nom.startswith(".env") and nom != ".env.example":
+        return "fichier de secrets"  # jamais lu
+    if motif_chemin(rel, proteges):
+        return "protégé par .cndp-protege"
+    if not any(nom.lower().endswith(e) for e in EXTENSIONS):
+        return "format non analysé"
+    return ""
 
 
 TEXTE_LIBRE = (".md", ".txt")
@@ -297,86 +445,107 @@ def extrait(ligne: str) -> str:
     return ligne if len(ligne) <= 120 else ligne[:117] + "..."
 
 
-def scanner(p: dict, racine: str, indexes: bool):
-    hotes_actifs, hotes_attente, cat_actives, cat_attente = index_perimetre(p)
+def scanner(p: dict, racine: str, indexes: bool, montrer: bool = False):
+    """Renvoie (constats, couverture)."""
     ignores = list(p.get("hotes_ignores") or []) + HOTES_NEUTRES
-    constats = []  # (niveau, fichier, ligne, objet, détail)
-    hotes_vus: dict[str, tuple[str, int, int]] = {}
-    cats_vues: dict[str, tuple[str, int, int, str]] = {}
-    traceurs_vus: dict[str, tuple[str, int, int, str]] = {}
+    traitements = p.get("traitements") or []
+    global_ = index_perimetre(p)
+    # Permissions propres à chaque traitement actif : hors « chemins », leur réunion est ambiguë.
+    par_traitement = [index_perimetre({"traitements": [t]}) for t in traitements
+                      if t.get("statut") in STATUTS_ACTIFS]
+    communes = set.intersection(*(x[2] for x in par_traitement)) if par_traitement else set()
+
+    def rattacher(objet, rel, n):
+        noter("A_VERIFIER", f"{objet} : déclaré pour certains traitements seulement "
+              "(rattacher le fichier par « chemins »)", rel, n, "")
+    vus: dict[tuple, list] = {}  # (niveau, objet) -> [fichier, ligne, nombre, extrait]
+    couverture = {"lus": 0, "ignores": {}}
+    constats = []
+    proteges = motifs_proteges(racine)
     re_traceurs = [(n, re.compile(m, re.I), h) for n, m, h in TRACEURS]
     re_indices = [(c, re.compile(m, re.I)) for c, m in INDICES]
-    for chemin in lister_fichiers(racine, indexes):
-        rel = os.path.relpath(chemin, racine).replace(os.sep, "/")
-        if indexes and not os.path.isfile(chemin):
-            constats.append(("A_VERIFIER", rel, 0, "fichier indexé introuvable", "non contrôlé : vérifier à la main"))
+
+    def ignorer(rel, raison, signaler):
+        couverture["ignores"][raison] = couverture["ignores"].get(raison, 0) + 1
+        if signaler:
+            constats.append(("A_VERIFIER", rel, 0, "fichier non analysé", f"{raison} : vérifier à la main"))
+
+    def noter(niveau, objet, rel, n, ligne):
+        v = vus.get((niveau, objet))
+        if v:
+            v[2] += 1
+        else:
+            vus[(niveau, objet)] = [rel, n, 1, extrait(ligne) if montrer else ""]
+
+    for rel, lire, raison in lister_fichiers(racine, indexes):
+        if raison:
+            ignorer(rel, raison, True)
             continue
-        if not os.path.isfile(chemin) or not a_scanner(chemin):
+        raison = raison_ignoree(rel, proteges)
+        if raison:
+            ignorer(rel, raison, raison == "protégé par .cndp-protege")
             continue
         try:
-            with open(chemin, encoding="utf-8", errors="replace") as f:
-                lignes = f.readlines()
+            octets = lire()
         except OSError:
-            constats.append(("A_VERIFIER", rel, 0, "fichier illisible", "non contrôlé : vérifier à la main"))
+            ignorer(rel, "fichier illisible", True)
             continue
-        texte_libre = chemin.lower().endswith(TEXTE_LIBRE)  # documentation : jamais un écart à elle seule
-        for n, ligne in enumerate(lignes, 1):
+        if len(octets) > TAILLE_MAX:
+            ignorer(rel, "fichier de plus de 1 Mo", True)
+            continue
+        couverture["lus"] += 1
+        # Un traitement qui cite des « chemins » borne ce qui est permis dans ces fichiers.
+        propres = [t for t in traitements if motif_chemin(rel, t.get("chemins") or [])]
+        hotes_actifs, hotes_attente, cat_actives, cat_attente = \
+            index_perimetre({"traitements": propres}) if propres else global_
+        texte_libre = rel.lower().endswith(TEXTE_LIBRE)  # documentation : jamais un écart à elle seule
+        ambigu = not propres and not texte_libre and len(par_traitement) > 1
+        for n, ligne in enumerate(octets.decode("utf-8", "replace").splitlines(), 1):
             for nom, motif, hotes in re_traceurs:
                 if not motif.search(ligne):
                     continue
                 if hotes:
                     if couvert(hotes, hotes_actifs):
+                        manquants = hotes_non_couverts(hotes, hotes_actifs)
+                        if manquants:
+                            noter("A_VERIFIER", f"traceur {nom} : hôtes non déclarés {', '.join(manquants)}",
+                                  rel, n, "")
                         continue
                     niveau = "PORTE" if couvert(hotes, hotes_attente) else ("A_VERIFIER" if texte_libre else "ECART")
-                else:  # outil auto-hébergé : couvert par la catégorie des traceurs
-                    if "cookies_traceurs" in cat_actives:
-                        continue
-                    niveau = "PORTE" if "cookies_traceurs" in cat_attente else ("A_VERIFIER" if texte_libre else "ECART")
-                cle = f"{niveau}:{nom}"
-                if cle in traceurs_vus:
-                    f0, l0, c0, e0 = traceurs_vus[cle]
-                    traceurs_vus[cle] = (f0, l0, c0 + 1, e0)
+                elif "cookies_traceurs" in cat_actives:
+                    niveau = "A_VERIFIER"  # outil auto-hébergé : sa destination réelle reste à vérifier
                 else:
-                    traceurs_vus[cle] = (rel, n, 1, extrait(ligne))
+                    niveau = "PORTE" if "cookies_traceurs" in cat_attente else ("A_VERIFIER" if texte_libre else "ECART")
+                noter(niveau, f"traceur {nom}", rel, n, ligne)
             for m in RE_URL.finditer(ligne):
                 hote = m.group(1).lower()
-                if hote_correspond(hote, ignores) or hote_correspond(hote, hotes_actifs):
+                if hote_correspond(hote, ignores):
                     continue
-                niveau = "PORTE" if hote_correspond(hote, hotes_attente) else "A_VERIFIER"
-                cle = f"{niveau}:{hote}"
-                if cle in hotes_vus:
-                    f0, l0, c0 = hotes_vus[cle]
-                    hotes_vus[cle] = (f0, l0, c0 + 1)
-                else:
-                    hotes_vus[cle] = (rel, n, 1)
+                if hote_correspond(hote, hotes_actifs):
+                    if ambigu and not all(hote_correspond(hote, x[0]) for x in par_traitement):
+                        rattacher(f"hôte {hote}", rel, n)
+                    continue
+                noter("PORTE" if hote_correspond(hote, hotes_attente) else "A_VERIFIER", f"hôte {hote}", rel, n, "")
             for cat, motif in re_indices:
-                if cat in cat_actives:
+                if not motif.search(ligne):
                     continue
-                if motif.search(ligne):
-                    if cat in cat_attente:
-                        niveau = "PORTE"
-                    elif cat in SENSIBLES and not texte_libre:
-                        niveau = "ECART"
-                    else:
-                        niveau = "A_VERIFIER"
-                    cle = f"{niveau}:{cat}"
-                    if cle in cats_vues:
-                        f0, l0, c0, e0 = cats_vues[cle]
-                        cats_vues[cle] = (f0, l0, c0 + 1, e0)
-                    else:
-                        cats_vues[cle] = (rel, n, 1, extrait(ligne))
-    for cle, (f0, l0, c0, e0) in traceurs_vus.items():
-        niveau, nom = cle.split(":", 1)
-        constats.append((niveau, f0, l0, f"traceur {nom}", f"{c0} occurrence(s), première : {e0}"))
-    for cle, (f0, l0, c0) in hotes_vus.items():
-        niveau, hote = cle.split(":", 1)
-        constats.append((niveau, f0, l0, f"hôte {hote}", f"{c0} occurrence(s), première ici"))
-    for cle, (f0, l0, c0, e0) in cats_vues.items():
-        niveau, cat = cle.split(":", 1)
-        constats.append((niveau, f0, l0, f"catégorie {cat}", f"{c0} occurrence(s), première : {e0}"))
+                if cat in cat_actives:
+                    if ambigu and cat not in communes:
+                        rattacher(f"catégorie {cat}", rel, n)
+                    continue
+                if cat in cat_attente:
+                    niveau = "PORTE"
+                elif cat in SENSIBLES and not texte_libre:
+                    niveau = "ECART"
+                else:
+                    niveau = "A_VERIFIER"
+                noter(niveau, f"catégorie {cat}", rel, n, ligne)
+    for (niveau, objet), (f, n, nombre, ex) in vus.items():
+        detail = f"{nombre} occurrence(s), première ici" + (f" : {ex}" if ex else "")
+        constats.append((niveau, f, n, objet, detail))
     ordre = {"ECART": 0, "PORTE": 1, "A_VERIFIER": 2}
     constats.sort(key=lambda c: (ordre[c[0]], c[1], c[2]))
-    return constats
+    return constats, couverture
 
 
 ACTIONS = {
@@ -401,54 +570,57 @@ def main() -> int:
     s.add_argument("--racine", default=".")
     s.add_argument("--git-indexe", action="store_true", help="seulement les fichiers indexés (crochet pre-commit)")
     s.add_argument("--json", action="store_true", help="sortie JSON")
+    s.add_argument("--strict", action="store_true", help="code 3 tant qu'il reste une porte ou un point à vérifier")
+    s.add_argument("--montrer-extraits", action="store_true",
+                   help="affiche la ligne trouvée ; pour l'utilisateur sur son poste, jamais dans le contexte d'un agent")
     a = ap.parse_args()
 
     try:
-        p = lire_perimetre(a.perimetre)
-    except FileNotFoundError:
-        print(f"Erreur : périmètre introuvable : {a.perimetre}", file=sys.stderr)
-        return 2
-    except json.JSONDecodeError as e:
-        print(f"PÉRIMÈTRE INVALIDE : JSON illisible ({e})")
-        return 1
-
-    avertissements: list[str] = []
-    erreurs = verifier_perimetre(p, avertissements)
-    for x in avertissements:
-        print(f"  ATTENTION : {x}")
-    if a.commande == "verifier":
+        indexes = a.commande == "scanner" and a.git_indexe
+        p = lire_perimetre(a.perimetre, indexes)
+        avertissements: list[str] = []
+        erreurs = verifier_perimetre(p, avertissements)
+        for x in avertissements:
+            print(f"  ATTENTION : {x}", file=sys.stderr)
         if erreurs:
-            print("PÉRIMÈTRE INVALIDE")
+            print("PÉRIMÈTRE INVALIDE" + ("" if a.commande == "verifier" else " : corriger avant de scanner"))
             for e in erreurs:
                 print(f"  - {e}")
             return 1
-        print(f"Périmètre valide : {len(p['traitements'])} traitement(s), vérifié le {p['verifie_le']}.")
-        return 0
-
-    if erreurs:
-        print("PÉRIMÈTRE INVALIDE : corriger avant de scanner")
-        for e in erreurs:
-            print(f"  - {e}")
-        return 1
-    if not os.path.isdir(a.racine):
-        print(f"Erreur : dossier introuvable : {a.racine}", file=sys.stderr)
+        if a.commande == "verifier":
+            print(f"Périmètre bien formé : {len(p['traitements'])} traitement(s), vérifié le {p['verifie_le']}. "
+                  "Les références de récépissé ne sont pas vérifiables par l'outil.")
+            return 0
+        if not os.path.isdir(a.racine):
+            print(f"Erreur : dossier introuvable : {a.racine}", file=sys.stderr)
+            return 2
+        constats, couverture = scanner(p, a.racine, a.git_indexe, a.montrer_extraits)
+    except FileNotFoundError:
+        print(f"Erreur : périmètre introuvable : {a.perimetre}", file=sys.stderr)
         return 2
-    constats = scanner(p, a.racine, a.git_indexe)
+    except (Invalide, OSError) as e:
+        print(f"PÉRIMÈTRE INVALIDE ou contrôle impossible : {e}")
+        return 1 if "JSON" in str(e) else 2
+
+    compte = {k: sum(1 for c in constats if c[0] == k) for k in ACTIONS}
+    ignores = ", ".join(f"{r} : {n}" for r, n in sorted(couverture["ignores"].items())) or "aucun"
+    code = 1 if compte["ECART"] else 3 if a.strict and constats else 0
     if a.json:
-        print(json.dumps([dict(zip(("niveau", "fichier", "ligne", "objet", "detail"), c)) for c in constats],
-                         ensure_ascii=False, indent=2))
-    else:
-        compte = {k: sum(1 for c in constats if c[0] == k) for k in ACTIONS}
-        print(f"Garde CNDP : {compte['ECART']} écart(s), {compte['PORTE']} porte(s) à fermer, "
-              f"{compte['A_VERIFIER']} point(s) à vérifier (périmètre du {p['verifie_le']}).")
-        for niveau in ACTIONS:
-            lignes = [c for c in constats if c[0] == niveau]
-            if not lignes:
-                continue
-            print(f"\n{niveau} — {ACTIONS[niveau]}")
-            for _, f, n, objet, detail in lignes:
-                print(f"  {f}:{n}  {objet}  |  {detail}")
-    return 1 if any(c[0] == "ECART" for c in constats) else 0
+        print(json.dumps({"code": code, "avertissements": avertissements, "couverture": couverture,
+                          "constats": [dict(zip(("niveau", "fichier", "ligne", "objet", "detail"), c))
+                                       for c in constats]}, ensure_ascii=False, indent=2))
+        return code
+    print(f"Garde CNDP : {compte['ECART']} écart(s), {compte['PORTE']} porte(s) à fermer, "
+          f"{compte['A_VERIFIER']} point(s) à vérifier (périmètre du {p['verifie_le']}).")
+    print(f"Couverture : {couverture['lus']} fichier(s) analysé(s) ; non analysés : {ignores}.")
+    for niveau in ACTIONS:
+        lignes = [c for c in constats if c[0] == niveau]
+        if not lignes:
+            continue
+        print(f"\n{niveau} — {ACTIONS[niveau]}")
+        for _, f, n, objet, detail in lignes:
+            print(f"  {f}:{n}  {objet}  |  {detail}")
+    return code
 
 
 if __name__ == "__main__":

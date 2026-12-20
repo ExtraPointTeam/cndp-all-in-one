@@ -9,7 +9,7 @@ Sources : code (dépendances, variables d'environnement, appels réseau, balises
 
 ```
 Le prestataire reçoit-il ou peut-il voir des données personnelles du traitement ?
-├─ Non (registraire de domaine, fournisseur de polices auto-hébergées, banque de l'entreprise…)
+├─ Non, après vérification (souvent : registraire de domaine, polices auto-hébergées, banque de l'entreprise…)
 │    → rien à déposer, rien à joindre. Une ligne au registre suffit.
 ├─ Il achemine seulement un message demandé par la personne, sans recevoir le fichier
 │  (opérateur téléphonique, messagerie utilisée à la main depuis un téléphone)
@@ -36,14 +36,14 @@ Points d'attention :
 
 ## 3. Faut-il demander un écrit au prestataire ?
 
-Par défaut **non** : l'accord de traitement public, accepté en ligne, est le contrat de l'art. 23 et la garantie de l'art. 44, 3°. Les grands prestataires ne signent pas de document sur mesure pour une offre standard ; le leur demander retarde le dossier sans le renforcer.
+Par défaut **non**, quand l'accord de traitement public, accepté en ligne, tient lieu de contrat (art. 23) et apporte les garanties présentées au titre de l'art. 44, 3° : vérifier d'abord sa version en vigueur, le produit, le compte, la preuve d'acceptation, les sous-traitants ultérieurs et les transferts. Les grands prestataires ne signent pas de document sur mesure pour une offre standard ; le leur demander retarde le dossier sans le renforcer.
 
 Demander un écrit **seulement** si :
 - aucun accord de traitement n'existe, ou il est très ancien, ou il ne couvre pas ce que la loi exige (n'agir que sur instruction, sécurité : art. 23 et 25 ; secret : art. 26) ni ce qu'on attend en pratique (sous-traitance ultérieure, restitution ou effacement en fin de contrat) ;
 - l'identité de la société contractante, ses pays de traitement, ses durées de conservation ou ses sous-traitants sont incertains et nécessaires au F118 ;
 - le prestataire est petit et peut signer une clause de sous-traitance bâtie sur l'exemple publié dans les mentions types de la CNDP.
 
-Méthode, canal, questions fermées, relances, réponses de robots, modèles et transformation de l'échange en pièce : `ecrire-aux-prestataires.md`. Écrire dès la Phase 4. **Le dépôt n'attend pas** : une réponse qui arrive après se transmet en complément.
+Méthode, canal, questions fermées, relances, réponses de robots, modèles et transformation de l'échange en pièce : `ecrire-aux-prestataires.md`. Écrire dès la Phase 4. Le dépôt n'attend pas une réponse de confirmation, qui se transmet en complément ; la signature d'un volet attend quand un élément essentiel (entité, pays, garanties) manque.
 
 ## 4. Remplir le F118 d'un grand prestataire
 - Destinataire : entité contractante exacte (celle de l'accord de traitement), adresse, pays ; contact protection des données tel que publié ; représentant légal « non communiqué » si le prestataire ne le donne pas.

@@ -1,6 +1,6 @@
 # Documents confidentiels, données de personnes et lectures par erreur
 
-Degré de certitude : **T** = texte lu, **I** = interprétation retenue parce qu'elle ne laisse aucun manquement.
+Degré de certitude : **T** = texte lu, **I** = interprétation retenue par prudence, à confirmer par un juriste en cas d'enjeu.
 
 ## 1. Bases juridiques
 
@@ -40,8 +40,10 @@ Attention : « politique de confidentialité » désigne d'ordinaire une notice 
    - document d'un tiers ou sous accord de confidentialité : refuser, car l'utilisateur ne peut pas lever seul une obligation envers un tiers ; proposer qu'il donne lui-même les faits utiles ;
    - document de l'entreprise elle-même : l'utilisateur décide ; noter sa décision au journal.
 5. **Proposer les suites**, sans en minimiser aucune :
-   - supprimer la conversation, et vérifier dans les réglages du compte chez le fournisseur ce qu'il conserve et s'il s'en sert pour entraîner ses modèles ;
-   - relire l'accord de confidentialité : s'il impose de prévenir l'autre partie d'une divulgation non autorisée, préparer ce message (l'utilisateur l'envoie) ;
+   - conserver d'abord la preuve minimale (date, fichier, empreinte, étendue), sans recopier le contenu ;
+   - délimiter l'étendue (ce qui a été lu, transmis, écrit, et où) et révoquer les secrets exposés ;
+   - relire l'accord de confidentialité et les obligations applicables : s'ils imposent de prévenir l'autre partie, préparer ce message (l'utilisateur l'envoie) ;
+   - ensuite seulement, demander la suppression de la conversation et vérifier dans les réglages du compte ce que le fournisseur conserve et s'il s'en sert pour entraîner ses modèles : la suppression ne garantit pas l'effacement chez lui, et ne doit pas détruire une preuve utile en cas de litige ;
    - si des données de personnes sont en cause et que la sécurité de leur traitement a été atteinte, le noter au registre du dossier CNDP et en tenir compte dans les risques (`references/protection-utilisateur.md` §6) ;
    - empêcher la répétition : ajouter le chemin à `.cndp-protege`, déplacer les documents protégés hors du dossier de travail.
 6. **Ne pas se corriger en silence** : une erreur découverte plus tard se déclare de la même façon, avec la date de la lecture et celle de la découverte.

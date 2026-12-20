@@ -36,7 +36,7 @@ Documentation of the four skills. For installation and an overview, see the [REA
 python scripts/check_dossier.py --dossier <file folder> --manifeste <manifest>
 ```
 
-Exit codes: 0 pass, 1 failure, 2 partial check (PDF library missing). The manifest format is described in `references/depot-et-suivi.md`.
+Exit codes: 0 nothing found, 1 problem, 2 check impossible, 3 review required. The manifest format is described in `references/depot-et-suivi.md`.
 
 **Limits:** you sign, send, pay, accept terms and type passwords yourself. The embedded knowledge is dated 19 December 2026 and works offline: check the official source before filing.
 
@@ -51,7 +51,7 @@ python scripts/garde_code.py verifier --perimetre cndp-perimetre.json
 python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 ```
 
-`--git-indexe` checks staged files only (pre-commit hook); `--json` gives JSON output. Findings: `ECART` (out of scope, exit code 1), `PORTE` (declared but not yet approved), `A_VERIFIER` (to be decided one by one). Installing it in your project (agent instructions, pre-commit hook, CI step) requires your consent.
+`--git-indexe` checks staged files only (pre-commit hook); `--json` gives JSON output. Findings: `ECART` (out of scope, exit code 1), `PORTE` (declared but not yet approved), `A_VERIFIER` (to be decided one by one). `--strict` returns exit code 3 while a gate or a point to check remains. Installing it in your project (agent instructions, pre-commit hook, CI step) requires your consent.
 
 **Limits:** the scanner looks for technical signatures. A clean result is not proof of compliance.
 
@@ -62,6 +62,7 @@ python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 **How it works:** a warning and five questions at the start (NDA documents, places never to read, log location, vendor settings, automatic guard); a written commitment from the agent; protected documents are never read and recursive searches over them are blocked. After an accidental read the agent stops, says so, records an incident with the file’s fingerprint and treats itself as bound by the NDA.
 
 ```
+python scripts/journal.py init --journal <log>
 python scripts/journal.py ajouter --journal <log> --type NOTE --texte "..."
 python scripts/journal.py verifier --journal <log>
 python scripts/journal.py sceau --journal <log>
@@ -129,7 +130,7 @@ Documentation des quatre skills. Pour l’installation et la vue d’ensemble, v
 python scripts/check_dossier.py --dossier <dossier> --manifeste <manifeste>
 ```
 
-Codes de sortie : 0 conforme, 1 échec, 2 contrôle partiel (bibliothèque PDF absente). Le format du manifeste est décrit dans `references/depot-et-suivi.md`.
+Codes de sortie : 0 rien à signaler, 1 anomalie, 2 contrôle impossible, 3 revue requise. Le format du manifeste est décrit dans `references/depot-et-suivi.md`.
 
 **Limites :** la signature, l’envoi, le paiement, l’acceptation de conditions et les mots de passe restent vos actes. Les connaissances embarquées datent du 19 décembre 2026 et fonctionnent hors ligne : vérifiez la source officielle avant de déposer.
 
@@ -144,7 +145,7 @@ python scripts/garde_code.py verifier --perimetre cndp-perimetre.json
 python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 ```
 
-`--git-indexe` ne contrôle que les fichiers indexés (crochet pre-commit) ; `--json` donne une sortie JSON. Constats : `ECART` (hors périmètre, code de sortie 1), `PORTE` (déclaré mais pas encore accordé), `A_VERIFIER` (à trancher un par un). L’installation dans votre projet (consignes de l’agent, crochet pre-commit, étape CI) demande votre accord.
+`--git-indexe` ne contrôle que les fichiers indexés (crochet pre-commit) ; `--json` donne une sortie JSON. Constats : `ECART` (hors périmètre, code de sortie 1), `PORTE` (déclaré mais pas encore accordé), `A_VERIFIER` (à trancher un par un). `--strict` rend le code 3 tant qu’il reste une porte ou un point à vérifier. L’installation dans votre projet (consignes de l’agent, crochet pre-commit, étape CI) demande votre accord.
 
 **Limites :** le script cherche des signatures techniques. Un résultat sans écart ne prouve pas la conformité.
 
@@ -155,6 +156,7 @@ python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 **Fonctionnement :** un avertissement et cinq questions au départ (documents sous NDA, emplacements à ne jamais lire, emplacement du journal, réglages du fournisseur, garde automatique) ; un engagement écrit de l’agent ; les documents protégés ne sont jamais lus et les recherches récursives sur eux sont bloquées. Après une lecture par erreur, l’agent s’arrête, le dit, consigne un incident avec l’empreinte du fichier et se tient pour lié par le NDA.
 
 ```
+python scripts/journal.py init --journal <journal>
 python scripts/journal.py ajouter --journal <journal> --type NOTE --texte "..."
 python scripts/journal.py verifier --journal <journal>
 python scripts/journal.py sceau --journal <journal>
@@ -222,7 +224,7 @@ Documentación de las cuatro skills. Para la instalación y la visión general, 
 python scripts/check_dossier.py --dossier <carpeta> --manifeste <manifiesto>
 ```
 
-Códigos de salida: 0 correcto, 1 error, 2 revisión parcial (falta la biblioteca de PDF). El formato del manifiesto se describe en `references/depot-et-suivi.md`.
+Códigos de salida: 0 sin observaciones, 1 problema, 2 control imposible, 3 revisión necesaria. El formato del manifiesto se describe en `references/depot-et-suivi.md`.
 
 **Límites:** firmar, enviar, pagar, aceptar condiciones e introducir contraseñas son actos tuyos. Los conocimientos incluidos están fechados el 19 de diciembre de 2026 y funcionan sin conexión: comprueba la fuente oficial antes de presentar.
 
@@ -237,7 +239,7 @@ python scripts/garde_code.py verifier --perimetre cndp-perimetre.json
 python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 ```
 
-`--git-indexe` revisa solo los archivos preparados (gancho pre-commit); `--json` devuelve JSON. Resultados: `ECART` (fuera del perímetro, código de salida 1), `PORTE` (declarado pero aún sin autorizar), `A_VERIFIER` (hay que decidir caso por caso). Instalarla en tu proyecto (instrucciones del agente, gancho pre-commit, paso de CI) requiere tu consentimiento.
+`--git-indexe` revisa solo los archivos preparados (gancho pre-commit); `--json` devuelve JSON. Resultados: `ECART` (fuera del perímetro, código de salida 1), `PORTE` (declarado pero aún sin autorizar), `A_VERIFIER` (hay que decidir caso por caso). `--strict` devuelve el código 3 mientras quede una puerta o un punto por verificar. Instalarla en tu proyecto (instrucciones del agente, gancho pre-commit, paso de CI) requiere tu consentimiento.
 
 **Límites:** el script busca firmas técnicas. Un resultado limpio no demuestra el cumplimiento.
 
@@ -248,6 +250,7 @@ python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 **Funcionamiento:** una advertencia y cinco preguntas al empezar (documentos con NDA, ubicaciones que nunca debe leer, ubicación del registro, ajustes del proveedor, protección automática); un compromiso escrito del agente; los documentos protegidos nunca se leen y las búsquedas recursivas sobre ellos se bloquean. Tras una lectura por error, el agente se detiene, lo dice, registra un incidente con la huella del archivo y se considera sujeto al NDA.
 
 ```
+python scripts/journal.py init --journal <registro>
 python scripts/journal.py ajouter --journal <registro> --type NOTE --texte "..."
 python scripts/journal.py verifier --journal <registro>
 python scripts/journal.py sceau --journal <registro>
@@ -315,7 +318,7 @@ Documentazione delle quattro skill. Per l’installazione e la panoramica, vedi 
 python scripts/check_dossier.py --dossier <cartella> --manifeste <manifesto>
 ```
 
-Codici di uscita: 0 superato, 1 errore, 2 controllo parziale (libreria PDF mancante). Il formato del manifesto è descritto in `references/depot-et-suivi.md`.
+Codici di uscita: 0 nulla da segnalare, 1 problema, 2 controllo impossibile, 3 revisione necessaria. Il formato del manifesto è descritto in `references/depot-et-suivi.md`.
 
 **Limiti:** firma, invio, pagamento, accettazione delle condizioni e password restano azioni tue. Le conoscenze incluse sono aggiornate al 19 dicembre 2026 e funzionano offline: controlla la fonte ufficiale prima del deposito.
 
@@ -330,7 +333,7 @@ python scripts/garde_code.py verifier --perimetre cndp-perimetre.json
 python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 ```
 
-`--git-indexe` controlla solo i file in staging (hook pre-commit); `--json` produce un output JSON. Esiti: `ECART` (fuori perimetro, codice di uscita 1), `PORTE` (dichiarato ma non ancora autorizzato), `A_VERIFIER` (da decidere caso per caso). L’installazione nel tuo progetto (istruzioni dell’agente, hook pre-commit, passaggio di CI) richiede il tuo consenso.
+`--git-indexe` controlla solo i file in staging (hook pre-commit); `--json` produce un output JSON. Esiti: `ECART` (fuori perimetro, codice di uscita 1), `PORTE` (dichiarato ma non ancora autorizzato), `A_VERIFIER` (da decidere caso per caso). `--strict` restituisce il codice 3 finché resta una porta o un punto da verificare. L’installazione nel tuo progetto (istruzioni dell’agente, hook pre-commit, passaggio di CI) richiede il tuo consenso.
 
 **Limiti:** lo script cerca firme tecniche. Un risultato pulito non prova la conformità.
 
@@ -341,6 +344,7 @@ python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 **Funzionamento:** un’avvertenza e cinque domande all’inizio (documenti sotto NDA, posizioni da non leggere mai, posizione del registro, impostazioni del fornitore, protezione automatica); un impegno scritto dell’agente; i documenti protetti non vengono mai letti e le ricerche ricorsive su di essi sono bloccate. Dopo una lettura per errore, l’agente si ferma, lo dichiara, registra un incidente con l’impronta del file e si considera vincolato dall’NDA.
 
 ```
+python scripts/journal.py init --journal <registro>
 python scripts/journal.py ajouter --journal <registro> --type NOTE --texte "..."
 python scripts/journal.py verifier --journal <registro>
 python scripts/journal.py sceau --journal <registro>
@@ -414,7 +418,7 @@ python scripts/check_dossier.py --dossier <folder> --manifeste <manifest>
 
 </div>
 
-رموز الخروج: 0 سليم، و1 فشل، و2 فحص جزئي (مكتبة PDF غير مثبتة). صيغة ملف البيان (manifest) موضحة في `references/depot-et-suivi.md`.
+رموز الخروج: 0 لا ملاحظات، و1 خلل، و2 تعذّر الفحص، و3 تلزم مراجعة. صيغة ملف البيان (manifest) موضحة في `references/depot-et-suivi.md`.
 
 **الحدود:** التوقيع والإرسال والأداء وقبول الشروط وإدخال كلمات السر أفعال تقوم بها أنت. المعارف المضمَّنة محيَّنة إلى 19 دجنبر 2026 وتعمل دون اتصال، فتحقق من المصدر الرسمي قبل الإيداع.
 
@@ -433,7 +437,7 @@ python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 
 </div>
 
-يقتصر الخيار `--git-indexe` على الملفات المضافة إلى الفهرس (خطاف pre-commit)، ويعطي `--json` النتيجة بصيغة JSON. النتائج: `ECART` (خارج النطاق، رمز الخروج 1)، و`PORTE` (مصرَّح به ولم يُرخَّص بعد)، و`A_VERIFIER` (يُبتّ فيه حالة بحالة). ولا يُثبَّت في مشروعك (تعليمات الوكيل، خطاف pre-commit، مرحلة التكامل المستمر) إلا بموافقتك.
+يقتصر الخيار `--git-indexe` على الملفات المضافة إلى الفهرس (خطاف pre-commit)، ويعطي `--json` النتيجة بصيغة JSON. النتائج: `ECART` (خارج النطاق، رمز الخروج 1)، و`PORTE` (مصرَّح به ولم يُرخَّص بعد)، و`A_VERIFIER` (يُبتّ فيه حالة بحالة). ويعيد الخيار `--strict` الرمز 3 ما دام هناك باب لم يُغلق أو نقطة تنتظر التحقق. ولا يُثبَّت في مشروعك (تعليمات الوكيل، خطاف pre-commit، مرحلة التكامل المستمر) إلا بموافقتك.
 
 **الحدود:** يبحث البرنامج عن بصمات تقنية، وخلوّ النتيجة من الفوارق ليس دليلًا على المطابقة.
 
@@ -446,6 +450,7 @@ python scripts/garde_code.py scanner --perimetre cndp-perimetre.json --racine .
 <div dir="ltr">
 
 ```
+python scripts/journal.py init --journal <log>
 python scripts/journal.py ajouter --journal <log> --type NOTE --texte "..."
 python scripts/journal.py verifier --journal <log>
 python scripts/journal.py sceau --journal <log>

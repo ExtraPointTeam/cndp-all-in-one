@@ -13,9 +13,9 @@ Publisher: Extra Point (https://www.extrapoint.ma). Last updated: 20 December 20
 CNDP All-in-One is a set of four skills: instructions, reference files and local scripts. It includes no online service, no server, no audience measurement and no tracker.
 
 - **The publisher receives no data.** Nothing you give the skills (company facts, forms, documents, emails, code) is sent to Extra Point.
-- **The skills run inside your assistant** (Claude, ChatGPT, Codex or another). The data you give it is processed by the vendor of that assistant, under its own terms and privacy policy. `cndp-user-protector` reminds you of this before any work and helps you limit what the assistant reads.
+- **The skills run inside your assistant** (Claude, ChatGPT, Codex or another). The data you give it is processed by the vendor of that assistant, under its own terms and privacy policy. With a remote model, what the assistant reads leaves your computer; with a local model, check where logs and copies go. `cndp-user-protector` reminds you of this before any work and helps you limit what the assistant reads.
 - **The scripts** (`check_dossier.py`, `garde_code.py`, `journal.py`, `garde_nda.py`, `masquer.py`, `nettoyer_metadonnees.py`, `verifier_texte.py`) read and write files on your computer and make no network calls.
-- **The evidence log** and the `.cndp-protege` file stay in your working folder. The log holds only descriptions, paths and file fingerprints, never file contents.
+- **The evidence log** and the `.cndp-protege` file stay in your working folder. The log holds only descriptions, paths and file fingerprints, never file contents. Keep that folder private (outside code repositories and synchronised folders) and decide how long to keep it; the log refuses email addresses, phone and identity numbers but does not recognise names.
 - **The masking script** writes a masked copy; the mapping table it can produce contains the real values and stays with you.
 - **Sensitive documents** (copies of identity documents, confidential contracts, credentials) stay in your working folder: the skills instruct the assistant not to send them anywhere without your express consent.
 
@@ -46,9 +46,9 @@ This policy covers the skills only. Data processed when you visit the publisher�
 CNDP All-in-One est un ensemble de quatre skills : des instructions, des fichiers de référence et des scripts locaux. Il ne comporte aucun service en ligne, aucun serveur, aucune mesure d’audience et aucun traceur.
 
 - **L’éditeur ne reçoit aucune donnée.** Rien de ce que vous confiez aux skills (faits de l’entreprise, formulaires, pièces, courriels, code) n’est transmis à Extra Point.
-- **Les skills s’exécutent dans votre assistant** (Claude, ChatGPT, Codex ou autre). Les données que vous lui confiez sont traitées par le fournisseur de cet assistant, selon ses propres conditions et sa propre politique de confidentialité. `cndp-user-protector` vous le rappelle avant tout travail et vous aide à limiter ce que l’assistant lit.
+- **Les skills s’exécutent dans votre assistant** (Claude, ChatGPT, Codex ou autre). Les données que vous lui confiez sont traitées par le fournisseur de cet assistant, selon ses propres conditions et sa propre politique de confidentialité. Avec un modèle distant, ce que l’assistant lit quitte votre poste ; avec un modèle local, vérifiez où vont les journaux et les copies. `cndp-user-protector` vous le rappelle avant tout travail et vous aide à limiter ce que l’assistant lit.
 - **Les scripts** (`check_dossier.py`, `garde_code.py`, `journal.py`, `garde_nda.py`, `masquer.py`, `nettoyer_metadonnees.py`, `verifier_texte.py`) lisent et écrivent des fichiers sur votre poste et n’effectuent aucun appel réseau.
-- **Le journal de preuves** et le fichier `.cndp-protege` restent dans votre dossier de travail. Le journal ne contient que des descriptions, des chemins et des empreintes de fichiers, jamais leur contenu.
+- **Le journal de preuves** et le fichier `.cndp-protege` restent dans votre dossier de travail. Le journal ne contient que des descriptions, des chemins et des empreintes de fichiers, jamais leur contenu. Gardez ce dossier privé (hors dépôts de code et dossiers synchronisés) et fixez sa durée de conservation ; le journal refuse les adresses électroniques, les numéros de téléphone et de pièce d’identité, mais ne reconnaît pas les noms.
 - **Le script de masquage** écrit une copie masquée ; la table de correspondance qu’il peut produire contient les vraies valeurs et reste chez vous.
 - **Les pièces sensibles** (copie de pièce d’identité, contrats confidentiels, accès) restent dans votre dossier de travail : les skills demandent à l’assistant de ne les envoyer nulle part sans votre accord exprès.
 
@@ -79,9 +79,9 @@ Editor: Extra Point (https://www.extrapoint.ma). Última actualización: 20 de d
 CNDP All-in-One es un conjunto de cuatro skills: instrucciones, archivos de referencia y scripts locales. No incluye ningún servicio en línea, ningún servidor, ninguna medición de audiencia ni rastreador alguno.
 
 - **El editor no recibe ningún dato.** Nada de lo que confíes a las skills (datos de la empresa, formularios, documentos, correos, código) se transmite a Extra Point.
-- **Las skills se ejecutan dentro de tu asistente** (Claude, ChatGPT, Codex u otro). Los datos que le confíes los trata el proveedor de ese asistente, según sus propias condiciones y su política de privacidad. `cndp-user-protector` te lo recuerda antes de cualquier trabajo y te ayuda a limitar lo que lee el asistente.
+- **Las skills se ejecutan dentro de tu asistente** (Claude, ChatGPT, Codex u otro). Los datos que le confíes los trata el proveedor de ese asistente, según sus propias condiciones y su política de privacidad. Con un modelo remoto, lo que lee el asistente sale de tu equipo; con un modelo local, comprueba adónde van los registros y las copias. `cndp-user-protector` te lo recuerda antes de cualquier trabajo y te ayuda a limitar lo que lee el asistente.
 - **Los scripts** (`check_dossier.py`, `garde_code.py`, `journal.py`, `garde_nda.py`, `masquer.py`, `nettoyer_metadonnees.py`, `verifier_texte.py`) leen y escriben archivos en tu equipo y no realizan llamadas de red.
-- **El registro de pruebas** y el archivo `.cndp-protege` permanecen en tu carpeta de trabajo. El registro solo contiene descripciones, rutas y huellas de archivos, nunca su contenido.
+- **El registro de pruebas** y el archivo `.cndp-protege` permanecen en tu carpeta de trabajo. El registro solo contiene descripciones, rutas y huellas de archivos, nunca su contenido. Mantén esa carpeta privada (fuera de repositorios de código y carpetas sincronizadas) y fija su plazo de conservación; el registro rechaza correos, teléfonos y números de documento, pero no reconoce nombres.
 - **El script de enmascaramiento** escribe una copia enmascarada; la tabla de correspondencia que puede generar contiene los valores reales y se queda contigo.
 - **Los documentos sensibles** (copia de un documento de identidad, contratos confidenciales, credenciales) permanecen en tu carpeta de trabajo: las skills piden al asistente que no los envíe a ninguna parte sin tu consentimiento expreso.
 
@@ -112,9 +112,9 @@ Editore: Extra Point (https://www.extrapoint.ma). Ultimo aggiornamento: 20 dicem
 CNDP All-in-One è un insieme di quattro skill: istruzioni, file di riferimento e script locali. Non comprende alcun servizio online, alcun server, alcuna misurazione del pubblico né alcun tracciatore.
 
 - **L’editore non riceve alcun dato.** Nulla di ciò che affidi alle skill (informazioni aziendali, moduli, documenti, email, codice) viene trasmesso a Extra Point.
-- **Le skill vengono eseguite nel tuo assistente** (Claude, ChatGPT, Codex o altro). I dati che gli affidi sono trattati dal fornitore di quell’assistente, secondo le sue condizioni e la sua informativa sulla privacy. `cndp-user-protector` te lo ricorda prima di ogni lavoro e ti aiuta a limitare ciò che l’assistente legge.
+- **Le skill vengono eseguite nel tuo assistente** (Claude, ChatGPT, Codex o altro). I dati che gli affidi sono trattati dal fornitore di quell’assistente, secondo le sue condizioni e la sua informativa sulla privacy. Con un modello remoto, ciò che l’assistente legge esce dal tuo computer; con un modello locale, controlla dove finiscono registri e copie. `cndp-user-protector` te lo ricorda prima di ogni lavoro e ti aiuta a limitare ciò che l’assistente legge.
 - **Gli script** (`check_dossier.py`, `garde_code.py`, `journal.py`, `garde_nda.py`, `masquer.py`, `nettoyer_metadonnees.py`, `verifier_texte.py`) leggono e scrivono file sul tuo computer e non effettuano chiamate di rete.
-- **Il registro delle prove** e il file `.cndp-protege` restano nella tua cartella di lavoro. Il registro contiene solo descrizioni, percorsi e impronte dei file, mai il loro contenuto.
+- **Il registro delle prove** e il file `.cndp-protege` restano nella tua cartella di lavoro. Il registro contiene solo descrizioni, percorsi e impronte dei file, mai il loro contenuto. Tieni privata quella cartella (fuori da repository di codice e cartelle sincronizzate) e stabilisci la durata di conservazione; il registro rifiuta email, numeri di telefono e di documento, ma non riconosce i nomi.
 - **Lo script di mascheramento** scrive una copia mascherata; la tabella di corrispondenza che può produrre contiene i valori reali e resta a te.
 - **I documenti sensibili** (copia di un documento d’identità, contratti riservati, credenziali) restano nella tua cartella di lavoro: le skill chiedono all’assistente di non inviarli da nessuna parte senza il tuo consenso esplicito.
 
@@ -147,9 +147,9 @@ La presente informativa riguarda soltanto le skill. I dati trattati quando visit
 CNDP All-in-One مجموعة من أربع مهارات تتكون من تعليمات وملفات مرجعية وبرامج نصية محلية. لا تتضمن أي خدمة على الإنترنت، ولا أي خادم، ولا قياسًا للزيارات، ولا أي أداة تتبع.
 
 - **لا يتوصل الناشر بأي معطى.** لا يُرسل إلى Extra Point أي شيء مما تعهد به إلى المهارات (معطيات المقاولة، والاستمارات، والوثائق، والرسائل، والشيفرة).
-- **تعمل المهارات داخل مساعدك** (Claude أو ChatGPT أو Codex أو غيرها). المعطيات التي تعهد بها إليه يعالجها مزوّد ذلك المساعد وفق شروطه وسياسة الخصوصية الخاصة به. وتذكّرك `cndp-user-protector` بذلك قبل أي عمل، وتساعدك على الحد مما يقرؤه المساعد.
+- **تعمل المهارات داخل مساعدك** (Claude أو ChatGPT أو Codex أو غيرها). المعطيات التي تعهد بها إليه يعالجها مزوّد ذلك المساعد وفق شروطه وسياسة الخصوصية الخاصة به. ففي حال النموذج البعيد يغادر ما يقرؤه المساعد حاسوبك، وفي حال النموذج المحلي تحقق من وجهة السجلات والنسخ. وتذكّرك `cndp-user-protector` بذلك قبل أي عمل، وتساعدك على الحد مما يقرؤه المساعد.
 - **البرامج النصية** (`check_dossier.py` و`garde_code.py` و`journal.py` و`garde_nda.py` و`masquer.py` و`nettoyer_metadonnees.py` و`verifier_texte.py`) تقرأ الملفات وتكتبها على حاسوبك، ولا تجري أي اتصال بالشبكة.
-- **يبقى سجل الأدلة** وملف `.cndp-protege` في مجلد عملك. لا يتضمن السجل سوى أوصاف ومسارات وبصمات للملفات، دون محتواها أبدًا.
+- **يبقى سجل الأدلة** وملف `.cndp-protege` في مجلد عملك. لا يتضمن السجل سوى أوصاف ومسارات وبصمات للملفات، دون محتواها أبدًا. احرص على أن يبقى المجلد خاصًا (خارج مستودعات الشيفرة والمجلدات المتزامنة) وحدّد مدة الاحتفاظ به؛ ويرفض السجل عناوين البريد وأرقام الهاتف وأرقام الهوية، لكنه لا يتعرف على الأسماء.
 - **برنامج إخفاء المعطيات** ينتج نسخة مخفية، أما جدول المطابقة الذي يمكنه إنشاؤه فيتضمن القيم الحقيقية ويبقى عندك.
 - **تبقى الوثائق الحساسة** (نسخة من وثيقة الهوية، والعقود السرية، وبيانات الولوج) في مجلد عملك، إذ تطلب المهارات من المساعد ألا يرسلها إلى أي جهة دون موافقتك الصريحة.
 

@@ -32,9 +32,9 @@ Qui envoie : l'utilisateur, ou l'agent sur accord exprès de l'utilisateur pour 
 | **Rattachement à un document précis** | « Does your DPA at <URL>, version <date>, apply to our account today, without amendment? Yes / No » | Empêche la réponse « voir notre site » ; fixe la version qui sera jointe. |
 | **Liste close** | « Is the subprocessor list at <URL> (dated <date>) complete for <product>? Yes / No — if no, which are missing? » | Transforme une liste publique en engagement écrit. |
 | **Chiffre exigé** | « Maximum retention of <logs / backups> after deletion or account closure: ___ days. » | Les durées vagues (« as long as necessary ») ne remplissent pas un formulaire. |
-| **Contrôle croisé** (une fois, sur le fait clé) | Demander le pays de stockage (point 3) puis l'accès depuis l'étranger (point 4) | Deux réponses incompatibles révèlent une incertitude : déclarer alors le périmètre le plus large, pièce à l'appui. |
+| **Contrôle croisé** (une fois, sur le fait clé) | Demander le pays de stockage (point 3) puis l'accès depuis l'étranger (point 4) | Deux réponses incompatibles révèlent une incertitude : le noter comme incertain et le lever avant signature, ou déclarer les pays confirmés et possibles en les désignant comme tels. |
 | **Refus motivé demandé** | « If you cannot answer or sign, please say so here, with the reason. » | Un refus écrit est aussi une pièce : il explique à la CNDP pourquoi aucune clause signée n'est jointe. |
-| **Position par défaut annoncée** | « Without a reply by <date>, our filing will describe your processing from your public DPA and subprocessor list, including every country they allow. » | Donne une raison de répondre ; la position annoncée doit être vraie, prudente (la plus large) et réellement appliquée. Le silence ne vaut pas accord : la pièce reste le DPA public. |
+| **Position par défaut annoncée** | « Without a reply by <date>, our filing will describe your processing from your public DPA and subprocessor list, listing the countries they allow as possible locations. » | Donne une raison de répondre ; la position annoncée doit être vraie, présenter le possible comme possible et être réellement appliquée. Le silence ne vaut pas accord : la pièce reste le DPA public. |
 
 Règles de forme :
 - Objet : « CNDP filing (Morocco) », identifiant du compte, date de réponse souhaitée.
@@ -61,7 +61,7 @@ Signes : réponse instantanée, liens génériques, signature d'agent automatiqu
 | J+5 à J+7 | Dernier message à choix A/B/C/D, avec la position par défaut (§7.3). |
 | Ensuite | Déposer avec le DPA public et la pièce « échanges ». Une réponse tardive part en complément. |
 
-Deux relances au plus. **Le dépôt n'attend jamais un prestataire.**
+Deux relances au plus. Le dépôt n'attend pas une simple confirmation ; il attend quand un élément essentiel (entité, pays, garanties) n'est établi nulle part.
 
 ## 6. Faire de l'échange une pièce
 
@@ -88,7 +88,7 @@ Hello,
 5. Subprocessors: the list at <URL> (dated <date>) is complete for <product>. Yes / No (if no, which are missing?).
 6. Retention after deletion or account closure: <logs> ___ days; <backups> ___ days.
 
-If you cannot answer a point, please say so in this ticket, with the reason. Without a reply by <date>, our filing will describe your processing from your public DPA and subprocessor list, including every country they allow.
+If you cannot answer a point, please say so in this ticket, with the reason. Without a reply by <date>, our filing will describe your processing from your public DPA and subprocessor list, listing the countries they allow as possible locations.
 
 Please reply in this ticket (or by email from your company domain) so that we keep a dated record.
 
@@ -128,13 +128,13 @@ B. Your public DPA (<URL>, version <date>) applies to our account as is.
 C. You decline; reason: ___
 D. Other: ___
 
-Without a reply by <date>, we will file on the basis of B.
+Without a reply by <date>, our filing will rely on your public DPA, without stating that you have confirmed it.
 
 Thank you,
 <Name>
 ```
 
-Option A seulement si une clause est réellement jointe ; sinon la retirer et renuméroter. « On the basis of B » n'est vrai que si le dossier décrit bien le traitement d'après le DPA public.
+Option A seulement si une clause est réellement jointe ; sinon la retirer et renuméroter. La dernière phrase n'est vraie que si le dossier décrit bien le traitement d'après le DPA public et ne présente aucune acceptation qui n'a pas eu lieu.
 
 ### 7.4 Prestataire marocain ou de petite taille (français)
 

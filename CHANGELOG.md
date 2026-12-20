@@ -6,6 +6,17 @@
 
 ## Version history
 
+### 1.1.0 — 20 December 2026
+
+- Corrections following a legal, privacy and code audit of the four skills.
+- Legal content: confidentiality first, then facts; four states for a fact (proven, not proven, unknown, not applicable); scope and exceptions checked before choosing a form; health data (Article 22) completed; provider countries separated into confirmed, possible and unknown; a blocking non-compliance can no longer be accepted as a risk; validation of the file by a Moroccan lawyer or jurist recommended before filing.
+- `check_dossier.py`: paths confined to the file folder, empty manifest refused, pages without text and images require a review, tolerances bound to a file fingerprint. **Manifest format changed**: see `references/depot-et-suivi.md` §3.
+- `garde_code.py`: reads the indexed content, stricter scope schema (`chemins`, `derogation`, one transfer per recipient and country), no line content printed, `--strict` option.
+- `garde_nda.py`, `journal.py`, `masquer.py`: nested rules are combined, empty calls are blocked, `@strict` mode; the log is created with `init` and protected by a lock; no existing file is overwritten.
+- `nettoyer_metadonnees.py`, `verifier_texte.py`: signed, C2PA-certified or active-content files are not modified; units, signs and negations are checked.
+- Exit codes of the checking scripts: 0 nothing found, 1 problem, 2 check impossible, 3 review required.
+- Automated tests run on Linux and Windows before any release.
+
 ### 1.0.0 — 20 December 2026
 
 - First release of “CNDP All-in-One”, a family of four skills.
@@ -23,6 +34,17 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.1.0 — 20 décembre 2026
+
+- Corrections issues d’un audit juridique, de confidentialité et du code des quatre skills.
+- Fond juridique : la confidentialité d’abord, puis les faits ; quatre états pour un fait (prouvé, non prouvé, inconnu, non applicable) ; champ de la loi et exceptions vérifiés avant de choisir un formulaire ; données de santé (art. 22) complétées ; pays des prestataires séparés en confirmés, possibles et inconnus ; une non-conformité bloquante ne s’accepte plus comme un risque ; validation du dossier par un avocat ou un juriste marocain recommandée avant le dépôt.
+- `check_dossier.py` : chemins confinés au dossier, manifeste vide refusé, pages sans texte et images soumises à revue, tolérances liées à l’empreinte d’un fichier. **Format du manifeste modifié** : voir `references/depot-et-suivi.md` §3.
+- `garde_code.py` : lecture du contenu indexé, schéma du périmètre plus strict (`chemins`, `derogation`, un transfert par destinataire et par pays), aucun contenu de ligne affiché, option `--strict`.
+- `garde_nda.py`, `journal.py`, `masquer.py` : règles imbriquées cumulées, appels vides bloqués, mode `@strict` ; journal créé par `init` et protégé par un verrou ; aucun fichier existant écrasé.
+- `nettoyer_metadonnees.py`, `verifier_texte.py` : les fichiers signés, certifiés C2PA ou à contenu actif ne sont pas modifiés ; unités, signes et négations contrôlés.
+- Codes de sortie des scripts de contrôle : 0 rien à signaler, 1 anomalie, 2 contrôle impossible, 3 revue requise.
+- Tests automatiques exécutés sous Linux et Windows avant toute publication.
 
 ### 1.0.0 — 20 décembre 2026
 
@@ -42,6 +64,17 @@
 
 ## Historial de versiones
 
+### 1.1.0 — 20 de diciembre de 2026
+
+- Correcciones derivadas de una auditoría jurídica, de confidencialidad y del código de las cuatro skills.
+- Contenido jurídico: primero la confidencialidad, después los hechos; cuatro estados para un hecho (probado, no probado, desconocido, no aplicable); ámbito de la ley y excepciones revisados antes de elegir un formulario; datos de salud (art. 22) completados; países de los proveedores separados en confirmados, posibles y desconocidos; un incumplimiento bloqueante ya no puede aceptarse como riesgo; se recomienda que un abogado o jurista marroquí valide el expediente antes de presentarlo.
+- `check_dossier.py`: rutas limitadas a la carpeta, manifiesto vacío rechazado, páginas sin texto e imágenes sujetas a revisión, tolerancias vinculadas a la huella de un archivo. **El formato del manifiesto cambia**: ver `references/depot-et-suivi.md` §3.
+- `garde_code.py`: lee el contenido preparado, esquema de perímetro más estricto (`chemins`, `derogation`, una transferencia por destinatario y país), no muestra contenido de líneas, opción `--strict`.
+- `garde_nda.py`, `journal.py`, `masquer.py`: las reglas anidadas se acumulan, las llamadas vacías se bloquean, modo `@strict`; el registro se crea con `init` y se protege con un bloqueo; no se sobrescribe ningún archivo existente.
+- `nettoyer_metadonnees.py`, `verifier_texte.py`: los archivos firmados, certificados C2PA o con contenido activo no se modifican; se comprueban unidades, signos y negaciones.
+- Códigos de salida de los scripts de control: 0 sin observaciones, 1 problema, 2 control imposible, 3 revisión necesaria.
+- Pruebas automáticas en Linux y Windows antes de cualquier publicación.
+
 ### 1.0.0 — 20 de diciembre de 2026
 
 - Primera publicación de «CNDP All-in-One», una familia de cuatro skills.
@@ -59,6 +92,17 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.1.0 — 20 dicembre 2026
+
+- Correzioni derivate da un audit giuridico, di riservatezza e del codice delle quattro skill.
+- Contenuto giuridico: prima la riservatezza, poi i fatti; quattro stati per un fatto (provato, non provato, ignoto, non applicabile); ambito della legge ed eccezioni verificati prima di scegliere un modulo; dati sanitari (art. 22) completati; paesi dei fornitori distinti in confermati, possibili e ignoti; una non conformità bloccante non può più essere accettata come rischio; si raccomanda la convalida della pratica da parte di un avvocato o giurista marocchino prima del deposito.
+- `check_dossier.py`: percorsi confinati nella cartella, manifesto vuoto rifiutato, pagine senza testo e immagini soggette a revisione, tolleranze legate all’impronta di un file. **Il formato del manifesto cambia**: vedi `references/depot-et-suivi.md` §3.
+- `garde_code.py`: legge il contenuto in staging, schema del perimetro più rigoroso (`chemins`, `derogation`, un trasferimento per destinatario e paese), nessun contenuto di riga mostrato, opzione `--strict`.
+- `garde_nda.py`, `journal.py`, `masquer.py`: le regole annidate si sommano, le chiamate vuote sono bloccate, modalità `@strict`; il registro si crea con `init` ed è protetto da un blocco; nessun file esistente viene sovrascritto.
+- `nettoyer_metadonnees.py`, `verifier_texte.py`: i file firmati, certificati C2PA o con contenuto attivo non vengono modificati; controllati unità, segni e negazioni.
+- Codici di uscita degli script di controllo: 0 nulla da segnalare, 1 problema, 2 controllo impossibile, 3 revisione necessaria.
+- Test automatici su Linux e Windows prima di ogni pubblicazione.
 
 ### 1.0.0 — 20 dicembre 2026
 
@@ -79,6 +123,17 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.1.0 — 20 دجنبر 2026
+
+- تصحيحات ناتجة عن تدقيق قانوني وتدقيق للسرية وللشيفرة شمل المهارات الأربع.
+- المضمون القانوني: السرية أولًا ثم الوقائع؛ أربع حالات لكل واقعة (مثبتة، غير مثبتة، مجهولة، غير منطبقة)؛ التحقق من نطاق القانون والاستثناءات قبل اختيار الاستمارة؛ استكمال أحكام المعطيات الصحية (المادة 22)؛ التمييز بين بلدان المزوّدين المؤكدة والممكنة والمجهولة؛ لم يعد بالإمكان قبول مخالفة مانعة بوصفها خطرًا؛ ويُوصى بأن يصادق محامٍ أو رجل قانون مغربي على الملف قبل إيداعه.
+- `check_dossier.py`: حصر المسارات داخل مجلد الملف، ورفض البيان الفارغ، وإخضاع الصفحات الخالية من النص والصور للمراجعة، وربط الاستثناءات ببصمة الملف. **تغيّرت صيغة ملف البيان**: راجع `references/depot-et-suivi.md` §3.
+- `garde_code.py`: قراءة المحتوى المفهرس، ومخطط أكثر صرامة للنطاق (`chemins` و`derogation` ونقل واحد لكل مرسل إليه وكل بلد)، دون عرض محتوى الأسطر، مع الخيار `--strict`.
+- `garde_nda.py` و`journal.py` و`masquer.py`: تتراكم القواعد المتداخلة، وتُمنع النداءات الفارغة، مع وضع `@strict`؛ ينشأ السجل بالأمر `init` ويحميه قفل؛ ولا يُكتب فوق أي ملف موجود.
+- `nettoyer_metadonnees.py` و`verifier_texte.py`: لا تُعدَّل الملفات الموقعة أو الحاملة لشهادة C2PA أو ذات المحتوى النشط؛ وتُراقَب الوحدات والإشارات وأدوات النفي.
+- رموز خروج برامج المراقبة: 0 لا ملاحظات، 1 خلل، 2 تعذّر الفحص، 3 تلزم مراجعة.
+- اختبارات آلية على Linux وWindows قبل أي نشر.
 
 ### 1.0.0 — 20 دجنبر 2026
 

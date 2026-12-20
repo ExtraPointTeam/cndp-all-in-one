@@ -21,7 +21,7 @@ Un traitement par finalité : ne pas mélanger dans un F211 des finalités sans 
 - Nom de chaque traitement identique dans la déclaration et dans les F118 qui s'y rattachent ; le noter dans le suivi.
 - Durées : celles qui sont réellement appliquées (code de purge, réglage de l'outil, procédure écrite). Une durée publiée sur le site, une durée déclarée et une durée appliquée différentes = anomalie bloquante.
 - Données : la liste exacte, champ par champ, comparée à la source (schéma, formulaire, export de l'outil). Pas d'adresse IP déclarée « non conservée » si un journal la garde.
-- Sécurité : seulement ce qui existe et se prouve (chiffrement en transit, contrôle d'accès, sauvegardes, journalisation, chiffrement du poste). Le reste : « Non ». Ne jamais écrire « chiffré de bout en bout » sans que ce soit vrai sur tout le trajet.
+- Sécurité : seulement ce qui existe et se prouve (chiffrement en transit, contrôle d'accès, sauvegardes, journalisation, chiffrement du poste). « Non » seulement quand l'absence est établie ; une mention obligatoire inconnue se vérifie avant signature. Ne jamais écrire « chiffré de bout en bout » sans que ce soit vrai sur tout le trajet.
 - Pour un prestataire qui ne communique pas une information (immatriculation, représentant) : écrire « non communiqué (pièce X) » plutôt que d'inventer.
 - Cases trop petites : texte court qui reste vrai, renvoi à une pièce ; vérifier le rendu à l'écran et à l'impression (aucun texte coupé).
 - Le formulaire porte le nom du représentant légal : c'est normal et requis.
@@ -35,8 +35,8 @@ Pièces propres à un type de traitement (vidéosurveillance, RH, biométrie, ba
 | Code | Pièce | Quand | Ce qu'elle prouve |
 |---|---|---|---|
 | P1 | Copie de la pièce d'identité du représentant légal | sur demande, garder en interne | identité du signataire |
-| P2 | Extrait du registre du commerce récent (moins de 3 mois de préférence) | toujours | existence, représentant |
-| P3 | Statuts, ou PV de nomination du représentant | toujours | pouvoir de signer |
+| P2 | Extrait du registre du commerce récent (moins de 3 mois de préférence) | requise pour une personne immatriculée ; sinon, le document équivalent selon la forme juridique | existence, représentant |
+| P3 | Statuts, ou PV de nomination du représentant | si l'extrait ne suffit pas à établir le pouvoir de signer, ou si la CNDP le demande | pouvoir de signer |
 | P4 | Délégation de pouvoir (`modeles.md` §10) | si le signataire n'est pas le représentant légal | pouvoir du signataire |
 | I1 | Notice « données personnelles » publiée (PDF de la page entière, URL et date visibles), plus un extrait des passages utiles avec renvoi aux pages | toujours | information (art. 5) |
 | I2 | Politique cookies | si cookies | information préalable (délibération D-939-2025) |
@@ -51,7 +51,7 @@ Règles :
 - Chaque pièce sert au moins un formulaire ; le bordereau dit lesquels.
 - Pièces remises une seule fois pour tout le dépôt, même si plusieurs formulaires les citent.
 - Noms de fichiers : `CODE-Sujet-AAAA-MM-JJ.pdf`, sans espace ni accent, date de la version ou de la capture.
-- Propriétés des PDF : auteur = l'entreprise ; aucune métadonnée d'outil de rédaction ou de génération (vérifier, y compris les certificats de contenu joints). Le script `check_dossier.py` cherche les chaînes qu'on lui donne.
+- Propriétés des PDF préparés par l'entreprise : auteur = l'entreprise, métadonnées inutiles retirées sur la copie d'envoi. Un document de tiers, signé ou probant (extrait, accord, capture certifiée, certificat de contenu) se joint intact : ne rien retirer qui dissimule sa provenance. Le script `check_dossier.py` cherche les chaînes qu'on lui donne.
 - Captures : production réelle, sans saisie de vraies données, date et URL visibles ; refaites si le site change avant le dépôt.
 - Pièces internes (P1, présentations longues, documents sous confidentialité d'un prestataire) : rangées, listées dans le suivi, remises seulement sur demande. Un document sous accord de non-divulgation n'est ni joint ni reproduit : on peut montrer qu'il existe.
 
