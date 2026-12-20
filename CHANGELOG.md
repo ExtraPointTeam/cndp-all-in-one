@@ -6,6 +6,11 @@
 
 ## Version history
 
+### 1.2.1 — 20 December 2026
+
+- Documentation: installation for cloud sessions, Cowork, scheduled cloud tasks and organizations (account upload, organization deployment by an Owner, direct install from GitHub); Claude upload steps aligned with the current interface (“Add” > “Upload skill”, `.skill` accepted).
+- `cndp-user-protector`: on claude.ai, Cowork and ChatGPT there is no hook, so the automatic guard is declined by default, and the skill warns not to upload NDA-covered documents to a cloud session.
+
 ### 1.2.0 — 20 December 2026
 
 - Corrections following a full code review of the scripts.
@@ -43,6 +48,11 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.2.1 — 20 décembre 2026
+
+- Documentation : installation pour les sessions cloud, Cowork, les tâches cloud planifiées et les organisations (téléversement dans le compte, déploiement par un propriétaire, installation directe depuis GitHub) ; étapes de téléversement Claude alignées sur l'interface actuelle (« Add » > « Upload skill », `.skill` accepté).
+- `cndp-user-protector` : sur claude.ai, Cowork et ChatGPT il n'existe pas de crochet, la garde automatique est donc écartée d'office, et le skill avertit de ne pas téléverser de document couvert par un NDA dans une session cloud.
 
 ### 1.2.0 — 20 décembre 2026
 
@@ -82,6 +92,11 @@
 
 ## Historial de versiones
 
+### 1.2.1 — 20 de diciembre de 2026
+
+- Documentación: instalación para sesiones en la nube, Cowork, tareas programadas en la nube y organizaciones (subida a la cuenta, despliegue por un propietario, instalación directa desde GitHub); pasos de subida de Claude alineados con la interfaz actual («Add» > «Upload skill», se acepta `.skill`).
+- `cndp-user-protector`: en claude.ai, Cowork y ChatGPT no existe gancho (hook), así que la protección automática se descarta por defecto y la skill advierte de no subir documentos cubiertos por un NDA a una sesión en la nube.
+
 ### 1.2.0 — 20 de diciembre de 2026
 
 - Correcciones tras una revisión completa del código de los scripts.
@@ -119,6 +134,11 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.2.1 — 20 dicembre 2026
+
+- Documentazione: installazione per sessioni cloud, Cowork, attività cloud pianificate e organizzazioni (caricamento nell'account, distribuzione da parte di un proprietario, installazione diretta da GitHub); passaggi di caricamento di Claude allineati all'interfaccia attuale («Add» > «Upload skill», `.skill` accettato).
+- `cndp-user-protector`: su claude.ai, Cowork e ChatGPT non esiste un hook, quindi la protezione automatica è esclusa d'ufficio e la skill avverte di non caricare documenti coperti da NDA in una sessione cloud.
 
 ### 1.2.0 — 20 dicembre 2026
 
@@ -159,6 +179,11 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.2.1 — 20 دجنبر 2026
+
+- التوثيق: التثبيت للجلسات السحابية وCowork والمهام السحابية المجدولة والمؤسسات (الرفع إلى الحساب، أو نشر المالك، أو التثبيت المباشر من GitHub)، وتوحيد خطوات الرفع في Claude مع الواجهة الحالية («Add» ثم «Upload skill»، ويُقبل `.skill`).
+- `cndp-user-protector`: لا يوجد خطّاف (hook) في claude.ai وCowork وChatGPT، لذا تُستبعد الحماية التلقائية افتراضيًا، وتحذّر المهارة من رفع وثائق تغطيها اتفاقية عدم إفصاح إلى جلسة سحابية.
 
 ### 1.2.0 — 20 دجنبر 2026
 

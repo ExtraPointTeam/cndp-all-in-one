@@ -36,6 +36,8 @@ Avant d'ouvrir le moindre fichier de l'utilisateur :
    B. Non : seules mes règles s'appliquent.
 ```
 
+Sur claude.ai, Cowork, une tâche cloud ou ChatGPT, aucun crochet n'existe : la réponse 5 est B d'office. Le dire, et rappeler qu'un fichier téléversé dans une session cloud part vers les serveurs du fournisseur : ne jamais y déposer un document couvert par un NDA. Pour de tels documents, proposer Claude Code en local avec la garde.
+
 3. Créer le journal (`journal.py init --journal <fichier>`), dans un dossier privé, puis y noter `AVERTISSEMENT` et les réponses (`DECISION_UTILISATEUR` : la décision, résumée sans donnée personnelle ni secret ; le texte se passe par `--texte -`). Créer `.cndp-protege` si la réponse 5 est A (`references/journal-et-garde.md` §2).
 
 Pour le pas-à-pas de la question 4 : indiquer où se trouvent, chez le fournisseur effectivement utilisé, les réglages de conservation et d'entraînement, après les avoir vérifiés sur sa page officielle du jour ; ne jamais réciter de mémoire un réglage qui a pu changer.
