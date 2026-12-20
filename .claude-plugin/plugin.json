@@ -1,6 +1,6 @@
 {
   "name": "cndp-all-in-one",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Quatre skills pour la protection des données au Maroc (loi n° 09-08) : dossier de dépôt à la CNDP de bout en bout, garde du code dans le périmètre déclaré, protection de l'utilisateur face aux risques de l'agent d'IA (NDA, journal de preuves, données de personnes) et rédaction naturelle des échanges avec retrait des métadonnées. Outil indépendant, sans lien avec la CNDP.",
   "author": {
     "name": "Extra Point",

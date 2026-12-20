@@ -6,6 +6,10 @@
 
 ## Version history
 
+### 1.2.2 — 20 December 2026
+
+- Static analysis (SonarQube, Semgrep, gitleaks): no bug, vulnerability or secret. Seven regular expressions that could slow down on crafted input are now bounded (e-mail addresses, Office relationship parts, HTML links, revision identifiers). No change in behaviour on normal documents.
+
 ### 1.2.1 — 20 December 2026
 
 - Documentation: installation for cloud sessions, Cowork, scheduled cloud tasks and organizations (account upload, organization deployment by an Owner, direct install from GitHub); Claude upload steps aligned with the current interface (“Add” > “Upload skill”, `.skill` accepted).
@@ -48,6 +52,10 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.2.2 — 20 décembre 2026
+
+- Analyse statique (SonarQube, Semgrep, gitleaks) : aucun bogue, aucune vulnérabilité, aucun secret. Sept expressions régulières qui pouvaient ralentir sur une entrée forgée sont désormais bornées (adresses électroniques, relations Office, liens HTML, identifiants de révision). Aucun changement de comportement sur des documents normaux.
 
 ### 1.2.1 — 20 décembre 2026
 
@@ -92,6 +100,10 @@
 
 ## Historial de versiones
 
+### 1.2.2 — 20 de diciembre de 2026
+
+- Análisis estático (SonarQube, Semgrep, gitleaks): ningún error, vulnerabilidad ni secreto. Siete expresiones regulares que podían ralentizarse con una entrada manipulada ahora tienen límites (direcciones de correo, relaciones de Office, enlaces HTML, identificadores de revisión). Sin cambios de comportamiento en documentos normales.
+
 ### 1.2.1 — 20 de diciembre de 2026
 
 - Documentación: instalación para sesiones en la nube, Cowork, tareas programadas en la nube y organizaciones (subida a la cuenta, despliegue por un propietario, instalación directa desde GitHub); pasos de subida de Claude alineados con la interfaz actual («Add» > «Upload skill», se acepta `.skill`).
@@ -134,6 +146,10 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.2.2 — 20 dicembre 2026
+
+- Analisi statica (SonarQube, Semgrep, gitleaks): nessun bug, vulnerabilità o segreto. Sette espressioni regolari che potevano rallentare con un input costruito ad arte sono ora limitate (indirizzi e-mail, relazioni Office, link HTML, identificatori di revisione). Nessuna modifica di comportamento sui documenti normali.
 
 ### 1.2.1 — 20 dicembre 2026
 
@@ -179,6 +195,10 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.2.2 — 20 دجنبر 2026
+
+- التحليل الساكن (SonarQube وSemgrep وgitleaks): لا أخطاء ولا ثغرات ولا أسرار. أصبحت سبعة تعابير نمطية قد تتباطأ مع مدخلات مصطنعة محدودة الطول (عناوين البريد وعلاقات Office وروابط HTML ومعرّفات المراجعة). لا تغيير في السلوك مع الوثائق العادية.
 
 ### 1.2.1 — 20 دجنبر 2026
 

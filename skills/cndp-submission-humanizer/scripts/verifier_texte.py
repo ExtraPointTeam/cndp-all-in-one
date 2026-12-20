@@ -60,7 +60,7 @@ TOURNURES = [
 ]
 
 RE_FAITS = [
-    ("adresse électronique", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
+    ("adresse électronique", re.compile(r"[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,10}")),
     ("site", re.compile(r"\bhttps?://[^\s)>\]]+|\bwww\.[^\s)>\]]+")),
     ("formulaire", re.compile(r"\bF\d{3}\b")),
     ("délibération", re.compile(r"\bD-\d{2,4}-\d{4}\b")),
@@ -81,7 +81,7 @@ class Illisible(Exception):
 def sans_balises(t: str) -> str:
     t = re.sub(r"(?is)<(script|style).*?</\1>", "", t)
     # L'adresse d'un lien est un fait : la garder à côté de son texte.
-    t = re.sub(r"""(?is)<a\b[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>(.*?)</a>""", r"\3 \2 ", t)
+    t = re.sub(r"""(?is)<a\b[^>]{0,500}?href\s*=\s*(["'])([^"']{0,2000})\1[^>]{0,500}>(.{0,20000}?)</a>""", r"\3 \2 ", t)
     return html.unescape(re.sub(r"<[^>]+>", " ", t))
 
 

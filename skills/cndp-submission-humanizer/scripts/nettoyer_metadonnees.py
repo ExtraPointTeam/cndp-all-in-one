@@ -142,7 +142,7 @@ def inspecter_ooxml(chemin: str):
             elif nom.startswith("word/") and nom.endswith(".xml"):
                 xml = z.read(nom).decode("utf-8", "replace")
                 suivies = suivies or RE_REVISIONS.search(xml) is not None
-                rsid = rsid or re.search(r"\w+:rsid\w*=[\"']", xml) is not None
+                rsid = rsid or re.search(r"\w{1,64}:rsid\w{0,64}=[\"']", xml) is not None
         if suivies:
             bloquants.append("modifications suivies non acceptées (corps, en-têtes, pieds de page ou notes)")
         if rsid:
@@ -172,7 +172,7 @@ def nettoyer_ooxml(entree: str, sortie: str, auteur: str | None) -> None:
                     pass  # image illisible : laissée telle quelle, l'inspection de la copie la signale
             elif nom.endswith(".rels"):
                 xml = donnees.decode("utf-8", "replace")
-                xml = re.sub(r'<Relationship[^>]*/attachedTemplate"[^>]*/>', "", xml)
+                xml = re.sub(r'<Relationship[^>]{0,4000}/attachedTemplate"[^>]{0,4000}/>', "", xml)
                 donnees = xml.encode("utf-8")
             if nom == "docProps/core.xml":  # noqa: SIM114
                 titre = re.search(r"<dc:title>(.*?)</dc:title>", donnees.decode("utf-8", "replace"), re.S)
@@ -189,11 +189,11 @@ def nettoyer_ooxml(entree: str, sortie: str, auteur: str | None) -> None:
                 donnees = xml.encode("utf-8")
             if nom == "_rels/.rels":
                 xml = donnees.decode("utf-8", "replace")
-                xml = re.sub(r'<Relationship[^>]*Target="/?docProps/custom\.xml"[^>]*/>', "", xml)
+                xml = re.sub(r'<Relationship[^>]{0,4000}Target="/?docProps/custom\.xml"[^>]{0,4000}/>', "", xml)
                 donnees = xml.encode("utf-8")
             elif nom == "[Content_Types].xml":
                 xml = donnees.decode("utf-8", "replace")
-                xml = re.sub(r'<Override[^>]*PartName="/docProps/custom\.xml"[^>]*/>', "", xml)
+                xml = re.sub(r'<Override[^>]{0,4000}PartName="/docProps/custom\.xml"[^>]{0,4000}/>', "", xml)
                 donnees = xml.encode("utf-8")
             elif nom == "xl/workbook.xml":
                 xml = donnees.decode("utf-8", "replace")
@@ -204,7 +204,7 @@ def nettoyer_ooxml(entree: str, sortie: str, auteur: str | None) -> None:
             elif nom.startswith("word/") and nom.endswith(".xml"):
                 xml = donnees.decode("utf-8", "replace")
                 xml = re.sub(r"<w:attachedTemplate\b[^>]*/>", "", xml)
-                xml = re.sub(r"""\s+\w+:rsid\w*=(["'])[0-9A-Fa-f]+\1""", "", xml)
+                xml = re.sub(r"""\s{1,50}\w{1,64}:rsid\w{0,64}=(["'])[0-9A-Fa-f]{1,64}\1""", "", xml)
                 xml = re.sub(r"<w:rsids>.*?</w:rsids>", "", xml, flags=re.S)
                 donnees = xml.encode("utf-8")
             nouvelle = zipfile.ZipInfo(nom, DATE_NEUTRE)

@@ -45,7 +45,7 @@ import time
 TYPES = ["AVERTISSEMENT", "ENGAGEMENT", "LECTURE", "REFUS", "INCIDENT",
          "DECISION_UTILISATEUR", "ENVOI", "NOTE"]
 ORIGINE = "0" * 64
-DONNEES = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<![\w-])(?:\+|00|0)\d(?:[ .-]?\d){8,}|"
+DONNEES = re.compile(r"[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,10}|(?<![\w-])(?:\+|00|0)\d(?:[ .-]?\d){8,}|"
                      r"\b[A-Za-z]{1,2} ?\d{5,7}\b|\b\d{12,}\b")
 
 

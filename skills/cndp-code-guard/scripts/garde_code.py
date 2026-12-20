@@ -318,7 +318,7 @@ def verifier_perimetre(p: dict, avertissements: list[str] | None = None) -> list
             if etat == "autorise" and not texte_non_vide(x.get("reference")):
                 erreurs.append(f"{nom} : transfert vers {qui!r} autorisé sans référence")
     texte = json.dumps(p, ensure_ascii=False)
-    if re.search(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", texte):
+    if re.search(r"[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,10}", texte):
         erreurs.append("le périmètre contient une adresse électronique : aucune donnée personnelle n'y a sa place")
     return erreurs
 
@@ -450,7 +450,7 @@ def raison_ignoree(rel: str, proteges) -> str:
 
 
 TEXTE_LIBRE = (".md", ".txt")
-RE_MASQUE = [(re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "<courriel>"),
+RE_MASQUE = [(re.compile(r"[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,10}"), "<courriel>"),
              (re.compile(r"(?<![\w-])\+?\d[\d .-]{7,}\d(?![\w-])"), "<numéro>")]
 
 
