@@ -1,0 +1,60 @@
+# Formulaires et pièces
+
+Adresses officielles, versions, structure section par section, pièces demandées par la CNDP et façon de remplir : `catalogue-cndp.md`. Ce fichier-ci dit quel formulaire choisir, comment le remplir sans erreur, et quelles pièces réunir.
+
+## 1. Quel formulaire
+
+| Situation | Formulaire | Base |
+|---|---|---|
+| Traitement courant, aucune donnée de l'art. 12, 1° | **F211** déclaration normale | loi, art. 12, 2° et 15 |
+| Traitement qui respecte en entier une délibération-modèle de la CNDP (gestion des clients, vente en ligne, cookies d'un site web, newsletters, géolocalisation, vidéosurveillance… : tableau de `catalogue-cndp.md` §2) | **F214** déclaration « conformément à une décision » | délibération visée (prise par la CNDP sur le fondement de la loi, art. 28, qu'elle cite) ; loi, art. 16 et 17 pour leurs catégories propres |
+| Données sensibles, numéro de CNIE, infractions (seulement pour les organismes de l'art. 49), génétique, autre finalité, interconnexion | **F112** autorisation préalable | loi, art. 12, 1°, 21 et 49 |
+| Autorisation couverte par une décision-modèle | **F113** autorisation « conformément à une décision » | idem |
+| Tout transfert vers l'étranger : demande de transfert, simultanée à la déclaration (F211 et F214) ; hors de la liste de pays de la CNDP, base de l'art. 44 | **F118** en principe un par destinataire ; demande commune possible (décret, art. 50) | loi, art. 43 et 44 ; décret, art. 46 à 50 |
+
+Cas particuliers : un traitement dont le seul objet est un registre public prévu par un texte n'est pas déclaré, mais son responsable est désigné et notifié par le **F115** (loi, art. 18 et 47). La demande d'accès à l'information relève de la loi 31-13, pas d'un dépôt. Les formulaires en ligne (accompagnement, contact, plainte) n'acceptent aucune pièce et ne sont pas des voies de dépôt (`catalogue-cndp.md` §5). Une délibération plus récente que le relevé du catalogue dit elle-même quel formulaire elle appelle : la lire.
+
+Un traitement par finalité : ne pas mélanger dans un F211 des finalités sans lien (une liste d'attente et la paie, par exemple) ; pour les traitements en ligne, la CNDP demande une notification par finalité. Un F118 par destinataire étranger, rattaché par son nom exact au traitement de base ; un seul F118 peut couvrir un groupe d'entreprises ou plusieurs destinataires qui reçoivent les mêmes catégories de données pour les mêmes finalités (décret, art. 50), à condition que chacun y soit identifié avec son pays et sa base de transfert.
+
+## 2. Règles de remplissage
+- Même identité du responsable partout : raison sociale exacte de l'extrait du RC, adresse du siège avec code postal, n° RC et tribunal, activité (et code d'activité si demandé), représentant légal et fonction.
+- Nom de chaque traitement identique dans la déclaration et dans les F118 qui s'y rattachent ; le noter dans le suivi.
+- Durées : celles qui sont réellement appliquées (code de purge, réglage de l'outil, procédure écrite). Une durée publiée sur le site, une durée déclarée et une durée appliquée différentes = anomalie bloquante.
+- Données : la liste exacte, champ par champ, comparée à la source (schéma, formulaire, export de l'outil). Pas d'adresse IP déclarée « non conservée » si un journal la garde.
+- Sécurité : seulement ce qui existe et se prouve (chiffrement en transit, contrôle d'accès, sauvegardes, journalisation, chiffrement du poste). Le reste : « Non ». Ne jamais écrire « chiffré de bout en bout » sans que ce soit vrai sur tout le trajet.
+- Pour un prestataire qui ne communique pas une information (immatriculation, représentant) : écrire « non communiqué (pièce X) » plutôt que d'inventer.
+- Cases trop petites : texte court qui reste vrai, renvoi à une pièce ; vérifier le rendu à l'écran et à l'impression (aucun texte coupé).
+- Le formulaire porte le nom du représentant légal : c'est normal et requis.
+- F214 et F113 : lire la décision visée en entier et vérifier que le traitement la respecte vraiment (durées, consentement, information) avant de signer.
+- Technique de remplissage, rendu et signature : `catalogue-cndp.md` §6.1.
+
+## 3. Pièces
+
+Pièces propres à un type de traitement (vidéosurveillance, RH, biométrie, banque, assurance, recherche…) : tableau officiel dans `catalogue-cndp.md` §2. Codes proposés pour les pièces communes (les reprendre dans le bordereau, les noms de fichiers et le suivi) :
+
+| Code | Pièce | Quand | Ce qu'elle prouve |
+|---|---|---|---|
+| P1 | Copie de la pièce d'identité du représentant légal | sur demande, garder en interne | identité du signataire |
+| P2 | Extrait du registre du commerce récent (moins de 3 mois de préférence) | toujours | existence, représentant |
+| P3 | Statuts, ou PV de nomination du représentant | toujours | pouvoir de signer |
+| P4 | Délégation de pouvoir (`modeles.md` §10) | si le signataire n'est pas le représentant légal | pouvoir du signataire |
+| I1 | Notice « données personnelles » publiée (PDF de la page entière, URL et date visibles), plus un extrait des passages utiles avec renvoi aux pages | toujours | information (art. 5) |
+| I2 | Politique cookies | si cookies | information préalable (délibération D-939-2025) |
+| I3 | Captures du bandeau cookies et de ses choix, en production | si cookies | consentement et possibilité de refuser |
+| I4 | Textes exacts et captures du formulaire de collecte (toutes langues, ordinateur et mobile, cases non cochées par défaut) | si collecte en ligne | information, consentement, choix d'opposition offert avant la validation (décret, art. 43-44) |
+| C1… | Accord de traitement (DPA), conditions, liste des sous-traitants, preuve d'acceptation, réponses écrites, pour chaque prestataire | sous-traitance, F118 | contrat (art. 23), garanties (art. 44, 3°, hors liste) |
+| — | Preuve du consentement exprès au transfert | F118 fondé sur le consentement | base de l'art. 44, premier alinéa |
+| R | Récépissé du traitement de base | F118 déposé après la déclaration | traitement approuvé |
+| — | Récépissé d'une autorité étrangère | seulement si le destinataire est enregistré auprès d'une autorité du pays de destination | — |
+
+Règles :
+- Chaque pièce sert au moins un formulaire ; le bordereau dit lesquels.
+- Pièces remises une seule fois pour tout le dépôt, même si plusieurs formulaires les citent.
+- Noms de fichiers : `CODE-Sujet-AAAA-MM-JJ.pdf`, sans espace ni accent, date de la version ou de la capture.
+- Propriétés des PDF : auteur = l'entreprise ; aucune métadonnée d'outil de rédaction ou de génération (vérifier, y compris les certificats de contenu joints). Le script `check_dossier.py` cherche les chaînes qu'on lui donne.
+- Captures : production réelle, sans saisie de vraies données, date et URL visibles ; refaites si le site change avant le dépôt.
+- Pièces internes (P1, présentations longues, documents sous confidentialité d'un prestataire) : rangées, listées dans le suivi, remises seulement sur demande. Un document sous accord de non-divulgation n'est ni joint ni reproduit : on peut montrer qu'il existe.
+
+## 4. Bordereau
+
+Une page : identité du responsable, liste des formulaires (traitement, formulaire, base légale), puis tableau « pièce → formulaires qu'elle justifie », nombre total de fichiers, voie de dépôt, demande d'accusé de réception et de numéro d'enregistrement. Modèle dans `modeles.md`.

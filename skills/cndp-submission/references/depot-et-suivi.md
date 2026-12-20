@@ -1,0 +1,62 @@
+# Dépôt et suivi
+
+## 1. Choisir la voie (décret 2-09-165, art. 24)
+Trois voies, qui font toutes courir les délais à partir de leur preuve :
+1. **Voie électronique avec accusé de réception** : adresse électronique ou plateforme que la CNDP indique. Au relevé du 19/12/2026, la page « Notifier un traitement » dit seulement de télécharger et renseigner les formulaires, sans nommer de plateforme ; les délibérations D-939-2025 et D-940-2025 citent pourtant, à côté des formulaires, une plateforme « CNDP-FORMS », dont cette page ne donnait pas l'adresse. Vérifier la voie électronique au jour du dépôt (cndp.ma, ou question par le formulaire de contact) et n'utiliser qu'une adresse publiée par la CNDP elle-même. Un compte éventuel est créé par l'utilisateur.
+2. **Remise au secrétariat de la CNDP contre reçu** (adresse sur cndp.ma) : dossier imprimé, formulaires signés et cachetés, bordereau en deux exemplaires dont un tamponné en retour.
+3. **Lettre recommandée avec avis de réception.**
+
+Le formulaire de contact du site de la CNDP et sa demande d'accompagnement ne sont pas des voies de dépôt (pas de pièce jointe, pas d'accusé de dépôt). Un message de contact peut seulement annoncer un dépôt ou poser une question.
+
+## 2. Dépôt par courriel : méthode
+- Expéditeur : l'adresse de l'entreprise donnée en Phase 0, domaine authentifié (SPF, DKIM, DMARC) ; copie à une seconde adresse de l'entreprise pour garder une trace. L'agent consulte cette boîte dans le webmail ouvert par l'utilisateur (jamais de mot de passe saisi par l'agent), ou se fait transmettre captures et messages.
+- Un courriel trop lourd est refusé. Les pièces encodées pèsent environ 4/3 de leur taille sur disque (+ quelques Ko). Viser **moins de 10 Mo encodés par courriel**, sauf limite plus basse annoncée : découper en courriels numérotés « 1/N … N/N » envoyés à la suite, chacun avec la liste de ses pièces.
+- Découpage logique : 1/N bordereau, déclarations et pouvoir du signataire ; 2/N demandes d'autorisation et de transfert ; 3/N statuts et pièces d'information ; 4/N contrats et garanties.
+- Le premier courriel demande l'accusé de réception et le numéro d'enregistrement par retour ; tous rappellent l'objet commun (raison sociale, « dépôt de déclarations et de demandes d'autorisation de transfert »).
+- Après chaque envoi : vérifier « Envoyés », puis la boîte de réception pendant une dizaine de minutes (avis d'échec). Un avis d'échec = dépôt non fait : renvoyer autrement.
+- **Sans accusé de réception de la CNDP sous deux jours ouvrés** : passer au secrétariat ou au recommandé avec le même dossier. Un courriel parti sans avis d'échec ne prouve pas le dépôt.
+
+## 3. Manifeste pour le contrôle automatique
+Fichier JSON (par exemple `manifeste-depot.json` dans le dossier de travail), lu par `scripts/check_dossier.py` :
+
+```json
+{
+  "limite_mo_encode": 10,
+  "interdits": ["nom-d-outil-de-redaction", "BROUILLON", "à compléter"],
+  "exclus": ["P1-Piece-identite-representant.pdf"],
+  "tolerances": {"C1-Hebergeur-Sous-traitants-2026-10-12.pdf": ["nom-d-outil-de-redaction"]},
+  "courriels": [
+    {"nom": "1-sur-4 Declarations", "pieces": ["00-BORDEREAU.pdf", "01-Formulaires/F211-Traitement.pdf", "03-Pieces/P2-Extrait-RC-2026-12-01.pdf"]},
+    {"nom": "2-sur-4 Transferts", "pieces": ["01-Formulaires/F118-A-Hebergeur.pdf"]}
+  ]
+}
+```
+
+- `pieces` : chemins relatifs au dossier de travail (ou noms de fichiers uniques).
+- `exclus` : fichiers présents dans le dossier mais volontairement non envoyés (pièces internes).
+- `interdits` : chaînes à ne trouver dans aucun PDF envoyé (texte et octets).
+- `tolerances` : chaînes admises dans un fichier précis, quand elles figurent légitimement dans un document officiel d'un tiers (par exemple un fournisseur cité dans la liste des sous-traitants d'un prestataire). Ne jamais modifier un document de tiers pour faire passer le contrôle ; vérifier chaque occurrence avant de la tolérer.
+- Le script signale : fichier manquant ou illisible, PDF chiffré, doublon entre courriels, PDF du dossier ni envoyé ni exclu, taille encodée au-dessus de la limite, chaîne interdite. Codes de sortie : 0 = zéro anomalie et contrôle complet ; 1 = au moins une anomalie ; 2 = aucune anomalie trouvée mais contrôle partiel.
+- Contrôle partiel : sans `pymupdf` ni `pypdf`, le script ne peut ni détecter un PDF protégé par mot de passe ni lire le texte des PDF ; il l'écrit en tête du résultat. Installer l'une des deux bibliothèques (`pip install pymupdf`) puis relancer ; à défaut, faire ces deux vérifications à la main et le noter au journal.
+
+Dossiers parcourus pour les « non envoyés » : `01-Formulaires`, `03-Pieces` et la racine (voir `modeles.md`) ; passer `--dossiers-envoi` pour en changer.
+
+## 4. Délais et réponses
+- **Déclaration** : récépissé dans les 24 heures de l'accusé, du reçu ou de l'avis de réception, si elle est conforme (loi, art. 19 ; décret, art. 24 et 26). La CNDP peut basculer en autorisation sous 8 jours (art. 20).
+- **Autorisation (F112, F113) et transfert (F118)** : deux mois, prorogeables une fois par décision motivée ; passé ce délai, autorisation réputée accordée (décret, art. 28). Pour un transfert, cet effet tacite vaut pour l'autorisation de l'art. 44, 3° (décret, art. 48, al. 2) ; pour les autres F118, les textes ne fixent pas de délai et la CNDP annonce un avis sous deux mois. La CNDP n'accorde un transfert que si le traitement de base a été déclaré ou autorisé ; le F118 se dépose pourtant avec la déclaration (demande simultanée exigée par F211 et F214) : suivre d'abord le récépissé du traitement de base. À l'échéance, demander par écrit à la CNDP de **constater** l'autorisation tacite et garder cette demande ; l'ouverture reste une décision du responsable.
+- Noter au suivi : date de l'accusé, échéance de chaque délai, numéros d'enregistrement.
+
+## 5. Demande de complément
+Demander la référence et le formulaire visés ; répondre par la même voie, avec la pièce ou une preuve équivalente (les pièces internes gardées servent à cela) ; garder le nouvel accusé. Le délai peut repartir de la réception du complément : le noter.
+
+## 6. Refus
+1. Demander la décision écrite et motivée si elle ne l'est pas.
+2. Répondre point par point (recours gracieux) : pièce déjà fournie et son repère au bordereau ; texte applicable (récépissé : loi art. 19 et décret art. 26 ; transferts : loi art. 43-44 et décret art. 48 ; clauses contractuelles admises par l'art. 44, 3°, sans exigence de citer la loi 09-08).
+3. Recours pour excès de pouvoir si le refus tient malgré un dossier suffisant ou repose sur une erreur de droit : délais et règles dans `cadre-juridique.md` §10 (60 jours ; recours gracieux ; tribunal administratif ; sans taxe ; sursis possible). Noter la date de notification dès réception.
+
+## 7. Après récépissé ou autorisation
+- Reporter les références sur les formulaires de collecte, la notice, la politique cookies et le bandeau (art. 5 et 19), avant l'ouverture.
+- Ouvrir le traitement seulement alors ; dater l'ouverture au suivi.
+- Changements : nouvelle demande ou déclaration modificative sans délai (loi, art. 15 ; décret, art. 27), en visant le récépissé initial et avant d'activer le changement ; F118 : huit jours ouvrables (décret, art. 49). Nouveau prestataire étranger = nouveau F118 avant tout transfert.
+- Suppression d'un traitement : la signaler sans délai.
+- Conserver tout le dossier remis, les accusés et les décisions pendant toute la vie du traitement.
