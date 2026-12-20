@@ -94,6 +94,11 @@ def lignes_de_tous_les_fichiers():
 
 
 def main() -> int:
+    for flux in (sys.stdout, sys.stderr):
+        try:
+            flux.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--base", help="référence git de départ, par exemple origin/main")
