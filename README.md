@@ -67,6 +67,7 @@ LICENSE                         CC BY 4.0 licence
 CONFIDENTIALITE.md              privacy policy
 CONDITIONS-UTILISATION.md       terms of use
 SECURITY.md                     how to report a vulnerability
+CONTRIBUTING.md                 how to contribute
 CHANGELOG.md                    version history
 ```
 
@@ -79,6 +80,8 @@ The skills include no online service and send nothing by themselves: they run in
 ## Updates and reporting
 
 Has a form, a CNDP decision or an address changed? Tell Extra Point through the contact details published on https://www.extrapoint.ma, quoting the official page and its date, with no personal data and no document from any filing. For a security vulnerability, see [SECURITY.md](SECURITY.md).
+
+**Contributing:** contributions are welcome, within the rules in [CONTRIBUTING.md](CONTRIBUTING.md): no personal data, tests, a check before the pull request, and the responsibility of contributors and of forks.
 
 ## Licence and publisher
 
@@ -155,6 +158,7 @@ LICENSE                         licence CC BY 4.0
 CONFIDENTIALITE.md              politique de confidentialité
 CONDITIONS-UTILISATION.md       conditions d’utilisation
 SECURITY.md                     signaler une faille
+CONTRIBUTING.md                 comment contribuer
 CHANGELOG.md                    historique des versions
 ```
 
@@ -167,6 +171,8 @@ Les skills ne contiennent aucun service en ligne et n’envoient rien d’eux-m�
 ## Mises à jour et signalements
 
 Un formulaire, une délibération ou une adresse a changé ? Signalez-le à Extra Point par les coordonnées publiées sur https://www.extrapoint.ma, en citant la page officielle et sa date, sans donnée personnelle ni pièce d’un dossier. Pour une faille de sécurité, voir [SECURITY.md](SECURITY.md).
+
+**Contribuer :** les contributions sont bienvenues, dans les règles de [CONTRIBUTING.md](CONTRIBUTING.md) : aucune donnée personnelle, des tests, un contrôle avant la pull request, et la responsabilité des contributeurs et des forks.
 
 ## Licence et éditeur
 
@@ -243,6 +249,7 @@ LICENSE                         licencia CC BY 4.0
 CONFIDENTIALITE.md              política de privacidad
 CONDITIONS-UTILISATION.md       condiciones de uso
 SECURITY.md                     cómo notificar una vulnerabilidad
+CONTRIBUTING.md                 cómo contribuir
 CHANGELOG.md                    historial de versiones
 ```
 
@@ -255,6 +262,8 @@ Las skills no incluyen ningún servicio en línea ni envían nada por sí mismas
 ## Actualizaciones y avisos
 
 ¿Ha cambiado un formulario, una resolución de la CNDP o una dirección? Comunícaselo a Extra Point a través de los datos de contacto publicados en https://www.extrapoint.ma, citando la página oficial y su fecha, sin datos personales ni documentos de ningún expediente. Para una vulnerabilidad de seguridad, consulta [SECURITY.md](SECURITY.md).
+
+**Contribuir:** las contribuciones son bienvenidas, con las reglas de [CONTRIBUTING.md](CONTRIBUTING.md): ningún dato personal, pruebas, una comprobación antes de la pull request y la responsabilidad de los colaboradores y de los forks.
 
 ## Licencia y editor
 
@@ -331,6 +340,7 @@ LICENSE                         licenza CC BY 4.0
 CONFIDENTIALITE.md              informativa sulla privacy
 CONDITIONS-UTILISATION.md       condizioni d’uso
 SECURITY.md                     come segnalare una vulnerabilità
+CONTRIBUTING.md                 come contribuire
 CHANGELOG.md                    cronologia delle versioni
 ```
 
@@ -343,6 +353,8 @@ Le skill non includono alcun servizio online e non inviano nulla da sole: vengon
 ## Aggiornamenti e segnalazioni
 
 È cambiato un modulo, una delibera o un indirizzo? Segnalalo a Extra Point tramite i contatti pubblicati su https://www.extrapoint.ma, citando la pagina ufficiale e la relativa data, senza dati personali né documenti di alcuna pratica. Per una vulnerabilità di sicurezza, vedi [SECURITY.md](SECURITY.md).
+
+**Contribuire:** i contributi sono benvenuti, secondo le regole di [CONTRIBUTING.md](CONTRIBUTING.md): nessun dato personale, test, un controllo prima della pull request e la responsabilità dei contributori e dei fork.
 
 ## Licenza ed editore
 
@@ -420,6 +432,7 @@ Extra Point — https://www.extrapoint.ma — [note legali](https://www.extrapoi
 | `CONFIDENTIALITE.md` | سياسة الخصوصية |
 | `CONDITIONS-UTILISATION.md` | شروط الاستعمال |
 | `SECURITY.md` | الإبلاغ عن ثغرة أمنية |
+| `CONTRIBUTING.md` | كيفية المساهمة |
 | `CHANGELOG.md` | سجل الإصدارات |
 
 تتطلب البرامج النصية Python 3.9 أو أحدث، دون أي مكتبة إلزامية. لقراءة ملفات PDF ثبّت `pymupdf` أو `pypdf`؛ وفي غيابهما تنبهك البرامج إلى ذلك وتقدّم فحصًا جزئيًا. ولا يجري أي برنامج اتصالًا بالشبكة.
@@ -431,6 +444,8 @@ Extra Point — https://www.extrapoint.ma — [note legali](https://www.extrapoi
 ## التحديثات والإبلاغ
 
 هل تغيرت استمارة أو مداولة أو عنوان؟ أبلغ Extra Point عبر وسائل الاتصال المنشورة على https://www.extrapoint.ma مع ذكر الصفحة الرسمية وتاريخها، دون أي معطى شخصي ودون أي وثيقة من ملف. وللإبلاغ عن ثغرة أمنية راجع [SECURITY.md](SECURITY.md).
+
+**المساهمة:** المساهمات مرحَّب بها وفق قواعد [CONTRIBUTING.md](CONTRIBUTING.md): لا معطيات شخصية، واختبارات، وفحص قبل طلب الدمج، ومسؤولية المساهمين والنسخ (forks).
 
 ## الرخصة والناشر
 

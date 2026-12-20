@@ -6,6 +6,11 @@
 
 ## Version history
 
+### 1.3.0 — 20 December 2026
+
+- Contributing guide (CONTRIBUTING.md): how to propose a change, the rules to follow (no personal data, no secret, official legal sources, tests, five languages, CC BY 4.0), the check before a pull request, and the responsibility of contributors and of forks. Terms of use, item 11, state that Extra Point is not responsible for third-party contributions, forks or derived packages.
+- New script `outils/verifier-contribution.py`: detects e-mail addresses, phone numbers, workstation paths, secrets and commit identities that are not GitHub “noreply” addresses, without printing the value found. A pull request template, a code-owner file and an automatic check on every pull request complete it.
+
 ### 1.2.2 — 20 December 2026
 
 - Static analysis (SonarQube, Semgrep, gitleaks): no bug, vulnerability or secret. Seven regular expressions that could slow down on crafted input are now bounded (e-mail addresses, Office relationship parts, HTML links, revision identifiers). No change in behaviour on normal documents.
@@ -52,6 +57,11 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.3.0 — 20 décembre 2026
+
+- Guide de contribution (CONTRIBUTING.md) : comment proposer une modification, les règles à respecter (aucune donnée personnelle, aucun secret, sources juridiques officielles, tests, cinq langues, CC BY 4.0), le contrôle avant une pull request, et la responsabilité des contributeurs et des forks. Les conditions d'utilisation, point 11, précisent qu'Extra Point n'est pas responsable des contributions de tiers, des forks ni des paquets dérivés.
+- Nouveau script `outils/verifier-contribution.py` : détecte adresses électroniques, numéros de téléphone, chemins de poste de travail, secrets et identités de commit qui ne sont pas des adresses « noreply » de GitHub, sans afficher la valeur trouvée. Un modèle de pull request, un fichier de propriétaires du code et un contrôle automatique à chaque pull request le complètent.
 
 ### 1.2.2 — 20 décembre 2026
 
@@ -100,6 +110,11 @@
 
 ## Historial de versiones
 
+### 1.3.0 — 20 de diciembre de 2026
+
+- Guía de contribución (CONTRIBUTING.md): cómo proponer un cambio, las reglas que se deben respetar (ningún dato personal, ningún secreto, fuentes jurídicas oficiales, pruebas, cinco idiomas, CC BY 4.0), la comprobación antes de una pull request y la responsabilidad de los colaboradores y de los forks. Las condiciones de uso, punto 11, precisan que Extra Point no es responsable de las contribuciones de terceros, de los forks ni de los paquetes derivados.
+- Nuevo script `outils/verifier-contribution.py`: detecta direcciones de correo, números de teléfono, rutas de equipo, secretos e identidades de commit que no sean direcciones «noreply» de GitHub, sin mostrar el valor encontrado. Lo completan una plantilla de pull request, un archivo de propietarios del código y una comprobación automática en cada pull request.
+
 ### 1.2.2 — 20 de diciembre de 2026
 
 - Análisis estático (SonarQube, Semgrep, gitleaks): ningún error, vulnerabilidad ni secreto. Siete expresiones regulares que podían ralentizarse con una entrada manipulada ahora tienen límites (direcciones de correo, relaciones de Office, enlaces HTML, identificadores de revisión). Sin cambios de comportamiento en documentos normales.
@@ -146,6 +161,11 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.3.0 — 20 dicembre 2026
+
+- Guida alla contribuzione (CONTRIBUTING.md): come proporre una modifica, le regole da rispettare (nessun dato personale, nessun segreto, fonti giuridiche ufficiali, test, cinque lingue, CC BY 4.0), il controllo prima di una pull request e la responsabilità dei contributori e dei fork. Le condizioni d'uso, punto 11, precisano che Extra Point non è responsabile dei contributi di terzi, dei fork né dei pacchetti derivati.
+- Nuovo script `outils/verifier-contribution.py`: rileva indirizzi e-mail, numeri di telefono, percorsi della postazione, segreti e identità di commit che non siano indirizzi «noreply» di GitHub, senza mostrare il valore trovato. Lo completano un modello di pull request, un file dei proprietari del codice e un controllo automatico a ogni pull request.
 
 ### 1.2.2 — 20 dicembre 2026
 
@@ -195,6 +215,11 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.3.0 — 20 دجنبر 2026
+
+- دليل المساهمة (CONTRIBUTING.md): كيف تقترح تعديلاً، والقواعد الواجب احترامها (لا معطيات شخصية ولا أسرار، ومصادر قانونية رسمية، واختبارات، وخمس لغات، ورخصة CC BY 4.0)، والفحص قبل طلب الدمج، ومسؤولية المساهمين والنسخ (forks). وتوضح شروط الاستخدام، البند 11، أن إكسترا بوينت غير مسؤولة عن مساهمات الغير ولا عن النسخ ولا عن الحزم المشتقة.
+- سكربت جديد `outils/verifier-contribution.py`: يكشف عناوين البريد وأرقام الهاتف ومسارات الجهاز والأسرار وهويات الإيداع التي ليست عناوين «noreply» الخاصة بـ GitHub، دون عرض القيمة المكتشفة. ويكمله قالب لطلبات الدمج وملف لمالكي الشيفرة وفحص آلي عند كل طلب دمج.
 
 ### 1.2.2 — 20 دجنبر 2026
 

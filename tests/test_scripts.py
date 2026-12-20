@@ -365,5 +365,54 @@ class Texte(Base):
         self.assertNotIn("example.org", r.stdout)
 
 
+class Contribution(Base):
+    def depot(self):
+        repo = self.d / "contrib"
+        (repo / "outils").mkdir(parents=True)
+        source = pathlib.Path(__file__).resolve().parent.parent / "outils" / "verifier-contribution.py"
+        (repo / "outils" / "verifier-contribution.py").write_bytes(source.read_bytes())
+        (repo / "base.txt").write_text("rien\n", encoding="utf-8")
+        git = ["git", "-c", "user.name=T", "-c", "user.email=1+t@users.noreply.github.com", "-C", str(repo)]
+        subprocess.run(["git", "init", "-q", "-b", "main", str(repo)], check=True)
+        subprocess.run([*git, "add", "-A"], check=True)
+        subprocess.run([*git, "commit", "-q", "-m", "base"], check=True)
+        subprocess.run([*git, "checkout", "-q", "-b", "contribution"], check=True)
+        return repo, git
+
+    def controle(self, repo, git, contenu):
+        (repo / "ajout.md").write_text(contenu, encoding="utf-8")
+        subprocess.run([*git, "add", "-A"], check=True)
+        subprocess.run([*git, "commit", "-q", "-m", "contribution"], check=True)
+        return subprocess.run([sys.executable, "-E", "-B", str(repo / "outils" / "verifier-contribution.py"),
+                               "--base", "main"], capture_output=True, text=True, encoding="utf-8", env=ENV)
+
+    def test_donnees_personnelles_et_secrets_refuses_sans_affichage(self):
+        repo, git = self.depot()
+        jeton = "ghp_" + "a" * 30
+        adresse = "prenom.nom" + "@" + "fournisseur-prive.invalid"
+        telephone = "+212 " + "600 " + "000 000"
+        chemin = "C:" + "\\Users\\" + "quelquun\\x"
+        contenu = ("contact : " + adresse + "\ntel : " + telephone + "\n"
+                   "chemin : " + chemin + "\njeton : " + jeton + "\n")
+        r = self.controle(repo, git, contenu)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        for categorie in ("adresse électronique", "numéro de téléphone", "chemin d'un poste", "secret ou clé"):
+            self.assertIn(categorie, r.stdout)
+        self.assertNotIn("fournisseur-prive", r.stdout)
+        self.assertNotIn(jeton, r.stdout)
+
+    def test_contribution_propre_et_mention_d_auteur_a_relire(self):
+        repo, git = self.depot()
+        r = self.controle(repo, git, "contact : https://www.extrapoint.ma et a@example.com\n")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        repo2, git2 = self.depot_suivant()
+        r = self.controle(repo2, git2, "Auteur : Quelqu'un\n")
+        self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
+
+    def depot_suivant(self):
+        self.d = pathlib.Path(tempfile.mkdtemp(dir=self.d))
+        return self.depot()
+
+
 if __name__ == "__main__":
     unittest.main()

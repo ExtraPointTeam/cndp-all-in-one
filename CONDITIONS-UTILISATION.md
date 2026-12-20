@@ -18,6 +18,7 @@ Publisher: Extra Point (https://www.extrapoint.ma). Last updated: 20 December 20
 8. **Lawful use.** The skills must not be used to collect data excessively or unfairly, to disclose other people’s data, to market without consent, to falsify a document or a date, or to circumvent Law No. 09-08. They refuse such requests.
 9. **The publisher’s website.** Use of https://www.extrapoint.ma is governed by its own [terms of use](https://www.extrapoint.ma/terms-of-use), [legal notices](https://www.extrapoint.ma/legal-notices) and [disclaimer](https://www.extrapoint.ma/disclaimer). The skills are governed by these terms and the CC BY 4.0 licence.
 10. **Licence.** The content is published under the Creative Commons Attribution 4.0 International licence. Any reuse must credit “CNDP All-in-One — Extra Point — CC BY 4.0”, link to the licence and indicate the changes made.
+11. **Contributions and forks.** Contributors are responsible for what they submit, and a merged contribution is neither a guarantee nor an endorsement by the publisher. Forks, copies, modified versions and packages derived from the project are independent of Extra Point, which does not review, maintain or endorse them and is not responsible for them or for what others added to them. Only the releases published on `github.com/ExtraPointTeam/cndp-all-in-one` come from Extra Point. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ***
 
@@ -39,6 +40,7 @@ Publisher: Extra Point (https://www.extrapoint.ma). Last updated: 20 December 20
 8. **Usage licite.** Les skills ne doivent pas servir à collecter des données de façon excessive ou déloyale, à divulguer les données d’autrui, à prospecter sans consentement, à falsifier une pièce ou une date, ni à contourner la loi n° 09-08. Ils refusent ces demandes.
 9. **Site de l’éditeur.** L’usage du site https://www.extrapoint.ma relève de ses propres [conditions d’utilisation](https://www.extrapoint.ma/terms-of-use), [mentions légales](https://www.extrapoint.ma/legal-notices) et [avertissement](https://www.extrapoint.ma/disclaimer). Pour les skills, les présentes conditions et la licence CC BY 4.0 s’appliquent.
 10. **Licence.** Le contenu est publié sous licence Creative Commons Attribution 4.0 International. Toute réutilisation mentionne « CNDP All-in-One — Extra Point — CC BY 4.0 », avec un lien vers la licence et l’indication des modifications.
+11. **Contributions et forks.** Les contributeurs sont responsables de ce qu'ils soumettent, et une contribution fusionnée n'est ni une garantie ni une approbation de l'éditeur. Les forks, copies, versions modifiées et paquets dérivés du projet sont indépendants d'Extra Point, qui ne les relit pas, ne les maintient pas, ne les approuve pas et n'est responsable ni d'eux ni de ce que d'autres y ont ajouté. Seules les releases publiées sur `github.com/ExtraPointTeam/cndp-all-in-one` viennent d'Extra Point. Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ***
 
@@ -60,6 +62,7 @@ Editor: Extra Point (https://www.extrapoint.ma). Última actualización: 20 de d
 8. **Uso lícito.** Las skills no deben utilizarse para recoger datos de forma excesiva o desleal, divulgar datos ajenos, hacer prospección sin consentimiento, falsificar un documento o una fecha, ni eludir la ley n.º 09-08. Rechazan esas peticiones.
 9. **Sitio web del editor.** El uso de https://www.extrapoint.ma se rige por sus propias [condiciones de uso](https://www.extrapoint.ma/terms-of-use), [aviso legal](https://www.extrapoint.ma/legal-notices) y [descargo de responsabilidad](https://www.extrapoint.ma/disclaimer). A las skills se les aplican las presentes condiciones y la licencia CC BY 4.0.
 10. **Licencia.** El contenido se publica con la licencia Creative Commons Atribución 4.0 Internacional. Toda reutilización debe citar «CNDP All-in-One — Extra Point — CC BY 4.0», enlazar la licencia e indicar los cambios realizados.
+11. **Contribuciones y forks.** Los colaboradores son responsables de lo que envían, y una contribución fusionada no es ni una garantía ni un respaldo del editor. Los forks, copias, versiones modificadas y paquetes derivados del proyecto son independientes de Extra Point, que no los revisa, no los mantiene, no los respalda y no es responsable de ellos ni de lo que otros hayan añadido. Solo las versiones publicadas en `github.com/ExtraPointTeam/cndp-all-in-one` proceden de Extra Point. Consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ***
 
@@ -81,6 +84,7 @@ Editore: Extra Point (https://www.extrapoint.ma). Ultimo aggiornamento: 20 dicem
 8. **Uso lecito.** Le skill non devono essere usate per raccogliere dati in modo eccessivo o sleale, divulgare dati altrui, fare marketing senza consenso, falsificare un documento o una data, né aggirare la legge n. 09-08. Rifiutano tali richieste.
 9. **Il sito dell’editore.** L’uso di https://www.extrapoint.ma è disciplinato dalle sue [condizioni d’uso](https://www.extrapoint.ma/terms-of-use), [note legali](https://www.extrapoint.ma/legal-notices) e [avvertenza](https://www.extrapoint.ma/disclaimer). Alle skill si applicano le presenti condizioni e la licenza CC BY 4.0.
 10. **Licenza.** Il contenuto è pubblicato con licenza Creative Commons Attribuzione 4.0 Internazionale. Ogni riutilizzo deve citare «CNDP All-in-One — Extra Point — CC BY 4.0», con un link alla licenza e l’indicazione delle modifiche apportate.
+11. **Contributi e fork.** I contributori sono responsabili di ciò che inviano, e un contributo unito non è né una garanzia né un'approvazione dell'editore. I fork, le copie, le versioni modificate e i pacchetti derivati dal progetto sono indipendenti da Extra Point, che non li rivede, non li mantiene, non li approva e non è responsabile né di essi né di ciò che altri vi hanno aggiunto. Solo le release pubblicate su `github.com/ExtraPointTeam/cndp-all-in-one` provengono da Extra Point. Vedi [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ***
 
@@ -104,5 +108,6 @@ Editore: Extra Point (https://www.extrapoint.ma). Ultimo aggiornamento: 20 dicem
 8. **الاستعمال المشروع.** لا يجوز استعمال المهارات لجمع المعطيات بشكل مفرط أو غير نزيه، أو لإفشاء معطيات الغير، أو للاستقطاب التجاري دون موافقة، أو لتزوير وثيقة أو تاريخ، أو للتحايل على القانون رقم 09.08. وهي ترفض مثل هذه الطلبات.
 9. **موقع الناشر.** يخضع استعمال الموقع https://www.extrapoint.ma [لشروط استعماله](https://www.extrapoint.ma/terms-of-use) و[بياناته القانونية](https://www.extrapoint.ma/legal-notices) و[إخلاء المسؤولية](https://www.extrapoint.ma/disclaimer) الخاصين به. أما المهارات فتسري عليها هذه الشروط ورخصة CC BY 4.0.
 10. **الرخصة.** المحتوى منشور برخصة المشاع الإبداعي: نَسب المصنَّف 4.0 دولي. على كل إعادة استعمال أن تذكر «CNDP All-in-One — Extra Point — CC BY 4.0» مع رابط الرخصة وبيان التعديلات.
+11. **المساهمات والنسخ (forks).** المساهمون مسؤولون عما يقدّمونه، ودمج مساهمة لا يعني ضمانًا ولا تزكية من الناشر. والنسخ والنسخ المعدَّلة والحزم المشتقة من المشروع مستقلة عن Extra Point، التي لا تراجعها ولا تصونها ولا تزكّيها وليست مسؤولة عنها ولا عما أضافه الآخرون إليها. الإصدارات المنشورة على `github.com/ExtraPointTeam/cndp-all-in-one` وحدها صادرة عن Extra Point. انظر [CONTRIBUTING.md](CONTRIBUTING.md).
 
 </div>
