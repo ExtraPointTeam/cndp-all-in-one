@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" role="img" aria-labelledby="t d">
+  <title id="t">CNDP All-in-One: listing and installing the four skills</title>
+  <desc id="d">Terminal output of the command npx skills add ExtraPointTeam/cndp-all-in-one --list, which finds four skills: cndp-code-guard, cndp-submission, cndp-submission-humanizer and cndp-user-protector.</desc>
+  <rect width="860" height="330" rx="12" fill="#0f172a"/>
+  <rect width="860" height="38" rx="12" fill="#1e293b"/>
+  <rect y="26" width="860" height="12" fill="#1e293b"/>
+  <circle cx="24" cy="19" r="6" fill="#f87171"/><circle cx="46" cy="19" r="6" fill="#fbbf24"/><circle cx="68" cy="19" r="6" fill="#34d399"/>
+  <text x="430" y="24" fill="#94a3b8" font-family="Consolas,Menlo,monospace" font-size="13" text-anchor="middle">CNDP All-in-One</text>
+  <g font-family="Consolas,Menlo,monospace" font-size="16">
+    <text x="28" y="76" fill="#e2e8f0"><tspan fill="#34d399">$</tspan> npx skills add ExtraPointTeam/cndp-all-in-one --list</text>
+    <text x="28" y="112" fill="#94a3b8">Found 4 skills</text>
+    <text x="28" y="146" fill="#e2e8f0">  cndp-submission</text>
+    <text x="300" y="146" fill="#94a3b8">CNDP filing, from start to finish</text>
+    <text x="28" y="174" fill="#e2e8f0">  cndp-code-guard</text>
+    <text x="300" y="174" fill="#94a3b8">code kept within the declared scope</text>
+    <text x="28" y="202" fill="#e2e8f0">  cndp-user-protector</text>
+    <text x="300" y="202" fill="#94a3b8">protection against the agent itself</text>
+    <text x="28" y="230" fill="#e2e8f0">  cndp-submission-humanizer</text>
+    <text x="300" y="230" fill="#94a3b8">natural wording, metadata removed</text>
+    <text x="28" y="276" fill="#e2e8f0"><tspan fill="#34d399">$</tspan> npx skills add ExtraPointTeam/cndp-all-in-one</text>
+    <text x="28" y="306" fill="#fbbf24" font-size="14">Independent tool, not issued or approved by the CNDP.</text>
+  </g>
+</svg>

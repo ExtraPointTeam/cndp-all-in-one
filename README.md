@@ -4,11 +4,38 @@
 
 # CNDP All-in-One
 
+**Prepare, check and protect your CNDP filing (Moroccan Law 09-08) with your AI agent, from the filing to the code.** [Start in 2 minutes](#start-en)
+
 Four skills for AI assistants (Claude, ChatGPT, Codex and any agent that supports the open Agent Skills standard). They take a Moroccan company, association or sole trader from filing its personal data processing with the CNDP (the National Commission for the Control of Personal Data Protection, Law No. 09-08) all the way to the code of its product. They also protect you against the risks the AI agent itself creates.
 
 > **Independent tool.** These skills do not come from the CNDP and are neither approved nor recommended by it. The decision on a filing belongs to the CNDP alone, and no tool can guarantee it. Laws and forms change: the current official source (cndp.ma, the Official Bulletin) always prevails over what the skills say.
 
 **Detailed documentation:** [docs/SKILLS.md](docs/SKILLS.md). The skill instructions and the script messages are written in French. The assistant can talk with you in French, Arabic or English.
+
+<a id="start-en"></a>
+
+## Start in 2 minutes
+
+Pick the line that matches your tool. Each command installs the four skills.
+
+```
+# Universal CLI (Claude Code, Codex, Cursor, Copilot and other agents)
+npx skills add ExtraPointTeam/cndp-all-in-one --list   # list only
+npx skills add ExtraPointTeam/cndp-all-in-one          # install
+
+# GitHub CLI (`gh skill`, preview feature)
+gh skill install ExtraPointTeam/cndp-all-in-one --all --agent claude-code --scope user
+
+# Claude Code plugin
+/plugin marketplace add ExtraPointTeam/cndp-all-in-one
+/plugin install cndp-all-in-one@extra-point
+```
+
+Check before installing: the first command lists the skills without installing anything. The `skills` command sends anonymous installation statistics; set `DISABLE_TELEMETRY=1` to turn them off. The scripts need Python 3.
+
+**Claude and ChatGPT (web, desktop):** upload the ZIP from the [Releases page](https://github.com/ExtraPointTeam/cndp-all-in-one/releases), see [Installation](#installation).
+
+![Terminal capture: the four skills found in the repository](docs/images/demo.svg)
 
 ## The four skills
 
@@ -95,11 +122,38 @@ Extra Point — https://www.extrapoint.ma — [legal notices](https://www.extrap
 
 # CNDP All-in-One
 
+**Préparez, vérifiez et protégez votre dossier CNDP (loi marocaine 09-08) avec votre agent d'IA, du dépôt jusqu'au code.** [Démarrer en 2 minutes](#start-fr)
+
 Quatre skills pour assistants IA (Claude, ChatGPT, Codex et tout agent compatible avec le standard ouvert « Agent Skills »). Ils accompagnent une entreprise marocaine, une association ou un indépendant, depuis la déclaration de ses traitements de données personnelles auprès de la CNDP (Commission nationale de contrôle de la protection des données à caractère personnel, loi n° 09-08) jusqu’au code de son produit. Ils vous protègent aussi contre les risques que l’agent d’IA vous fait lui-même courir.
 
 > **Outil indépendant.** Ces skills n’émanent pas de la CNDP et ne sont ni validés ni recommandés par elle. La décision sur un dossier appartient à la seule CNDP : aucun outil ne peut la garantir. Les textes et les formulaires changent : la source officielle du jour (cndp.ma, Bulletin officiel) l’emporte toujours sur le contenu des skills.
 
 **Documentation détaillée :** [docs/SKILLS.md](docs/SKILLS.md). Les consignes des skills et les messages des scripts sont rédigés en français. L’assistant peut vous répondre en français, en arabe ou en anglais.
+
+<a id="start-fr"></a>
+
+## Démarrer en 2 minutes
+
+Choisissez la ligne qui correspond à votre outil. Chaque commande installe les quatre skills.
+
+```
+# CLI universel (Claude Code, Codex, Cursor, Copilot et autres agents)
+npx skills add ExtraPointTeam/cndp-all-in-one --list   # list only
+npx skills add ExtraPointTeam/cndp-all-in-one          # install
+
+# GitHub CLI (`gh skill`, fonction en préversion)
+gh skill install ExtraPointTeam/cndp-all-in-one --all --agent claude-code --scope user
+
+# Plugin Claude Code
+/plugin marketplace add ExtraPointTeam/cndp-all-in-one
+/plugin install cndp-all-in-one@extra-point
+```
+
+Pour vérifier avant d'installer : la première commande liste les skills sans rien installer. La commande `skills` envoie des statistiques d'installation anonymes ; `DISABLE_TELEMETRY=1` les désactive. Les scripts demandent Python 3.
+
+**Claude et ChatGPT (web, bureau) :** téléversez le ZIP depuis la [page des versions](https://github.com/ExtraPointTeam/cndp-all-in-one/releases), voir [Installation](#installation-1).
+
+![Capture de terminal : les quatre skills trouvés dans le dépôt](docs/images/demo.svg)
 
 ## Les quatre skills
 
@@ -186,11 +240,38 @@ Extra Point — https://www.extrapoint.ma — [mentions légales](https://www.ex
 
 # CNDP All-in-One
 
+**Prepare, revise y proteja su expediente CNDP (ley marroquí 09-08) con su agente de IA, desde la presentación hasta el código.** [Empezar en 2 minutos](#start-es)
+
 Cuatro skills para asistentes de IA (Claude, ChatGPT, Codex y cualquier agente compatible con el estándar abierto Agent Skills). Acompañan a una empresa, asociación o profesional autónomo de Marruecos desde la declaración de sus tratamientos de datos personales ante la CNDP (Comisión Nacional de Control de la Protección de los Datos de Carácter Personal, ley n.º 09-08) hasta el código de su producto. Además, te protegen de los riesgos que el propio agente de IA puede crear.
 
 > **Herramienta independiente.** Estas skills no proceden de la CNDP, que ni las ha validado ni las recomienda. La decisión sobre un expediente corresponde únicamente a la CNDP: ninguna herramienta puede garantizarla. Las normas y los formularios cambian: la fuente oficial vigente (cndp.ma, Boletín Oficial) prevalece siempre sobre lo que digan las skills.
 
 **Documentación detallada:** [docs/SKILLS.md](docs/SKILLS.md). Las instrucciones de las skills y los mensajes de los scripts están escritos en francés. El asistente puede conversar contigo en francés, árabe o inglés.
+
+<a id="start-es"></a>
+
+## Empezar en 2 minutos
+
+Elija la línea que corresponda a su herramienta. Cada comando instala las cuatro skills.
+
+```
+# CLI universal (Claude Code, Codex, Cursor, Copilot y otros agentes)
+npx skills add ExtraPointTeam/cndp-all-in-one --list   # list only
+npx skills add ExtraPointTeam/cndp-all-in-one          # install
+
+# GitHub CLI (`gh skill`, función en versión preliminar)
+gh skill install ExtraPointTeam/cndp-all-in-one --all --agent claude-code --scope user
+
+# Plugin de Claude Code
+/plugin marketplace add ExtraPointTeam/cndp-all-in-one
+/plugin install cndp-all-in-one@extra-point
+```
+
+Para comprobar antes de instalar: el primer comando lista las skills sin instalar nada. El comando `skills` envía estadísticas de instalación anónimas; `DISABLE_TELEMETRY=1` las desactiva. Los scripts requieren Python 3.
+
+**Claude y ChatGPT (web, escritorio):** suba el ZIP desde la [página de versiones](https://github.com/ExtraPointTeam/cndp-all-in-one/releases), vea [Instalación](#instalación).
+
+![Captura de terminal: las cuatro skills encontradas en el repositorio](docs/images/demo.svg)
 
 ## Las cuatro skills
 
@@ -277,11 +358,38 @@ Extra Point — https://www.extrapoint.ma — [aviso legal](https://www.extrapoi
 
 # CNDP All-in-One
 
+**Preparate, verificate e proteggete la vostra pratica CNDP (legge marocchina 09-08) con il vostro agente di IA, dal deposito al codice.** [Iniziare in 2 minuti](#start-it)
+
 Quattro skill per assistenti di IA (Claude, ChatGPT, Codex e qualsiasi agente compatibile con lo standard aperto Agent Skills). Accompagnano un’impresa, un’associazione o un libero professionista in Marocco dalla dichiarazione dei trattamenti di dati personali alla CNDP (Commissione nazionale per il controllo della protezione dei dati personali, legge n. 09-08) fino al codice del prodotto. Ti proteggono inoltre dai rischi che lo stesso agente di IA può creare.
 
 > **Strumento indipendente.** Queste skill non provengono dalla CNDP, che non le ha approvate né le raccomanda. La decisione su una pratica spetta solo alla CNDP: nessuno strumento può garantirla. Norme e moduli cambiano: la fonte ufficiale aggiornata (cndp.ma, Bollettino ufficiale) prevale sempre sul contenuto delle skill.
 
 **Documentazione dettagliata:** [docs/SKILLS.md](docs/SKILLS.md). Le istruzioni delle skill e i messaggi degli script sono scritti in francese. L’assistente può dialogare con te in francese, arabo o inglese.
+
+<a id="start-it"></a>
+
+## Iniziare in 2 minuti
+
+Scegliete la riga che corrisponde al vostro strumento. Ogni comando installa le quattro skill.
+
+```
+# CLI universale (Claude Code, Codex, Cursor, Copilot e altri agenti)
+npx skills add ExtraPointTeam/cndp-all-in-one --list   # list only
+npx skills add ExtraPointTeam/cndp-all-in-one          # install
+
+# GitHub CLI (`gh skill`, funzione in anteprima)
+gh skill install ExtraPointTeam/cndp-all-in-one --all --agent claude-code --scope user
+
+# Plugin di Claude Code
+/plugin marketplace add ExtraPointTeam/cndp-all-in-one
+/plugin install cndp-all-in-one@extra-point
+```
+
+Per verificare prima di installare: il primo comando elenca le skill senza installare nulla. Il comando `skills` invia statistiche di installazione anonime; `DISABLE_TELEMETRY=1` le disattiva. Gli script richiedono Python 3.
+
+**Claude e ChatGPT (web, desktop):** caricate lo ZIP dalla [pagina delle versioni](https://github.com/ExtraPointTeam/cndp-all-in-one/releases), vedere [Installazione](#installazione).
+
+![Schermata del terminale: le quattro skill trovate nel repository](docs/images/demo.svg)
 
 ## Le quattro skill
 
@@ -370,11 +478,38 @@ Extra Point — https://www.extrapoint.ma — [note legali](https://www.extrapoi
 
 # CNDP All-in-One
 
+**حضّر ملفك لدى اللجنة الوطنية (القانون المغربي 09-08) وتحقق منه واحمِه مع وكيل الذكاء الاصطناعي، من الإيداع إلى الشيفرة.** [ابدأ في دقيقتين](#start-ar)
+
 أربع مهارات (skills) لمساعدات الذكاء الاصطناعي: Claude وChatGPT وCodex، وكل وكيل يدعم المعيار المفتوح Agent Skills. ترافق هذه المهارات المقاولة أو الجمعية أو المهني المستقل في المغرب، من التصريح بمعالجات المعطيات ذات الطابع الشخصي لدى CNDP (اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي، القانون رقم 09.08) إلى الشيفرة البرمجية لمنتَجه. وتحميك كذلك من المخاطر التي قد يسببها وكيل الذكاء الاصطناعي نفسه.
 
 > **أداة مستقلة.** هذه المهارات ليست صادرة عن اللجنة الوطنية، ولم تصادق عليها ولا توصي بها. القرار بشأن أي ملف يعود إلى اللجنة وحدها، ولا يمكن لأي أداة أن تضمنه. النصوص والاستمارات تتغير، لذا فالمصدر الرسمي المحيَّن (cndp.ma والجريدة الرسمية) مقدَّم دائمًا على ما تتضمنه المهارات.
 
 **التوثيق المفصَّل:** [docs/SKILLS.md](docs/SKILLS.md). تعليمات المهارات ورسائل البرامج النصية مكتوبة بالفرنسية، ويمكن للمساعد أن يحاورك بالعربية أو الفرنسية أو الإنجليزية.
+
+<a id="start-ar"></a>
+
+## ابدأ في دقيقتين
+
+اختر السطر المناسب لأداتك. كل أمر يثبّت المهارات الأربع.
+
+```
+# واجهة أوامر عامة (Claude Code وCodex وCursor وCopilot ووكلاء آخرون)
+npx skills add ExtraPointTeam/cndp-all-in-one --list   # list only
+npx skills add ExtraPointTeam/cndp-all-in-one          # install
+
+# GitHub CLI ‏(`gh skill`، ميزة تجريبية)
+gh skill install ExtraPointTeam/cndp-all-in-one --all --agent claude-code --scope user
+
+# إضافة Claude Code
+/plugin marketplace add ExtraPointTeam/cndp-all-in-one
+/plugin install cndp-all-in-one@extra-point
+```
+
+للتحقق قبل التثبيت: الأمر الأول يعرض المهارات دون تثبيت أي شيء. يرسل الأمر `skills` إحصاءات تثبيت مجهولة؛ يعطّلها `DISABLE_TELEMETRY=1`. وتتطلب البرامج النصية Python 3.
+
+**Claude وChatGPT (الويب وسطح المكتب):** ارفع ملف ZIP من [صفحة الإصدارات](https://github.com/ExtraPointTeam/cndp-all-in-one/releases)، راجع قسم «التثبيت».
+
+![لقطة من الطرفية: المهارات الأربع الموجودة في المستودع](docs/images/demo.svg)
 
 ## المهارات الأربع
 

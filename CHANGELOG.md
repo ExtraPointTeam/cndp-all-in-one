@@ -6,6 +6,10 @@
 
 ## Version history
 
+### 1.3.1 — 21 December 2026
+
+- README: a “Start in 2 minutes” section with copy-and-paste commands for the universal `skills` command line (Claude Code, Codex, Cursor, Copilot and other agents), the GitHub CLI (`gh skill`) and the Claude Code plugin, a one-sentence summary and a terminal capture. The repository layout was checked against the open Agent Skills specification (names, descriptions, folders): no change needed in the skills.
+
 ### 1.3.0 — 20 December 2026
 
 - Contributing guide (CONTRIBUTING.md): how to propose a change, the rules to follow (no personal data, no secret, official legal sources, tests, five languages, CC BY 4.0), the check before a pull request, and the responsibility of contributors and of forks. Terms of use, item 11, state that Extra Point is not responsible for third-party contributions, forks or derived packages.
@@ -57,6 +61,10 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.3.1 — 21 décembre 2026
+
+- README : une section « Démarrer en 2 minutes » avec des commandes à copier pour la ligne de commande universelle `skills` (Claude Code, Codex, Cursor, Copilot et autres agents), le GitHub CLI (`gh skill`) et le plugin Claude Code, une phrase de présentation et une capture de terminal. La structure du dépôt a été vérifiée au regard de la spécification ouverte Agent Skills (noms, descriptions, dossiers) : aucune modification nécessaire dans les skills.
 
 ### 1.3.0 — 20 décembre 2026
 
@@ -110,6 +118,10 @@
 
 ## Historial de versiones
 
+### 1.3.1 — 21 de diciembre de 2026
+
+- README: una sección «Empezar en 2 minutos» con comandos para copiar para la línea de comandos universal `skills` (Claude Code, Codex, Cursor, Copilot y otros agentes), el GitHub CLI (`gh skill`) y el plugin de Claude Code, una frase de presentación y una captura de terminal. Se comprobó la estructura del repositorio con la especificación abierta Agent Skills (nombres, descripciones, carpetas): no hizo falta cambiar nada en las skills.
+
 ### 1.3.0 — 20 de diciembre de 2026
 
 - Guía de contribución (CONTRIBUTING.md): cómo proponer un cambio, las reglas que se deben respetar (ningún dato personal, ningún secreto, fuentes jurídicas oficiales, pruebas, cinco idiomas, CC BY 4.0), la comprobación antes de una pull request y la responsabilidad de los colaboradores y de los forks. Las condiciones de uso, punto 11, precisan que Extra Point no es responsable de las contribuciones de terceros, de los forks ni de los paquetes derivados.
@@ -161,6 +173,10 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.3.1 — 21 dicembre 2026
+
+- README: una sezione «Iniziare in 2 minuti» con comandi da copiare per la riga di comando universale `skills` (Claude Code, Codex, Cursor, Copilot e altri agenti), la GitHub CLI (`gh skill`) e il plugin di Claude Code, una frase di presentazione e una schermata del terminale. La struttura del repository è stata verificata rispetto alla specifica aperta Agent Skills (nomi, descrizioni, cartelle): nessuna modifica necessaria nelle skill.
 
 ### 1.3.0 — 20 dicembre 2026
 
@@ -215,6 +231,10 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.3.1 — 21 دجنبر 2026
+
+- ملف README: قسم «ابدأ في دقيقتين» بأوامر جاهزة للنسخ لأداة سطر الأوامر العامة `skills` (Claude Code وCodex وCursor وCopilot ووكلاء آخرون) ولـ GitHub CLI ‏(`gh skill`) ولإضافة Claude Code، مع جملة تعريفية ولقطة من الطرفية. وجرى التحقق من بنية المستودع وفق مواصفة Agent Skills المفتوحة (الأسماء والأوصاف والمجلدات): لا تغيير لازم في المهارات.
 
 ### 1.3.0 — 20 دجنبر 2026
 
