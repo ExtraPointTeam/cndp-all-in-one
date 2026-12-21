@@ -8,6 +8,8 @@
 
 **Prepare, check and protect your CNDP filing (Moroccan Law 09-08) with your AI agent, from the filing to the code.** [Start in 2 minutes](#start-en)
 
+![Animated example: a conversation between a user and an AI agent using the four skills](docs/images/demo-chat.gif)
+
 Four skills for AI assistants (Claude, ChatGPT, Codex and any agent that supports the open Agent Skills standard). They take a Moroccan company, association or sole trader from filing its personal data processing with the CNDP (the National Commission for the Control of Personal Data Protection, Law No. 09-08) all the way to the code of its product. They also protect you against the risks the AI agent itself creates.
 
 > **Independent tool.** These skills do not come from the CNDP and are neither approved nor recommended by it. The decision on a filing belongs to the CNDP alone, and no tool can guarantee it. Laws and forms change: the current official source (cndp.ma, the Official Bulletin) always prevails over what the skills say.
@@ -47,10 +49,6 @@ You do not learn any command. Install the skills, then ask your agent in plain w
 2. **Ask** your agent, for example: “Prepare the CNDP filing for my website.”, “My hosting provider is outside Morocco: what do I have to file?”, “Add Google Analytics to the site.”, “Read this provider contract.”, “Make this email to the CNDP clearer and clean up the attachments.”
 3. **Answer the questionnaire.** The agent asks its questions in one grouped list, works only from proven facts, and stops before anything you must do yourself (sign, send, pay).
 4. **Check the result** with the scripts of each skill (table below). Exit code 0 means nothing found, 1 a problem, 2 check impossible, 3 review required.
-
-![Illustration: the code guard answers a request that goes beyond the declared scope](docs/images/usage.svg)
-
-![Animated example: a conversation between a user and an AI agent using the four skills](docs/images/demo-chat.gif)
 
 | Skill | You get | Check it yourself |
 |---|---|---|
@@ -148,6 +146,8 @@ Extra Point — https://www.extrapoint.ma — [legal notices](https://www.extrap
 
 **Préparez, vérifiez et protégez votre dossier CNDP (loi marocaine 09-08) avec votre agent d'IA, du dépôt jusqu'au code.** [Démarrer en 2 minutes](#start-fr)
 
+![Exemple animé : une conversation entre un utilisateur et un agent d'IA avec les quatre skills](docs/images/demo-chat.gif)
+
 Quatre skills pour assistants IA (Claude, ChatGPT, Codex et tout agent compatible avec le standard ouvert « Agent Skills »). Ils accompagnent une entreprise marocaine, une association ou un indépendant, depuis la déclaration de ses traitements de données personnelles auprès de la CNDP (Commission nationale de contrôle de la protection des données à caractère personnel, loi n° 09-08) jusqu’au code de son produit. Ils vous protègent aussi contre les risques que l’agent d’IA vous fait lui-même courir.
 
 > **Outil indépendant.** Ces skills n’émanent pas de la CNDP et ne sont ni validés ni recommandés par elle. La décision sur un dossier appartient à la seule CNDP : aucun outil ne peut la garantir. Les textes et les formulaires changent : la source officielle du jour (cndp.ma, Bulletin officiel) l’emporte toujours sur le contenu des skills.
@@ -187,10 +187,6 @@ Aucune commande à apprendre. Installez les skills, puis parlez à votre agent e
 2. **Demandez** à votre agent, par exemple : « Prépare le dossier CNDP de mon site. », « Mon hébergeur est hors du Maroc : que dois-je déposer ? », « Ajoute Google Analytics au site. », « Lis ce contrat de prestataire. », « Rends ce courriel à la CNDP plus clair et nettoie les pièces jointes. »
 3. **Répondez au questionnaire.** L'agent pose ses questions en une seule liste groupée, ne travaille que sur des faits prouvés et s'arrête avant ce que vous devez faire vous-même (signer, envoyer, payer).
 4. **Contrôlez le résultat** avec les scripts de chaque skill (tableau ci-dessous). Code de sortie 0 : rien trouvé ; 1 : problème ; 2 : contrôle impossible ; 3 : relecture requise.
-
-![Illustration : le garde du code répond à une demande hors du périmètre déclaré](docs/images/usage.svg)
-
-![Exemple animé : une conversation entre un utilisateur et un agent d'IA avec les quatre skills](docs/images/demo-chat.gif)
 
 | Skill | Vous obtenez | À contrôler vous-même |
 |---|---|---|
@@ -288,6 +284,8 @@ Extra Point — https://www.extrapoint.ma — [mentions légales](https://www.ex
 
 **Prepare, revise y proteja su expediente CNDP (ley marroquí 09-08) con su agente de IA, desde la presentación hasta el código.** [Empezar en 2 minutos](#start-es)
 
+![Ejemplo animado: una conversación entre un usuario y un agente de IA con las cuatro skills](docs/images/demo-chat.gif)
+
 Cuatro skills para asistentes de IA (Claude, ChatGPT, Codex y cualquier agente compatible con el estándar abierto Agent Skills). Acompañan a una empresa, asociación o profesional autónomo de Marruecos desde la declaración de sus tratamientos de datos personales ante la CNDP (Comisión Nacional de Control de la Protección de los Datos de Carácter Personal, ley n.º 09-08) hasta el código de su producto. Además, te protegen de los riesgos que el propio agente de IA puede crear.
 
 > **Herramienta independiente.** Estas skills no proceden de la CNDP, que ni las ha validado ni las recomienda. La decisión sobre un expediente corresponde únicamente a la CNDP: ninguna herramienta puede garantizarla. Las normas y los formularios cambian: la fuente oficial vigente (cndp.ma, Boletín Oficial) prevalece siempre sobre lo que digan las skills.
@@ -327,10 +325,6 @@ No hay que aprender ningún comando. Instale las skills y hable con su agente co
 2. **Pida** a su agente, por ejemplo: «Prepara el expediente CNDP de mi sitio.», «Mi proveedor de alojamiento está fuera de Marruecos: ¿qué debo presentar?», «Añade Google Analytics al sitio.», «Lee este contrato de proveedor.», «Haz más claro este correo a la CNDP y limpia los adjuntos.»
 3. **Responda al cuestionario.** El agente hace sus preguntas en una sola lista agrupada, trabaja solo con hechos probados y se detiene antes de lo que usted debe hacer personalmente (firmar, enviar, pagar).
 4. **Compruebe el resultado** con los scripts de cada skill (tabla siguiente). Código de salida 0: nada encontrado; 1: problema; 2: comprobación imposible; 3: revisión necesaria.
-
-![Ilustración: el guardián del código responde a una petición fuera del ámbito declarado](docs/images/usage.svg)
-
-![Ejemplo animado: una conversación entre un usuario y un agente de IA con las cuatro skills](docs/images/demo-chat.gif)
 
 | Skill | Usted obtiene | Compruébelo usted mismo |
 |---|---|---|
@@ -428,6 +422,8 @@ Extra Point — https://www.extrapoint.ma — [aviso legal](https://www.extrapoi
 
 **Preparate, verificate e proteggete la vostra pratica CNDP (legge marocchina 09-08) con il vostro agente di IA, dal deposito al codice.** [Iniziare in 2 minuti](#start-it)
 
+![Esempio animato: una conversazione tra un utente e un agente di IA con le quattro skill](docs/images/demo-chat.gif)
+
 Quattro skill per assistenti di IA (Claude, ChatGPT, Codex e qualsiasi agente compatibile con lo standard aperto Agent Skills). Accompagnano un’impresa, un’associazione o un libero professionista in Marocco dalla dichiarazione dei trattamenti di dati personali alla CNDP (Commissione nazionale per il controllo della protezione dei dati personali, legge n. 09-08) fino al codice del prodotto. Ti proteggono inoltre dai rischi che lo stesso agente di IA può creare.
 
 > **Strumento indipendente.** Queste skill non provengono dalla CNDP, che non le ha approvate né le raccomanda. La decisione su una pratica spetta solo alla CNDP: nessuno strumento può garantirla. Norme e moduli cambiano: la fonte ufficiale aggiornata (cndp.ma, Bollettino ufficiale) prevale sempre sul contenuto delle skill.
@@ -467,10 +463,6 @@ Nessun comando da imparare. Installate le skill e parlate al vostro agente con p
 2. **Chiedete** al vostro agente, per esempio: «Prepara la pratica CNDP del mio sito.», «Il mio hosting è fuori dal Marocco: che cosa devo depositare?», «Aggiungi Google Analytics al sito.», «Leggi questo contratto del fornitore.», «Rendi più chiara questa e-mail alla CNDP e pulisci gli allegati.»
 3. **Rispondete al questionario.** L'agente pone le domande in un unico elenco raggruppato, lavora solo su fatti provati e si ferma prima di ciò che dovete fare voi (firmare, inviare, pagare).
 4. **Verificate il risultato** con gli script di ogni skill (tabella sotto). Codice di uscita 0: nulla trovato; 1: problema; 2: verifica impossibile; 3: rilettura necessaria.
-
-![Illustrazione: il guardiano del codice risponde a una richiesta fuori dal perimetro dichiarato](docs/images/usage.svg)
-
-![Esempio animato: una conversazione tra un utente e un agente di IA con le quattro skill](docs/images/demo-chat.gif)
 
 | Skill | Ottenete | Verificate voi stessi |
 |---|---|---|
@@ -570,6 +562,8 @@ Extra Point — https://www.extrapoint.ma — [note legali](https://www.extrapoi
 
 **حضّر ملفك لدى اللجنة الوطنية (القانون المغربي 09-08) وتحقق منه واحمِه مع وكيل الذكاء الاصطناعي، من الإيداع إلى الشيفرة.** [ابدأ في دقيقتين](#start-ar)
 
+![مثال متحرك: محادثة بين مستخدم ووكيل ذكاء اصطناعي باستعمال المهارات الأربع](docs/images/demo-chat.gif)
+
 أربع مهارات (skills) لمساعدات الذكاء الاصطناعي: Claude وChatGPT وCodex، وكل وكيل يدعم المعيار المفتوح Agent Skills. ترافق هذه المهارات المقاولة أو الجمعية أو المهني المستقل في المغرب، من التصريح بمعالجات المعطيات ذات الطابع الشخصي لدى CNDP (اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي، القانون رقم 09.08) إلى الشيفرة البرمجية لمنتَجه. وتحميك كذلك من المخاطر التي قد يسببها وكيل الذكاء الاصطناعي نفسه.
 
 > **أداة مستقلة.** هذه المهارات ليست صادرة عن اللجنة الوطنية، ولم تصادق عليها ولا توصي بها. القرار بشأن أي ملف يعود إلى اللجنة وحدها، ولا يمكن لأي أداة أن تضمنه. النصوص والاستمارات تتغير، لذا فالمصدر الرسمي المحيَّن (cndp.ma والجريدة الرسمية) مقدَّم دائمًا على ما تتضمنه المهارات.
@@ -609,10 +603,6 @@ gh skill install ExtraPointTeam/cndp-all-in-one --all --agent claude-code --scop
 2. **اطلب** من وكيلك، مثلًا: «حضّر ملف اللجنة الوطنية لموقعي.» أو «مزوّد الاستضافة خارج المغرب: ماذا يجب أن أودع؟» أو «أضف Google Analytics إلى الموقع.» أو «اقرأ عقد المزوّد هذا.» أو «اجعل هذه الرسالة إلى اللجنة أوضح ونظّف المرفقات.»
 3. **أجب عن الاستبيان.** يطرح الوكيل أسئلته في قائمة واحدة مجمّعة، ولا يعمل إلا على وقائع مثبتة، ويتوقف قبل ما عليك فعله بنفسك (التوقيع والإرسال والدفع).
 4. **تحقّق من النتيجة** بسكربتات كل مهارة (الجدول أدناه). رمز الخروج 0: لا شيء؛ 1: مشكلة؛ 2: الفحص مستحيل؛ 3: مراجعة لازمة.
-
-![رسم توضيحي: حارس الشيفرة يردّ على طلب يتجاوز النطاق المصرَّح به](docs/images/usage.svg)
-
-![مثال متحرك: محادثة بين مستخدم ووكيل ذكاء اصطناعي باستعمال المهارات الأربع](docs/images/demo-chat.gif)
 
 | المهارة | ما تحصل عليه | تحقّق بنفسك |
 |---|---|---|

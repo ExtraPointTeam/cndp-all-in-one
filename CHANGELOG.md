@@ -6,6 +6,10 @@
 
 ## Version history
 
+### 1.3.4 — 21 December 2026
+
+- README: the animated example now comes right after the summary line, above the fold. The static illustration of the same scene was removed from “How to use it”.
+
 ### 1.3.3 — 21 December 2026
 
 - README: an animated example (`docs/images/demo-chat.gif`), a fictional conversation between a user and an AI agent showing the filing, the code guard and the email rewrite.
@@ -69,6 +73,10 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.3.4 — 21 décembre 2026
+
+- README : l'exemple animé suit désormais directement la phrase de présentation, sans avoir à défiler. L'illustration statique de la même scène a été retirée de « Comment l'utiliser ».
 
 ### 1.3.3 — 21 décembre 2026
 
@@ -134,6 +142,10 @@
 
 ## Historial de versiones
 
+### 1.3.4 — 21 de diciembre de 2026
+
+- README: el ejemplo animado va ahora justo después de la frase de presentación, sin necesidad de desplazarse. Se retiró de «Cómo usarlo» la ilustración estática de la misma escena.
+
 ### 1.3.3 — 21 de diciembre de 2026
 
 - README: un ejemplo animado (`docs/images/demo-chat.gif`), conversación ficticia entre un usuario y un agente de IA que muestra el expediente, el guardián del código y la reescritura de un correo.
@@ -197,6 +209,10 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.3.4 — 21 dicembre 2026
+
+- README: l'esempio animato segue ora subito la frase di presentazione, senza dover scorrere. L'illustrazione statica della stessa scena è stata rimossa da «Come usarlo».
 
 ### 1.3.3 — 21 dicembre 2026
 
@@ -263,6 +279,10 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.3.4 — 21 دجنبر 2026
+
+- ملف README: صار المثال المتحرك يأتي مباشرة بعد جملة التقديم دون الحاجة إلى التمرير. وحُذف الرسم الثابت للمشهد نفسه من قسم «كيف تستعملها».
 
 ### 1.3.3 — 21 دجنبر 2026
 
