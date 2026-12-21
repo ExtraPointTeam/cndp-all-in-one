@@ -6,6 +6,10 @@
 
 ## Version history
 
+### 1.3.3 — 21 December 2026
+
+- README: an animated example (`docs/images/demo-chat.gif`), a fictional conversation between a user and an AI agent showing the filing, the code guard and the email rewrite.
+
 ### 1.3.2 — 21 December 2026
 
 - README: a banner at the top, a “How to use it” section (install, ask in plain words, answer the questionnaire, check with the scripts) with a table of what each skill gives you and the command to check it, and an illustration of the code guard answering an out-of-scope request.
@@ -65,6 +69,10 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.3.3 — 21 décembre 2026
+
+- README : un exemple animé (`docs/images/demo-chat.gif`), conversation fictive entre un utilisateur et un agent d'IA montrant le dossier, le garde du code et la réécriture d'un courriel.
 
 ### 1.3.2 — 21 décembre 2026
 
@@ -126,6 +134,10 @@
 
 ## Historial de versiones
 
+### 1.3.3 — 21 de diciembre de 2026
+
+- README: un ejemplo animado (`docs/images/demo-chat.gif`), conversación ficticia entre un usuario y un agente de IA que muestra el expediente, el guardián del código y la reescritura de un correo.
+
 ### 1.3.2 — 21 de diciembre de 2026
 
 - README: un banner en la cabecera, una sección «Cómo usarlo» (instalar, pedir con palabras sencillas, responder al cuestionario, comprobar con los scripts) con una tabla de lo que aporta cada skill y del comando de comprobación, y una ilustración del guardián del código ante una petición fuera del ámbito.
@@ -185,6 +197,10 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.3.3 — 21 dicembre 2026
+
+- README: un esempio animato (`docs/images/demo-chat.gif`), conversazione fittizia tra un utente e un agente di IA che mostra la pratica, il guardiano del codice e la riscrittura di un'e-mail.
 
 ### 1.3.2 — 21 dicembre 2026
 
@@ -247,6 +263,10 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.3.3 — 21 دجنبر 2026
+
+- ملف README: مثال متحرك (`docs/images/demo-chat.gif`)، محادثة افتراضية بين مستخدم ووكيل ذكاء اصطناعي تعرض الملف وحارس الشيفرة وإعادة صياغة رسالة.
 
 ### 1.3.2 — 21 دجنبر 2026
 

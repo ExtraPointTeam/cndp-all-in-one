@@ -50,6 +50,8 @@ You do not learn any command. Install the skills, then ask your agent in plain w
 
 ![Illustration: the code guard answers a request that goes beyond the declared scope](docs/images/usage.svg)
 
+![Animated example: a conversation between a user and an AI agent using the four skills](docs/images/demo-chat.gif)
+
 | Skill | You get | Check it yourself |
 |---|---|---|
 | `cndp-submission` | The filing, form by form, then the declared scope (`cndp-perimetre.json`, `PERIMETRE-DECLARE-CNDP.md`) | `python scripts/check_dossier.py --dossier <folder> --manifeste <manifest>` |
@@ -187,6 +189,8 @@ Aucune commande à apprendre. Installez les skills, puis parlez à votre agent e
 4. **Contrôlez le résultat** avec les scripts de chaque skill (tableau ci-dessous). Code de sortie 0 : rien trouvé ; 1 : problème ; 2 : contrôle impossible ; 3 : relecture requise.
 
 ![Illustration : le garde du code répond à une demande hors du périmètre déclaré](docs/images/usage.svg)
+
+![Exemple animé : une conversation entre un utilisateur et un agent d'IA avec les quatre skills](docs/images/demo-chat.gif)
 
 | Skill | Vous obtenez | À contrôler vous-même |
 |---|---|---|
@@ -326,6 +330,8 @@ No hay que aprender ningún comando. Instale las skills y hable con su agente co
 
 ![Ilustración: el guardián del código responde a una petición fuera del ámbito declarado](docs/images/usage.svg)
 
+![Ejemplo animado: una conversación entre un usuario y un agente de IA con las cuatro skills](docs/images/demo-chat.gif)
+
 | Skill | Usted obtiene | Compruébelo usted mismo |
 |---|---|---|
 | `cndp-submission` | El expediente, formulario por formulario, y luego el ámbito declarado (`cndp-perimetre.json`, `PERIMETRE-DECLARE-CNDP.md`) | `python scripts/check_dossier.py --dossier <carpeta> --manifeste <manifiesto>` |
@@ -463,6 +469,8 @@ Nessun comando da imparare. Installate le skill e parlate al vostro agente con p
 4. **Verificate il risultato** con gli script di ogni skill (tabella sotto). Codice di uscita 0: nulla trovato; 1: problema; 2: verifica impossibile; 3: rilettura necessaria.
 
 ![Illustrazione: il guardiano del codice risponde a una richiesta fuori dal perimetro dichiarato](docs/images/usage.svg)
+
+![Esempio animato: una conversazione tra un utente e un agente di IA con le quattro skill](docs/images/demo-chat.gif)
 
 | Skill | Ottenete | Verificate voi stessi |
 |---|---|---|
@@ -603,6 +611,8 @@ gh skill install ExtraPointTeam/cndp-all-in-one --all --agent claude-code --scop
 4. **تحقّق من النتيجة** بسكربتات كل مهارة (الجدول أدناه). رمز الخروج 0: لا شيء؛ 1: مشكلة؛ 2: الفحص مستحيل؛ 3: مراجعة لازمة.
 
 ![رسم توضيحي: حارس الشيفرة يردّ على طلب يتجاوز النطاق المصرَّح به](docs/images/usage.svg)
+
+![مثال متحرك: محادثة بين مستخدم ووكيل ذكاء اصطناعي باستعمال المهارات الأربع](docs/images/demo-chat.gif)
 
 | المهارة | ما تحصل عليه | تحقّق بنفسك |
 |---|---|---|
