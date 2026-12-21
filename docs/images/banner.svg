@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t d">
+  <title id="t">CNDP All-in-One</title>
+  <desc id="d">Four agent skills for Morocco's data protection law 09-08: CNDP filing, code guard, user protection and natural writing.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1b3a"/><stop offset="1" stop-color="#14305f"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  </defs>
+  <rect width="1280" height="380" rx="20" fill="url(#g)"/>
+  <rect x="60" y="64" width="84" height="6" rx="3" fill="url(#a)"/>
+  <g font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif">
+    <text x="60" y="140" fill="#ffffff" font-size="64" font-weight="700">CNDP All-in-One</text>
+    <text x="60" y="190" fill="#cbd5e1" font-size="26">Prepare, check and protect your CNDP filing with your AI agent</text>
+    <text x="60" y="226" fill="#94a3b8" font-size="20">Loi 09-08 · Law 09-08 · Maroc · القانون رقم 09.08</text>
+    <g transform="translate(60,262)">
+      <rect width="270" height="84" rx="12" fill="#ffffff" fill-opacity="0.08" stroke="#60a5fa" stroke-opacity="0.45"/>
+      <circle cx="26" cy="28" r="6" fill="url(#a)"/>
+      <text x="42" y="34" fill="#ffffff" font-size="17" font-weight="600">cndp-submission</text>
+      <text x="20" y="58" fill="#e2e8f0" font-size="15">CNDP filing</text>
+      <text x="20" y="76" fill="#94a3b8" font-size="13">Dossier CNDP · ملف الإيداع</text>
+    </g>
+    <g transform="translate(360,262)">
+      <rect width="270" height="84" rx="12" fill="#ffffff" fill-opacity="0.08" stroke="#60a5fa" stroke-opacity="0.45"/>
+      <circle cx="26" cy="28" r="6" fill="url(#a)"/>
+      <text x="42" y="34" fill="#ffffff" font-size="17" font-weight="600">cndp-code-guard</text>
+      <text x="20" y="58" fill="#e2e8f0" font-size="15">Code guard</text>
+      <text x="20" y="76" fill="#94a3b8" font-size="13">Garde du code · حراسة الشيفرة</text>
+    </g>
+    <g transform="translate(660,262)">
+      <rect width="270" height="84" rx="12" fill="#ffffff" fill-opacity="0.08" stroke="#60a5fa" stroke-opacity="0.45"/>
+      <circle cx="26" cy="28" r="6" fill="url(#a)"/>
+      <text x="42" y="34" fill="#ffffff" font-size="17" font-weight="600">cndp-user-protector</text>
+      <text x="20" y="58" fill="#e2e8f0" font-size="15">User protection</text>
+      <text x="20" y="76" fill="#94a3b8" font-size="13">Protection · حماية المستخدم</text>
+    </g>
+    <g transform="translate(960,262)">
+      <rect width="270" height="84" rx="12" fill="#ffffff" fill-opacity="0.08" stroke="#60a5fa" stroke-opacity="0.45"/>
+      <circle cx="26" cy="28" r="6" fill="url(#a)"/>
+      <text x="42" y="34" fill="#ffffff" font-size="15" font-weight="600">cndp-submission-humanizer</text>
+      <text x="20" y="58" fill="#e2e8f0" font-size="15">Natural writing</text>
+      <text x="20" y="76" fill="#94a3b8" font-size="13">Écriture · صياغة طبيعية</text>
+    </g>
+    <text x="1220" y="108" fill="#94a3b8" font-size="15" text-anchor="end">Agent Skills · Claude Code · Codex · Cursor · Copilot</text>
+    <text x="1220" y="132" fill="#94a3b8" font-size="15" text-anchor="end">CC BY 4.0 · Extra Point</text>
+  </g>
+</svg>

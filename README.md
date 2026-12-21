@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/banner.svg" alt="CNDP All-in-One: CNDP filing, code guard, user protection and natural writing for AI agents" width="100%"></p>
+
 ***
 
 #### English
@@ -36,6 +38,26 @@ Check before installing: the first command lists the skills without installing a
 **Claude and ChatGPT (web, desktop):** upload the ZIP from the [Releases page](https://github.com/ExtraPointTeam/cndp-all-in-one/releases), see [Installation](#installation).
 
 ![Terminal capture: the four skills found in the repository](docs/images/demo.svg)
+
+## How to use it
+
+You do not learn any command. Install the skills, then ask your agent in plain words: each skill starts by itself from what you ask.
+
+1. **Install** with one of the commands above.
+2. **Ask** your agent, for example: “Prepare the CNDP filing for my website.”, “My hosting provider is outside Morocco: what do I have to file?”, “Add Google Analytics to the site.”, “Read this provider contract.”, “Make this email to the CNDP clearer and clean up the attachments.”
+3. **Answer the questionnaire.** The agent asks its questions in one grouped list, works only from proven facts, and stops before anything you must do yourself (sign, send, pay).
+4. **Check the result** with the scripts of each skill (table below). Exit code 0 means nothing found, 1 a problem, 2 check impossible, 3 review required.
+
+![Illustration: the code guard answers a request that goes beyond the declared scope](docs/images/usage.svg)
+
+| Skill | You get | Check it yourself |
+|---|---|---|
+| `cndp-submission` | The filing, form by form, then the declared scope (`cndp-perimetre.json`, `PERIMETRE-DECLARE-CNDP.md`) | `python scripts/check_dossier.py --dossier <folder> --manifeste <manifest>` |
+| `cndp-code-guard` | Code kept within the declared scope; out-of-scope requests get options A, B or C | `python scripts/garde_code.py verifier --perimetre cndp-perimetre.json` |
+| `cndp-user-protector` | NDA documents left unread, a written commitment and a tamper-evident evidence log | `python scripts/journal.py verifier --journal <log>` |
+| `cndp-submission-humanizer` | Natural, accurate wording and attachments without author or editing metadata | `python scripts/nettoyer_metadonnees.py inspecter <files>` |
+
+Commands are run from the folder of the skill concerned. Full details: [docs/SKILLS.md](docs/SKILLS.md).
 
 ## The four skills
 
@@ -155,6 +177,26 @@ Pour vérifier avant d'installer : la première commande liste les skills sans r
 
 ![Capture de terminal : les quatre skills trouvés dans le dépôt](docs/images/demo.svg)
 
+## Comment l'utiliser
+
+Aucune commande à apprendre. Installez les skills, puis parlez à votre agent en mots simples : chaque skill démarre tout seul à partir de votre demande.
+
+1. **Installez** avec l'une des commandes ci-dessus.
+2. **Demandez** à votre agent, par exemple : « Prépare le dossier CNDP de mon site. », « Mon hébergeur est hors du Maroc : que dois-je déposer ? », « Ajoute Google Analytics au site. », « Lis ce contrat de prestataire. », « Rends ce courriel à la CNDP plus clair et nettoie les pièces jointes. »
+3. **Répondez au questionnaire.** L'agent pose ses questions en une seule liste groupée, ne travaille que sur des faits prouvés et s'arrête avant ce que vous devez faire vous-même (signer, envoyer, payer).
+4. **Contrôlez le résultat** avec les scripts de chaque skill (tableau ci-dessous). Code de sortie 0 : rien trouvé ; 1 : problème ; 2 : contrôle impossible ; 3 : relecture requise.
+
+![Illustration : le garde du code répond à une demande hors du périmètre déclaré](docs/images/usage.svg)
+
+| Skill | Vous obtenez | À contrôler vous-même |
+|---|---|---|
+| `cndp-submission` | Le dossier, formulaire par formulaire, puis le périmètre déclaré (`cndp-perimetre.json`, `PERIMETRE-DECLARE-CNDP.md`) | `python scripts/check_dossier.py --dossier <dossier> --manifeste <manifeste>` |
+| `cndp-code-guard` | Un code maintenu dans le périmètre déclaré ; toute demande hors périmètre reçoit les options A, B ou C | `python scripts/garde_code.py verifier --perimetre cndp-perimetre.json` |
+| `cndp-user-protector` | Des documents sous NDA non lus, un engagement écrit et un journal de preuves infalsifiable | `python scripts/journal.py verifier --journal <journal>` |
+| `cndp-submission-humanizer` | Une rédaction naturelle et exacte, des pièces sans métadonnées d'auteur ni de temps d'édition | `python scripts/nettoyer_metadonnees.py inspecter <fichiers>` |
+
+Les commandes se lancent depuis le dossier du skill concerné. Détail complet : [docs/SKILLS.md](docs/SKILLS.md).
+
 ## Les quatre skills
 
 | Skill | Rôle |
@@ -273,6 +315,26 @@ Para comprobar antes de instalar: el primer comando lista las skills sin instala
 
 ![Captura de terminal: las cuatro skills encontradas en el repositorio](docs/images/demo.svg)
 
+## Cómo usarlo
+
+No hay que aprender ningún comando. Instale las skills y hable con su agente con palabras sencillas: cada skill se activa sola a partir de lo que usted pide.
+
+1. **Instale** con uno de los comandos anteriores.
+2. **Pida** a su agente, por ejemplo: «Prepara el expediente CNDP de mi sitio.», «Mi proveedor de alojamiento está fuera de Marruecos: ¿qué debo presentar?», «Añade Google Analytics al sitio.», «Lee este contrato de proveedor.», «Haz más claro este correo a la CNDP y limpia los adjuntos.»
+3. **Responda al cuestionario.** El agente hace sus preguntas en una sola lista agrupada, trabaja solo con hechos probados y se detiene antes de lo que usted debe hacer personalmente (firmar, enviar, pagar).
+4. **Compruebe el resultado** con los scripts de cada skill (tabla siguiente). Código de salida 0: nada encontrado; 1: problema; 2: comprobación imposible; 3: revisión necesaria.
+
+![Ilustración: el guardián del código responde a una petición fuera del ámbito declarado](docs/images/usage.svg)
+
+| Skill | Usted obtiene | Compruébelo usted mismo |
+|---|---|---|
+| `cndp-submission` | El expediente, formulario por formulario, y luego el ámbito declarado (`cndp-perimetre.json`, `PERIMETRE-DECLARE-CNDP.md`) | `python scripts/check_dossier.py --dossier <carpeta> --manifeste <manifiesto>` |
+| `cndp-code-guard` | Código mantenido dentro del ámbito declarado; una petición fuera del ámbito recibe las opciones A, B o C | `python scripts/garde_code.py verifier --perimetre cndp-perimetre.json` |
+| `cndp-user-protector` | Documentos bajo NDA sin leer, un compromiso escrito y un registro de pruebas inviolable | `python scripts/journal.py verifier --journal <registro>` |
+| `cndp-submission-humanizer` | Redacción natural y exacta, adjuntos sin metadatos de autor ni de tiempo de edición | `python scripts/nettoyer_metadonnees.py inspecter <archivos>` |
+
+Los comandos se ejecutan desde la carpeta de la skill correspondiente. Detalle completo: [docs/SKILLS.md](docs/SKILLS.md).
+
 ## Las cuatro skills
 
 | Skill | Qué hace |
@@ -390,6 +452,26 @@ Per verificare prima di installare: il primo comando elenca le skill senza insta
 **Claude e ChatGPT (web, desktop):** caricate lo ZIP dalla [pagina delle versioni](https://github.com/ExtraPointTeam/cndp-all-in-one/releases), vedere [Installazione](#installazione).
 
 ![Schermata del terminale: le quattro skill trovate nel repository](docs/images/demo.svg)
+
+## Come usarlo
+
+Nessun comando da imparare. Installate le skill e parlate al vostro agente con parole semplici: ogni skill parte da sola in base a ciò che chiedete.
+
+1. **Installate** con uno dei comandi qui sopra.
+2. **Chiedete** al vostro agente, per esempio: «Prepara la pratica CNDP del mio sito.», «Il mio hosting è fuori dal Marocco: che cosa devo depositare?», «Aggiungi Google Analytics al sito.», «Leggi questo contratto del fornitore.», «Rendi più chiara questa e-mail alla CNDP e pulisci gli allegati.»
+3. **Rispondete al questionario.** L'agente pone le domande in un unico elenco raggruppato, lavora solo su fatti provati e si ferma prima di ciò che dovete fare voi (firmare, inviare, pagare).
+4. **Verificate il risultato** con gli script di ogni skill (tabella sotto). Codice di uscita 0: nulla trovato; 1: problema; 2: verifica impossibile; 3: rilettura necessaria.
+
+![Illustrazione: il guardiano del codice risponde a una richiesta fuori dal perimetro dichiarato](docs/images/usage.svg)
+
+| Skill | Ottenete | Verificate voi stessi |
+|---|---|---|
+| `cndp-submission` | La pratica, modulo per modulo, poi il perimetro dichiarato (`cndp-perimetre.json`, `PERIMETRE-DECLARE-CNDP.md`) | `python scripts/check_dossier.py --dossier <cartella> --manifeste <manifesto>` |
+| `cndp-code-guard` | Codice mantenuto nel perimetro dichiarato; una richiesta fuori perimetro riceve le opzioni A, B o C | `python scripts/garde_code.py verifier --perimetre cndp-perimetre.json` |
+| `cndp-user-protector` | Documenti sotto NDA non letti, un impegno scritto e un registro di prove a prova di manomissione | `python scripts/journal.py verifier --journal <registro>` |
+| `cndp-submission-humanizer` | Scrittura naturale e precisa, allegati senza metadati di autore né di tempo di modifica | `python scripts/nettoyer_metadonnees.py inspecter <file>` |
+
+I comandi si eseguono dalla cartella della skill interessata. Dettagli completi: [docs/SKILLS.md](docs/SKILLS.md).
 
 ## Le quattro skill
 
@@ -510,6 +592,26 @@ gh skill install ExtraPointTeam/cndp-all-in-one --all --agent claude-code --scop
 **Claude وChatGPT (الويب وسطح المكتب):** ارفع ملف ZIP من [صفحة الإصدارات](https://github.com/ExtraPointTeam/cndp-all-in-one/releases)، راجع قسم «التثبيت».
 
 ![لقطة من الطرفية: المهارات الأربع الموجودة في المستودع](docs/images/demo.svg)
+
+## كيف تستعملها
+
+لا حاجة إلى تعلّم أي أمر. ثبّت المهارات ثم خاطب وكيلك بكلمات بسيطة: تبدأ كل مهارة وحدها انطلاقًا مما تطلبه.
+
+1. **ثبّت** بأحد الأوامر أعلاه.
+2. **اطلب** من وكيلك، مثلًا: «حضّر ملف اللجنة الوطنية لموقعي.» أو «مزوّد الاستضافة خارج المغرب: ماذا يجب أن أودع؟» أو «أضف Google Analytics إلى الموقع.» أو «اقرأ عقد المزوّد هذا.» أو «اجعل هذه الرسالة إلى اللجنة أوضح ونظّف المرفقات.»
+3. **أجب عن الاستبيان.** يطرح الوكيل أسئلته في قائمة واحدة مجمّعة، ولا يعمل إلا على وقائع مثبتة، ويتوقف قبل ما عليك فعله بنفسك (التوقيع والإرسال والدفع).
+4. **تحقّق من النتيجة** بسكربتات كل مهارة (الجدول أدناه). رمز الخروج 0: لا شيء؛ 1: مشكلة؛ 2: الفحص مستحيل؛ 3: مراجعة لازمة.
+
+![رسم توضيحي: حارس الشيفرة يردّ على طلب يتجاوز النطاق المصرَّح به](docs/images/usage.svg)
+
+| المهارة | ما تحصل عليه | تحقّق بنفسك |
+|---|---|---|
+| `cndp-submission` | الملف نموذجًا بنموذج، ثم النطاق المصرَّح به (`cndp-perimetre.json` و`PERIMETRE-DECLARE-CNDP.md`) | `python scripts/check_dossier.py --dossier <folder> --manifeste <manifest>` |
+| `cndp-code-guard` | شيفرة تبقى داخل النطاق المصرَّح به؛ وأي طلب خارجه يتلقى الخيارات A أو B أو C | `python scripts/garde_code.py verifier --perimetre cndp-perimetre.json` |
+| `cndp-user-protector` | وثائق NDA دون قراءة، والتزام كتابي، وسجل أدلة لا يُعبث به | `python scripts/journal.py verifier --journal <log>` |
+| `cndp-submission-humanizer` | صياغة طبيعية ودقيقة، ومرفقات بلا بيانات وصفية عن المؤلف أو وقت التحرير | `python scripts/nettoyer_metadonnees.py inspecter <files>` |
+
+تُنفَّذ الأوامر من مجلد المهارة المعنية. التفاصيل الكاملة: [docs/SKILLS.md](docs/SKILLS.md).
 
 ## المهارات الأربع
 

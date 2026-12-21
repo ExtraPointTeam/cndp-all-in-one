@@ -6,6 +6,10 @@
 
 ## Version history
 
+### 1.3.2 — 21 December 2026
+
+- README: a banner at the top, a “How to use it” section (install, ask in plain words, answer the questionnaire, check with the scripts) with a table of what each skill gives you and the command to check it, and an illustration of the code guard answering an out-of-scope request.
+
 ### 1.3.1 — 21 December 2026
 
 - README: a “Start in 2 minutes” section with copy-and-paste commands for the universal `skills` command line (Claude Code, Codex, Cursor, Copilot and other agents), the GitHub CLI (`gh skill`) and the Claude Code plugin, a one-sentence summary and a terminal capture. The repository layout was checked against the open Agent Skills specification (names, descriptions, folders): no change needed in the skills.
@@ -61,6 +65,10 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.3.2 — 21 décembre 2026
+
+- README : un bandeau en tête, une section « Comment l'utiliser » (installer, demander en mots simples, répondre au questionnaire, contrôler avec les scripts) avec un tableau de ce que chaque skill apporte et de la commande de contrôle, et une illustration du garde du code face à une demande hors périmètre.
 
 ### 1.3.1 — 21 décembre 2026
 
@@ -118,6 +126,10 @@
 
 ## Historial de versiones
 
+### 1.3.2 — 21 de diciembre de 2026
+
+- README: un banner en la cabecera, una sección «Cómo usarlo» (instalar, pedir con palabras sencillas, responder al cuestionario, comprobar con los scripts) con una tabla de lo que aporta cada skill y del comando de comprobación, y una ilustración del guardián del código ante una petición fuera del ámbito.
+
 ### 1.3.1 — 21 de diciembre de 2026
 
 - README: una sección «Empezar en 2 minutos» con comandos para copiar para la línea de comandos universal `skills` (Claude Code, Codex, Cursor, Copilot y otros agentes), el GitHub CLI (`gh skill`) y el plugin de Claude Code, una frase de presentación y una captura de terminal. Se comprobó la estructura del repositorio con la especificación abierta Agent Skills (nombres, descripciones, carpetas): no hizo falta cambiar nada en las skills.
@@ -173,6 +185,10 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.3.2 — 21 dicembre 2026
+
+- README: un banner in testa, una sezione «Come usarlo» (installare, chiedere con parole semplici, rispondere al questionario, verificare con gli script) con una tabella di ciò che offre ogni skill e del comando di verifica, e un'illustrazione del guardiano del codice davanti a una richiesta fuori perimetro.
 
 ### 1.3.1 — 21 dicembre 2026
 
@@ -231,6 +247,10 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.3.2 — 21 دجنبر 2026
+
+- ملف README: لافتة في الأعلى، وقسم «كيف تستعملها» (التثبيت، والطلب بكلمات بسيطة، والإجابة عن الاستبيان، والتحقق بالسكربتات) مع جدول بما تقدمه كل مهارة وأمر التحقق، ورسم توضيحي لحارس الشيفرة أمام طلب خارج النطاق.
 
 ### 1.3.1 — 21 دجنبر 2026
 
