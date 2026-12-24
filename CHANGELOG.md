@@ -6,6 +6,10 @@
 
 ## Version history
 
+### 1.3.6 — 24 December 2026
+
+- Filing e-mail: the CNDP's written message of 23 December 2026 also names `fo-cndp@cndp.ma` (sender) and `qualite-gestion-notification@cndp.ma` (copy). The filing e-mail now goes, in one message, to `notification@cndp.ma` and, by precaution, to `contact@cndp.ma`, `fo-cndp@cndp.ma` and `qualite-gestion-notification@cndp.ma`. The skill states where each address comes from: none of the three new ones is published on cndp.ma.
+
 ### 1.3.5 — 24 December 2026
 
 - Filing channels: the four channels the CNDP now lists (e-mail, the CNDP FORMS platform, the digital bureau d'ordre, the head office) are recorded in `cndp-submission`. By precaution the filing e-mail goes to both `notification@cndp.ma` and `contact@cndp.ma`, in one message, with a copy address to check that it left. The CNDP FORMS address did not answer on 24 December 2026; the skill says so.
@@ -78,6 +82,10 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.3.6 — 24 décembre 2026
+
+- Courriel de dépôt : le message écrit de la CNDP du 23 décembre 2026 désigne aussi `fo-cndp@cndp.ma` (expéditeur) et `qualite-gestion-notification@cndp.ma` (copie). Le courriel de dépôt part désormais, en un seul message, à `notification@cndp.ma` et, par précaution, à `contact@cndp.ma`, `fo-cndp@cndp.ma` et `qualite-gestion-notification@cndp.ma`. Le skill indique la provenance de chaque adresse : aucune des trois nouvelles n'est publiée sur cndp.ma.
 
 ### 1.3.5 — 24 décembre 2026
 
@@ -152,6 +160,10 @@
 
 ## Historial de versiones
 
+### 1.3.6 — 24 de diciembre de 2026
+
+- Correo de depósito: el mensaje escrito de la CNDP del 23 de diciembre de 2026 designa también `fo-cndp@cndp.ma` (remitente) y `qualite-gestion-notification@cndp.ma` (copia). El correo de depósito se envía ahora, en un solo mensaje, a `notification@cndp.ma` y, por precaución, a `contact@cndp.ma`, `fo-cndp@cndp.ma` y `qualite-gestion-notification@cndp.ma`. El skill indica el origen de cada dirección: ninguna de las tres nuevas está publicada en cndp.ma.
+
 ### 1.3.5 — 24 de diciembre de 2026
 
 - Canales de depósito: los cuatro canales que ahora indica la CNDP (correo electrónico, plataforma CNDP FORMS, oficina de registro digital, sede) quedan recogidos en `cndp-submission`. Por precaución, el correo de depósito se envía a `notification@cndp.ma` y a `contact@cndp.ma`, en un solo mensaje, con una dirección en copia para comprobar que ha salido. La dirección de CNDP FORMS no respondía el 24 de diciembre de 2026: el skill lo indica.
@@ -224,6 +236,10 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.3.6 — 24 dicembre 2026
+
+- E-mail di deposito: il messaggio scritto della CNDP del 23 dicembre 2026 indica anche `fo-cndp@cndp.ma` (mittente) e `qualite-gestion-notification@cndp.ma` (copia). L'e-mail di deposito parte ora, in un unico messaggio, verso `notification@cndp.ma` e, per precauzione, verso `contact@cndp.ma`, `fo-cndp@cndp.ma` e `qualite-gestion-notification@cndp.ma`. Lo skill indica la provenienza di ogni indirizzo: nessuno dei tre nuovi è pubblicato su cndp.ma.
 
 ### 1.3.5 — 24 dicembre 2026
 
@@ -299,6 +315,10 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.3.6 — 24 دجنبر 2026
+
+- بريد الإيداع: تذكر رسالة CNDP المكتوبة بتاريخ 23 دجنبر 2026 أيضًا العنوانين `fo-cndp@cndp.ma` (المرسِل) و`qualite-gestion-notification@cndp.ma` (النسخة). ويُرسَل بريد الإيداع الآن، في رسالة واحدة، إلى `notification@cndp.ma` وكإجراء احترازي إلى `contact@cndp.ma` و`fo-cndp@cndp.ma` و`qualite-gestion-notification@cndp.ma`. وتبيّن المهارة مصدر كل عنوان: لا أحد من العناوين الثلاثة الجديدة منشور على cndp.ma.
 
 ### 1.3.5 — 24 دجنبر 2026
 

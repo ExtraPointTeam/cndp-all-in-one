@@ -49,7 +49,7 @@
 - [ ] Bordereau à jour (liste et comptes exacts).
 - [ ] Courriels préparés : destinataire, objet, corps, pièces, taille encodée sous la limite prudente ; ordre d'envoi ; demande d'accusé de réception et de numéro d'enregistrement.
 - [ ] `check_dossier.py` lancé sur les fichiers définitifs : code de sortie 0 (sortie conservée au journal). Un code 3 se lève par une revue de chaque fichier signalé, inscrite dans `revues_visuelles`.
-- [ ] Domaine d'envoi authentifié (SPF, DKIM, DMARC) si dépôt par courriel ; adresse de réponse surveillée ; un seul message adressé à `notification@cndp.ma` et à `contact@cndp.ma`, avec une adresse en copie pour contrôler l'envoi.
+- [ ] Domaine d'envoi authentifié (SPF, DKIM, DMARC) si dépôt par courriel ; adresse de réponse surveillée ; un seul message adressé à `notification@cndp.ma`, `contact@cndp.ma`, `fo-cndp@cndp.ma` et `qualite-gestion-notification@cndp.ma`, avec une adresse en copie pour contrôler l'envoi.
 - [ ] Plan B prêt (bureau d'ordre digital, secrétariat contre reçu, recommandé avec avis de réception) avec le même dossier imprimé ou gravé.
 
 ## H. Protection de l'utilisateur (`protection-utilisateur.md`)

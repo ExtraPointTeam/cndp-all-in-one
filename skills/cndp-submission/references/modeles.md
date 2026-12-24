@@ -98,7 +98,7 @@ Merci de nous adresser l'accusé de réception et le numéro d'enregistrement pa
 
 ```
 À ENVOYER PAR <qui>, après signature des formulaires. Non envoyé.
-Destinataires : notification@cndp.ma ; contact@cndp.ma (un seul message adressé aux deux ; adresses à revérifier le jour de l'envoi : `depot-et-suivi.md` §1)
+Destinataires : notification@cndp.ma ; contact@cndp.ma ; fo-cndp@cndp.ma ; qualite-gestion-notification@cndp.ma (un seul message adressé aux quatre ; adresses à revérifier le jour de l'envoi : `depot-et-suivi.md` §1)
 Expéditeur : <adresse de l'entreprise>
 Copie : <adresse de contrôle de l'envoi, choisie par l'utilisateur>
 Pièces jointes (<n> fichiers, <taille> Mo, ~<taille encodée> Mo encodés) :
@@ -109,7 +109,7 @@ Objet : Dépôt (<i>/<N>) — déclarations et demandes d'autorisation de transf
 
 Madame, Monsieur,
 
-Conformément à l'article 24 du décret n° 2-09-165, <raison sociale> dépose par voie électronique <les déclarations et demandes listées au bordereau ci-joint>. Ce dossier est transmis en <N> courriels envoyés à la suite ; celui-ci est le <i>/<N> et contient : <liste courte>. Ce message est adressé aussi à contact@cndp.ma, par précaution : il s'agit d'un seul et même dépôt.
+Conformément à l'article 24 du décret n° 2-09-165, <raison sociale> dépose par voie électronique <les déclarations et demandes listées au bordereau ci-joint>. Ce dossier est transmis en <N> courriels envoyés à la suite ; celui-ci est le <i>/<N> et contient : <liste courte>. Ce message est adressé aussi à contact@cndp.ma, fo-cndp@cndp.ma et qualite-gestion-notification@cndp.ma, par précaution : il s'agit d'un seul et même dépôt.
 
 <Dans le 1/N seulement :> Nous vous remercions de bien vouloir nous adresser l'accusé de réception du dépôt et son numéro d'enregistrement par retour de courriel.
 
