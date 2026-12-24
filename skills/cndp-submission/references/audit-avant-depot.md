@@ -6,7 +6,7 @@
 - [ ] Loi 09-08 et décret 2-09-165 : aucune modification publiée (cndp.ma, sgg.gov.ma). Date du contrôle notée.
 - [ ] Formulaires : mode noté au registre (A, B ou C, `catalogue-cndp.md` §1). En A ou B : fichier venu de cndp.ma, version notée, structure comparée au catalogue. En C : le dossier est un brouillon « NON PRÊT » ; ni signature ni envoi avant d'avoir vérifié le formulaire officiel en vigueur.
 - [ ] Délibérations utilisées (cookies, newsletters, liste des pays à protection suffisante…) : version en vigueur lue.
-- [ ] Canaux de dépôt en vigueur (courriel, plateforme CNDP FORMS, bureau d'ordre digital, siège) relus au jour du dépôt ; chaque adresse vient de cndp.ma ou d'un message écrit de la CNDP gardé au dossier (`depot-et-suivi.md` §1).
+- [ ] Canaux de dépôt en vigueur (courriel, plateforme CNDP FORMS, bureau d'ordre digital, siège) relus au jour du dépôt ; chaque adresse est publiée ou confirmée par la CNDP elle-même (`depot-et-suivi.md` §1).
 - [ ] Boîte d'envoi : adresse et accès (ou mode de transmission des preuves) notés au suivi.
 
 ## B. Qualification

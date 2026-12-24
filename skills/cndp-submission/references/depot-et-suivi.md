@@ -3,16 +3,16 @@
 ## 1. Choisir la voie (décret 2-09-165, art. 24)
 Le décret admet trois voies : voie électronique avec accusé de réception, remise au secrétariat de la CNDP contre reçu, lettre recommandée avec avis de réception. Chacune fait courir les délais à partir de sa preuve.
 
-La CNDP a indiqué par écrit que **tout dépôt passe par l'un des quatre canaux suivants** (relevé du 24/12/2026) :
+La CNDP indique que **tout dépôt passe par l'un des quatre canaux suivants** (relevé du 24/12/2026) :
 
 | Canal | Adresse | À savoir |
 |---|---|---|
 | Courriel | `notification@cndp.ma` | Envoyer aussi à `contact@cndp.ma`, `fo-cndp@cndp.ma` et `qualite-gestion-notification@cndp.ma`, par précaution : §2. |
 | Plateforme CNDP FORMS | https://cndp-forms.ma/Account/Index (compte à créer) | Adresse **hors service au 24/12/2026** (connexion impossible, constatée) : ne pas compter dessus et la revérifier avant le dépôt. L'utilisateur crée son compte lui-même. |
-| Bureau d'ordre digital (« BOV » dans le message de la CNDP) | https://bodigital.gov.ma/ | Plateforme nationale de dépôt de courrier aux administrations, avec accusé de réception : choisir le bureau d'ordre de la CNDP, saisir le contenu de la correspondance et les données de l'expéditeur, envoyer, conserver l'accusé. Vérifier que le bureau de la CNDP est proposé ; le dépôt est fait par l'utilisateur. |
+| Bureau d'ordre digital (BOV) | https://bodigital.gov.ma/ | Plateforme nationale de dépôt de courrier aux administrations, avec accusé de réception : choisir le bureau d'ordre de la CNDP, saisir le contenu de la correspondance et les données de l'expéditeur, envoyer, conserver l'accusé. Vérifier que le bureau de la CNDP est proposé ; le dépôt est fait par l'utilisateur. |
 | Dossier physique ou courrier postal | Siège de la CNDP : Avenue Al Arz, Secteur 4, M1, Hay Riad, Rabat | Remise contre reçu (bordereau en deux exemplaires, dont un tamponné en retour) ou lettre recommandée avec avis de réception. |
 
-Origine de ces informations : la liste des quatre canaux et les adresses `notification@cndp.ma`, `fo-cndp@cndp.ma` et `qualite-gestion-notification@cndp.ma` viennent d'un message écrit de la CNDP du 23/12/2026, envoyé en réponse à une demande du déposant (expéditeur : `fo-cndp@cndp.ma` ; en copie : `qualite-gestion-notification@cndp.ma`). La page publique « Notifier un traitement » ne les listait pas au 24/12/2026 ; seul `contact@cndp.ma` y figure, avec l'adresse du siège. N'utiliser qu'une adresse que la CNDP a elle-même publiée ou communiquée par écrit, garder ce message avec ses en-têtes au dossier comme preuve, et revérifier la liste au jour du dépôt (cndp.ma, ou question à la CNDP). Seule `notification@cndp.ma` est donnée comme canal de dépôt : `contact@cndp.ma`, `fo-cndp@cndp.ma` et `qualite-gestion-notification@cndp.ma` servent de filet de sécurité, non de dépôt à elles seules.
+`contact@cndp.ma` et l'adresse du siège sont publiés sur cndp.ma ; au 24/12/2026, les trois autres adresses ne le sont pas. N'utiliser qu'une adresse publiée ou confirmée par la CNDP elle-même, et revérifier la liste au jour du dépôt (cndp.ma, ou question à la CNDP). Seule `notification@cndp.ma` est un canal de dépôt : `contact@cndp.ma`, `fo-cndp@cndp.ma` et `qualite-gestion-notification@cndp.ma` servent de filet de sécurité, non de dépôt à elles seules.
 
 Le formulaire de contact du site de la CNDP et sa demande d'accompagnement ne sont pas des voies de dépôt (pas de pièce jointe, pas d'accusé de dépôt). Un message de contact peut seulement annoncer un dépôt ou poser une question.
 

@@ -147,4 +147,4 @@ Lues sur cndp.ma le 19/12/2026. Elles ouvrent la déclaration simplifiée (F214)
 - Information : identité du responsable ; finalités ; nature des données ; destinataires, y compris les transferts à l'étranger autorisés par la CNDP ; coordonnées pour les droits ; référence du récépissé.
 - Sous-traitant, transfert à l'étranger et interconnexion : mêmes règles que pour les cookies.
 
-Les deux délibérations disent que la déclaration simplifiée se fait « via les formulaires appropriés ou la plateforme CNDP-FORMS ». La CNDP a communiqué l'adresse de cette plateforme ; elle ne répondait pas le 24/12/2026 : voir `depot-et-suivi.md` §1.
+Les deux délibérations disent que la déclaration simplifiée se fait « via les formulaires appropriés ou la plateforme CNDP-FORMS ». Cette plateforme ne répondait pas le 24/12/2026 : voir `depot-et-suivi.md` §1.
