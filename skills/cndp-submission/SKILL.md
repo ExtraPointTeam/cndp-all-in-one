@@ -59,7 +59,7 @@ S'ils ne sont pas installés, les règles de ce skill et `references/protection-
 | Téléchargement des formulaires depuis cndp.ma (mode A), rangement et contrôle | Se connecte à ses comptes : mots de passe, codes de vérification, comptes à créer |
 | Lecture du code, des sites, des tableaux de bord des prestataires (accès navigateur) | Accepte conditions, accords de traitement en ligne, cookies ; coche les reCAPTCHA |
 | Captures et PDF des pages, remplissage des formulaires PDF, contrôle du rendu | Signe et cachette les formulaires (électronique qualifiée ou manuscrite) |
-| Registre, suivi, journal, bordereau, courriels prêts à envoyer, manifeste | Envoie le dossier à la CNDP (courriel, secrétariat, recommandé) |
+| Registre, suivi, journal, bordereau, courriels prêts à envoyer, manifeste | Envoie le dossier à la CNDP (courriel, bureau d'ordre digital, secrétariat, recommandé) |
 | Contrôle automatique et audit complet | Envoie ou autorise expressément, message par message, chaque courriel à un prestataire |
 | Lecture de la boîte d'envoi (Envoyés, avis d'échec, accusés, réponses) | Paie, s'il y a lieu |
 | Saisie des champs d'un formulaire en ligne de la CNDP, sur accord exprès pour ce formulaire | Coche les conditions et le reCAPTCHA, clique sur « Envoyer » |
@@ -74,6 +74,7 @@ L'utilisateur ne connaît peut-être ni la CNDP, ni ce skill, ni la façon de tr
 - ce qu'est le dépôt CNDP en deux phrases : au Maroc, tout traitement de données personnelles se déclare ou s'autorise **avant** sa mise en œuvre, sauf exemptions (loi 09-08, art. 12) ; envoyer des données hors du Maroc demande en plus une demande de transfert (F118, en principe une par destinataire ; décret 2-09-165, art. 46 et 50) et, quand le pays n'est pas sur la liste de la CNDP, une base de l'art. 44 de la loi, le plus souvent une autorisation sur garanties contractuelles ;
 - les étapes du travail (les phases ci-dessous, en une ligne chacune) et ce qui sera livré : formulaires remplis prêts à signer, pièces, bordereau, courriels de dépôt prêts à envoyer, suivi et registre des décisions ;
 - ce que l'agent ne fera pas à sa place (règle 7), et comment il le lui préparera ;
+- ce qui est en jeu, en clair : un traitement non déclaré ou une fausse déclaration expose l'entreprise et, s'ils en sont les auteurs, ses dirigeants à des amendes de 10 000 à 300 000 DH (doublées pour une personne morale) et, pour la plupart des manquements, à 3 mois à 1 an d'emprisonnement (loi, art. 52 à 65 ; liste dans `references/cadre-juridique.md` §9) ; c'est pourquoi chaque fait déclaré sera prouvé ;
 - comment il le protège, en clair : tout fait déclaré sera prouvé, rien ne partira sans son accord, il validera les faits avant de signer, les risques restants lui seront listés ; l'issue reste une décision de la CNDP, que personne ne peut garantir ; ce skill est un outil indépendant, qui n'émane pas de la CNDP et n'est pas validé par elle ;
 
 puis poser **un seul questionnaire groupé**, en texte brut copiable dans un bloc de code, numéroté à partir de 1, une lettre par option, la recommandation marquée. Les questions 1 à 3 sont **bloquantes** : sans leurs réponses, l'agent n'ouvre aucun compte, aucune boîte ni aucun document de l'entreprise ; les autres réponses peuvent venir au fil du travail.
@@ -95,7 +96,7 @@ puis poser **un seul questionnaire groupé**, en texte brut copiable dans un blo
    B. Vous me fournissez vous-même les preuves (captures, PDF, exports) que je vous demanderai, liste à l'appui.
 5. Projet : où se trouvent le code, les documents ou le site concernés ? (chemins, adresses des sites, nom de l'application) Date d'ouverture prévue ? Le service collecte-t-il déjà des données ?
 6. Entreprise : raison sociale, forme, adresse du siège, RC et tribunal, ICE, représentant légal et sa fonction. (ou : « dans tel document »)
-7. Boîte d'envoi : adresse électronique de l'entreprise d'où partira le dépôt, et adresse (URL) de son webmail.
+7. Boîte d'envoi : adresse électronique de l'entreprise d'où partira le dépôt, adresse (URL) de son webmail, et adresse mise en copie de chaque envoi pour contrôler qu'il est parti (de préférence chez un autre fournisseur que l'expéditeur).
    A. Vous ouvrez la session dans votre navigateur et me laissez consulter cette boîte (Envoyés, avis d'échec, accusés de la CNDP, réponses des prestataires). Je ne saisis jamais le mot de passe, n'envoie rien à la CNDP et ne lis que les fils de la CNDP et des prestataires, recherche filtrée à l'appui. (recommandé)
    B. Vous me transmettez vous-même captures et messages reçus.
 8. Formulaires et pages de la CNDP :
@@ -109,7 +110,7 @@ Expliquer à quoi sert chaque réponse :
 - la qualité et les engagements protègent l'utilisateur et la validité du dépôt, car la CNDP exige la preuve du pouvoir du signataire ;
 - la date d'ouverture fixe le calendrier ; deux mois pour une autorisation ;
 - une collecte déjà en cours se régularise en priorité (`references/protection-utilisateur.md` §3) ;
-- la boîte d'envoi sert à prouver que le dépôt est parti et à recevoir l'accusé qui fait courir les délais ;
+- la boîte d'envoi sert à prouver que le dépôt est parti et à recevoir l'accusé qui fait courir les délais ; l'adresse en copie confirme que chaque message est sorti avec ses pièces ;
 - le choix 8 décide si les formulaires et pages en ligne (dont la demande d'accompagnement) sont relus à la source ou pris dans le skill.
 
 Si l'utilisateur a déjà donné une information dans la conversation, ne pas la redemander. Pour B ou C à la question 2, obtenir l'accord ou le mandat écrit avant d'ouvrir les comptes de l'entreprise.

@@ -1,20 +1,30 @@
 # Dépôt et suivi
 
 ## 1. Choisir la voie (décret 2-09-165, art. 24)
-Trois voies, qui font toutes courir les délais à partir de leur preuve :
-1. **Voie électronique avec accusé de réception** : adresse électronique ou plateforme que la CNDP indique. Au relevé du 19/12/2026, la page « Notifier un traitement » dit seulement de télécharger et renseigner les formulaires, sans nommer de plateforme ; les délibérations D-939-2025 et D-940-2025 citent pourtant, à côté des formulaires, une plateforme « CNDP-FORMS », dont cette page ne donnait pas l'adresse. Vérifier la voie électronique au jour du dépôt (cndp.ma, ou question par le formulaire de contact) et n'utiliser qu'une adresse publiée par la CNDP elle-même. Un compte éventuel est créé par l'utilisateur.
-2. **Remise au secrétariat de la CNDP contre reçu** (adresse sur cndp.ma) : dossier imprimé, formulaires signés et cachetés, bordereau en deux exemplaires dont un tamponné en retour.
-3. **Lettre recommandée avec avis de réception.**
+Le décret admet trois voies : voie électronique avec accusé de réception, remise au secrétariat de la CNDP contre reçu, lettre recommandée avec avis de réception. Chacune fait courir les délais à partir de sa preuve.
+
+La CNDP a indiqué par écrit que **tout dépôt passe par l'un des quatre canaux suivants** (relevé du 24/12/2026) :
+
+| Canal | Adresse | À savoir |
+|---|---|---|
+| Courriel | `notification@cndp.ma` | Envoyer aussi à `contact@cndp.ma`, par précaution : §2. |
+| Plateforme CNDP FORMS | https://cndp-forms.ma/Account/Index (compte à créer) | Adresse **hors service au 24/12/2026** (connexion impossible, constatée) : ne pas compter dessus et la revérifier avant le dépôt. L'utilisateur crée son compte lui-même. |
+| Bureau d'ordre digital (« BOV » dans le message de la CNDP) | https://bodigital.gov.ma/ | Plateforme nationale de dépôt de courrier aux administrations, avec accusé de réception : choisir le bureau d'ordre de la CNDP, saisir le contenu de la correspondance et les données de l'expéditeur, envoyer, conserver l'accusé. Vérifier que le bureau de la CNDP est proposé ; le dépôt est fait par l'utilisateur. |
+| Dossier physique ou courrier postal | Siège de la CNDP : Avenue Al Arz, Secteur 4, M1, Hay Riad, Rabat | Remise contre reçu (bordereau en deux exemplaires, dont un tamponné en retour) ou lettre recommandée avec avis de réception. |
+
+Origine de ces informations : la liste des quatre canaux et l'adresse `notification@cndp.ma` viennent d'un message écrit de la CNDP ; la page publique « Notifier un traitement » ne les listait pas au 24/12/2026, alors que `contact@cndp.ma` et l'adresse du siège sont publiés sur cndp.ma. N'utiliser qu'une adresse que la CNDP a elle-même publiée ou communiquée par écrit, garder ce message au dossier comme preuve, et revérifier la liste au jour du dépôt (cndp.ma, ou question à la CNDP). `contact@cndp.ma` ne figure pas dans la liste des canaux : il sert de filet de sécurité, non de dépôt à lui seul.
 
 Le formulaire de contact du site de la CNDP et sa demande d'accompagnement ne sont pas des voies de dépôt (pas de pièce jointe, pas d'accusé de dépôt). Un message de contact peut seulement annoncer un dépôt ou poser une question.
 
 ## 2. Dépôt par courriel : méthode
-- Expéditeur : l'adresse de l'entreprise donnée en Phase 0, domaine authentifié (SPF, DKIM, DMARC) ; copie à une autre adresse de l'entreprise seulement si elle est nécessaire et autorisée ; archiver les originaux envoyés. L'agent consulte cette boîte dans le webmail ouvert par l'utilisateur (jamais de mot de passe saisi par l'agent), ou se fait transmettre captures et messages.
+- Destinataires : `notification@cndp.ma` **et** `contact@cndp.ma`, dans **un seul message** adressé aux deux : si l'une des boîtes n'est pas relevée, l'autre reçoit le dossier. Jamais deux envois séparés, qui risqueraient de créer deux dossiers.
+- Copie : une adresse que l'utilisateur choisit (celle de l'entreprise ou la sienne), de préférence chez un autre fournisseur que l'expéditeur : sa réception confirme que le message est parti avec ses pièces. Elle ne prouve pas la réception par la CNDP, que seul l'accusé de la CNDP établit.
+- Expéditeur : l'adresse de l'entreprise donnée en Phase 0, domaine authentifié (SPF, DKIM, DMARC) ; archiver les originaux envoyés. L'agent consulte cette boîte dans le webmail ouvert par l'utilisateur (jamais de mot de passe saisi par l'agent), ou se fait transmettre captures et messages.
 - Un courriel trop lourd est refusé. Les pièces encodées pèsent environ 4/3 de leur taille sur disque (+ quelques Ko). Viser **moins de 10 Mo encodés par courriel**, sauf limite plus basse annoncée : découper en courriels numérotés « 1/N … N/N » envoyés à la suite, chacun avec la liste de ses pièces.
 - Découpage logique : 1/N bordereau, déclarations et pouvoir du signataire ; 2/N demandes d'autorisation et de transfert ; 3/N statuts et pièces d'information ; 4/N contrats et garanties.
-- Le premier courriel demande l'accusé de réception et le numéro d'enregistrement par retour ; tous rappellent l'objet commun (raison sociale, « dépôt de déclarations et de demandes d'autorisation de transfert »).
-- Après chaque envoi : vérifier « Envoyés », puis la boîte de réception pendant une dizaine de minutes (avis d'échec). Un avis d'échec = dépôt non fait : renvoyer autrement.
-- **Sans accusé de réception de la CNDP sous deux jours ouvrés** (repère de suivi, non un délai légal) : relancer et demander la confirmation de l'enregistrement ; puis, au besoin, déposer par le secrétariat ou le recommandé en citant le premier envoi, pour éviter un double dossier. Un courriel parti sans avis d'échec ne prouve pas le dépôt.
+- Le premier courriel demande l'accusé de réception et le numéro d'enregistrement par retour ; tous rappellent l'objet commun (raison sociale, « dépôt de déclarations et de demandes d'autorisation de transfert ») et précisent qu'ils sont adressés aussi à `contact@cndp.ma` : un seul dépôt.
+- Après chaque envoi : vérifier « Envoyés », puis la boîte de copie et la boîte de réception pendant une dizaine de minutes (avis d'échec). Un avis d'échec pour `notification@cndp.ma` = dépôt non fait par le canal indiqué : renvoyer autrement (bureau d'ordre digital, secrétariat, recommandé), en citant le premier envoi. Un avis pour `contact@cndp.ma` seul : le noter ; le dépôt tient si `notification@cndp.ma` a reçu.
+- **Sans accusé de réception de la CNDP sous deux jours ouvrés** (repère de suivi, non un délai légal) : relancer et demander la confirmation de l'enregistrement ; puis, au besoin, déposer par le bureau d'ordre digital, le secrétariat ou le recommandé en citant le premier envoi, pour éviter un double dossier. Un courriel parti sans avis d'échec ne prouve pas le dépôt.
 
 ## 3. Manifeste pour le contrôle automatique
 Fichier JSON (par exemple `manifeste-depot.json` dans le dossier de travail), lu par `scripts/check_dossier.py` :

@@ -6,6 +6,11 @@
 
 ## Version history
 
+### 1.3.5 — 24 December 2026
+
+- Filing channels: the four channels the CNDP now lists (e-mail, the CNDP FORMS platform, the digital bureau d'ordre, the head office) are recorded in `cndp-submission`. By precaution the filing e-mail goes to both `notification@cndp.ma` and `contact@cndp.ma`, in one message, with a copy address to check that it left. The CNDP FORMS address did not answer on 24 December 2026; the skill says so.
+- Sanctions: the list of offences and penalties was compared line by line with the CNDP's official list (15 offences). Missing details were added: continuing after a withdrawal (art. 52), re-use of retained data (art. 55), negligence, seizure of equipment and erasure of data (art. 61), the definition of repeat offence (art. 65). `cndp-code-guard` now carries the full list, so it works without `cndp-submission`, and the table of requests to refuse (`cndp-user-protector`, `cndp-submission`) covers four more requests. The welcome message now states what is at stake.
+
 ### 1.3.4 — 21 December 2026
 
 - README: the animated example now comes right after the summary line, above the fold. The static illustration of the same scene was removed from “How to use it”.
@@ -73,6 +78,11 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.3.5 — 24 décembre 2026
+
+- Canaux de dépôt : les quatre canaux que la CNDP indique désormais (courriel, plateforme CNDP FORMS, bureau d'ordre digital, siège) sont consignés dans `cndp-submission`. Par précaution, le courriel de dépôt part à `notification@cndp.ma` et à `contact@cndp.ma`, dans un seul message, avec une adresse en copie pour vérifier qu'il est parti. L'adresse de CNDP FORMS ne répondait pas le 24 décembre 2026 : le skill le dit.
+- Sanctions : la liste des infractions et des peines a été comparée ligne à ligne à la liste officielle de la CNDP (15 infractions). Détails manquants ajoutés : poursuite de l'activité après un retrait (art. 52), réutilisation de données conservées (art. 55), négligence, saisie du matériel et effacement des données (art. 61), définition de la récidive (art. 65). `cndp-code-guard` porte désormais la liste complète et fonctionne sans `cndp-submission` ; le tableau des demandes à refuser (`cndp-user-protector`, `cndp-submission`) couvre quatre demandes de plus. Le message d'accueil dit maintenant ce qui est en jeu.
 
 ### 1.3.4 — 21 décembre 2026
 
@@ -142,6 +152,11 @@
 
 ## Historial de versiones
 
+### 1.3.5 — 24 de diciembre de 2026
+
+- Canales de depósito: los cuatro canales que ahora indica la CNDP (correo electrónico, plataforma CNDP FORMS, oficina de registro digital, sede) quedan recogidos en `cndp-submission`. Por precaución, el correo de depósito se envía a `notification@cndp.ma` y a `contact@cndp.ma`, en un solo mensaje, con una dirección en copia para comprobar que ha salido. La dirección de CNDP FORMS no respondía el 24 de diciembre de 2026: el skill lo indica.
+- Sanciones: la lista de infracciones y penas se ha comparado línea por línea con la lista oficial de la CNDP (15 infracciones). Se han añadido los detalles que faltaban: continuar la actividad tras una retirada (art. 52), reutilización de datos conservados (art. 55), negligencia, incautación del material utilizado y borrado de datos (art. 61), definición de reincidencia (art. 65). `cndp-code-guard` incluye ahora la lista completa y funciona sin `cndp-submission`; la tabla de peticiones que se rechazan (`cndp-user-protector`, `cndp-submission`) cubre cuatro peticiones más. El mensaje de bienvenida indica ahora lo que está en juego.
+
 ### 1.3.4 — 21 de diciembre de 2026
 
 - README: el ejemplo animado va ahora justo después de la frase de presentación, sin necesidad de desplazarse. Se retiró de «Cómo usarlo» la ilustración estática de la misma escena.
@@ -209,6 +224,11 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.3.5 — 24 dicembre 2026
+
+- Canali di deposito: i quattro canali che la CNDP indica ora (e-mail, piattaforma CNDP FORMS, ufficio di protocollo digitale, sede) sono riportati in `cndp-submission`. Per precauzione, l'e-mail di deposito parte verso `notification@cndp.ma` e `contact@cndp.ma`, in un unico messaggio, con un indirizzo in copia per verificare che sia partita. L'indirizzo di CNDP FORMS non rispondeva il 24 dicembre 2026: lo skill lo segnala.
+- Sanzioni: l'elenco delle infrazioni e delle pene è stato confrontato riga per riga con l'elenco ufficiale della CNDP (15 infrazioni). Sono stati aggiunti i dettagli mancanti: prosecuzione dell'attività dopo un ritiro (art. 52), riutilizzo di dati conservati (art. 55), negligenza, sequestro del materiale e cancellazione dei dati (art. 61), definizione di recidiva (art. 65). `cndp-code-guard` contiene ora l'elenco completo e funziona senza `cndp-submission`; la tabella delle richieste da rifiutare (`cndp-user-protector`, `cndp-submission`) copre quattro richieste in più. Il messaggio di benvenuto indica ora che cosa è in gioco.
 
 ### 1.3.4 — 21 dicembre 2026
 
@@ -279,6 +299,11 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.3.5 — 24 دجنبر 2026
+
+- قنوات الإيداع: القنوات الأربع التي تذكرها CNDP الآن (البريد الإلكتروني، منصة CNDP FORMS، مكتب الضبط الرقمي، المقر) صارت مدوَّنة في `cndp-submission`. وكإجراء احترازي يُرسَل بريد الإيداع إلى `notification@cndp.ma` وإلى `contact@cndp.ma` في رسالة واحدة، مع عنوان في النسخة للتأكد من أن الرسالة خرجت. ولم يكن عنوان CNDP FORMS يستجيب يوم 24 دجنبر 2026، والمهارة تذكر ذلك.
+- العقوبات: قورنت قائمة المخالفات والعقوبات سطرًا بسطر مع القائمة الرسمية للجنة (15 مخالفة). وأُضيفت التفاصيل الناقصة: مواصلة النشاط بعد سحب الوصل أو الترخيص (المادة 52)، إعادة استعمال معطيات محتفظ بها (المادة 55)، الإهمال وحجز العتاد ومحو المعطيات (المادة 61)، تعريف حالة العود (المادة 65). ويحمل `cndp-code-guard` الآن القائمة كاملة ويعمل دون `cndp-submission`، ويشمل جدول الطلبات المرفوضة (`cndp-user-protector` و`cndp-submission`) أربعة طلبات إضافية. وتذكر رسالة الاستقبال الآن ما هو على المحك.
 
 ### 1.3.4 — 21 دجنبر 2026
 

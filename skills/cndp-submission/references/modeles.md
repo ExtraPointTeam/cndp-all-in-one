@@ -98,19 +98,18 @@ Merci de nous adresser l'accusé de réception et le numéro d'enregistrement pa
 
 ```
 À ENVOYER PAR <qui>, après signature des formulaires. Non envoyé.
-Destinataire : CNDP
-Adresse : <adresse de dépôt vérifiée sur cndp.ma le <date>>
+Destinataires : notification@cndp.ma ; contact@cndp.ma (un seul message adressé aux deux ; adresses à revérifier le jour de l'envoi : `depot-et-suivi.md` §1)
 Expéditeur : <adresse de l'entreprise>
-Copie : <autre adresse de l'entreprise, seulement si nécessaire et autorisée>
+Copie : <adresse de contrôle de l'envoi, choisie par l'utilisateur>
 Pièces jointes (<n> fichiers, <taille> Mo, ~<taille encodée> Mo encodés) :
   - <fichier> (<taille>)
-Après l'envoi : vérifier « Envoyés », puis la boîte de réception pendant dix minutes.
+Après l'envoi : vérifier « Envoyés », puis la boîte de copie et la boîte de réception pendant dix minutes.
 
 Objet : Dépôt (<i>/<N>) — déclarations et demandes d'autorisation de transfert — <raison sociale> (RC <n°>)
 
 Madame, Monsieur,
 
-Conformément à l'article 24 du décret n° 2-09-165, <raison sociale> dépose par voie électronique <les déclarations et demandes listées au bordereau ci-joint>. Ce dossier est transmis en <N> courriels envoyés à la suite ; celui-ci est le <i>/<N> et contient : <liste courte>.
+Conformément à l'article 24 du décret n° 2-09-165, <raison sociale> dépose par voie électronique <les déclarations et demandes listées au bordereau ci-joint>. Ce dossier est transmis en <N> courriels envoyés à la suite ; celui-ci est le <i>/<N> et contient : <liste courte>. Ce message est adressé aussi à contact@cndp.ma, par précaution : il s'agit d'un seul et même dépôt.
 
 <Dans le 1/N seulement :> Nous vous remercions de bien vouloir nous adresser l'accusé de réception du dépôt et son numéro d'enregistrement par retour de courriel.
 

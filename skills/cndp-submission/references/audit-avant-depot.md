@@ -6,7 +6,7 @@
 - [ ] Loi 09-08 et décret 2-09-165 : aucune modification publiée (cndp.ma, sgg.gov.ma). Date du contrôle notée.
 - [ ] Formulaires : mode noté au registre (A, B ou C, `catalogue-cndp.md` §1). En A ou B : fichier venu de cndp.ma, version notée, structure comparée au catalogue. En C : le dossier est un brouillon « NON PRÊT » ; ni signature ni envoi avant d'avoir vérifié le formulaire officiel en vigueur.
 - [ ] Délibérations utilisées (cookies, newsletters, liste des pays à protection suffisante…) : version en vigueur lue.
-- [ ] Voie électronique de dépôt en vigueur (plateforme ou adresse) vérifiée sur cndp.ma.
+- [ ] Canaux de dépôt en vigueur (courriel, plateforme CNDP FORMS, bureau d'ordre digital, siège) relus au jour du dépôt ; chaque adresse vient de cndp.ma ou d'un message écrit de la CNDP gardé au dossier (`depot-et-suivi.md` §1).
 - [ ] Boîte d'envoi : adresse et accès (ou mode de transmission des preuves) notés au suivi.
 
 ## B. Qualification
@@ -49,8 +49,8 @@
 - [ ] Bordereau à jour (liste et comptes exacts).
 - [ ] Courriels préparés : destinataire, objet, corps, pièces, taille encodée sous la limite prudente ; ordre d'envoi ; demande d'accusé de réception et de numéro d'enregistrement.
 - [ ] `check_dossier.py` lancé sur les fichiers définitifs : code de sortie 0 (sortie conservée au journal). Un code 3 se lève par une revue de chaque fichier signalé, inscrite dans `revues_visuelles`.
-- [ ] Domaine d'envoi authentifié (SPF, DKIM, DMARC) si dépôt par courriel ; adresse de réponse surveillée.
-- [ ] Plan B prêt (secrétariat contre reçu, recommandé avec avis de réception) avec le même dossier imprimé ou gravé.
+- [ ] Domaine d'envoi authentifié (SPF, DKIM, DMARC) si dépôt par courriel ; adresse de réponse surveillée ; un seul message adressé à `notification@cndp.ma` et à `contact@cndp.ma`, avec une adresse en copie pour contrôler l'envoi.
+- [ ] Plan B prêt (bureau d'ordre digital, secrétariat contre reçu, recommandé avec avis de réception) avec le même dossier imprimé ou gravé.
 
 ## H. Protection de l'utilisateur (`protection-utilisateur.md`)
 - [ ] Qualité de l'utilisateur et engagements de la Phase 0 notés au registre (D-0) ; accord ou mandat écrit présent si l'utilisateur n'est pas le représentant légal ; délégation (P4) si le signataire ne l'est pas.

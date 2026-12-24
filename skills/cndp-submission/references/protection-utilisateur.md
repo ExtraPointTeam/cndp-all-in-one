@@ -91,6 +91,10 @@ L'agent refuse, cite le risque (article et sanction) et propose la voie licite, 
 | Prendre une décision ayant des effets juridiques sur le seul fondement d'un profil automatisé | art. 11 | intervention humaine et possibilité pour la personne de présenter ses observations |
 | Retarder, filtrer ou ignorer une demande d'accès, de rectification ou d'opposition | art. 53 (20 000 à 200 000 DH par infraction) | répondre dans les délais ; sinon avis motivé et saisine de la CNDP (décret, art. 36) |
 | Rechercher, compiler ou divulguer des données sur une personne précise (salarié, client, voisin) hors d'une finalité déclarée | collecte déloyale (art. 54) ; usage abusif (art. 61) | aucune recherche ; traiter seulement dans le cadre d'un traitement déclaré |
+| Continuer un traitement après le retrait du récépissé ou de l'autorisation, ou ne pas appliquer une décision de la CNDP | art. 52 (10 000 à 100 000 DH) ; art. 63 (3 mois à 1 an et 10 000 à 100 000 DH) | suspendre le traitement, appliquer la décision, écrire à la CNDP pour régulariser |
+| Garder des données au-delà de la durée déclarée, ou les réutiliser à d'autres fins | art. 55 (3 mois à 1 an et 20 000 à 200 000 DH) | purger à l'échéance déclarée ; toute autre finalité passe d'abord par une déclaration ou une autorisation |
+| Négliger la sécurité (accès ouverts, mots de passe en clair, données envoyées sans protection) ou laisser des tiers non habilités accéder aux données, même par négligence | art. 58 ; art. 61 (3 mois à 1 an et 20 000 à 200 000 DH ; saisie du matériel et effacement des données possibles) | mesures des art. 23 et 24 écrites et prouvées ; accès limité au nécessaire ; sous-traitant lié par contrat |
+| Refuser un contrôle de la CNDP, lui cacher ou lui retarder un document | art. 62 (3 à 6 mois et 10 000 à 50 000 DH) | recevoir les contrôleurs, transmettre les documents demandés, noter chaque échange au registre |
 
 ## 5. Validation des faits avant signature
 

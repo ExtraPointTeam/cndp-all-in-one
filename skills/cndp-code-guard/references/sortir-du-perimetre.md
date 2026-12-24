@@ -31,9 +31,21 @@ Le droit applicable est la loi 09-08 et les délibérations de la CNDP. Ne pas t
 
 ## 4. Sanctions à rappeler à l'utilisateur quand il insiste
 
-- Traitement sans déclaration ou sans autorisation : loi, art. 52 (amende de 10 000 à 100 000 DH).
-- Données sensibles sans consentement exprès, données d'infractions : art. 57 (3 mois à 1 an et 50 000 à 300 000 DH).
-- Transfert à l'étranger contraire aux art. 43 et 44 : art. 60 (3 mois à 1 an et 20 000 à 200 000 DH).
-- Personne morale : amendes portées au double, sans préjudice des peines des dirigeants (art. 64).
+Liste officielle de la CNDP (loi 09-08, art. 51 à 65), relue le 24/12/2026. Les peines d'emprisonnement s'appliquent avec l'amende ou l'une des deux seulement. Elles s'ajoutent à la responsabilité civile envers les personnes qui ont subi un dommage. Le texte de chaque article est dans `cndp-submission` (`references/cadre-juridique.md` §9), s'il est installé.
 
-Vérifier ces montants dans `cndp-submission` (`references/cadre-juridique.md` §9) avant de les citer dans un document.
+| Ce que le code ou la demande ferait | Article | Peine |
+|---|---|---|
+| Traiter sans déclaration ni autorisation, ou continuer malgré le retrait du récépissé ou de l'autorisation | 52 | amende de 10 000 à 100 000 DH |
+| Refuser ou ignorer un droit d'accès, de rectification ou d'opposition | 53 | 20 000 à 200 000 DH par infraction |
+| Collecter de façon déloyale ou illicite, ou utiliser les données à d'autres fins que celles déclarées | 54 | 3 mois à 1 an et 20 000 à 200 000 DH |
+| Conserver au-delà de la durée déclarée, ou traiter à d'autres fins des données ainsi conservées | 55 | 3 mois à 1 an et 20 000 à 200 000 DH |
+| Traiter sans le consentement de la personne | 56 | 3 mois à 1 an et 20 000 à 200 000 DH |
+| Traiter des données sensibles sans consentement exprès, ou des données d'infractions, de condamnations ou de mesures de sûreté | 57 | 3 mois à 1 an et 50 000 à 300 000 DH |
+| Ne pas mettre en œuvre les mesures de sécurité des art. 23 et 24 | 58 | 3 mois à 1 an et 20 000 à 200 000 DH |
+| Poursuivre un traitement malgré une opposition légitime, ou prospecter malgré l'opposition (art. 9) ou par voie électronique sans le consentement exigé (art. 10) | 59 | 3 mois à 1 an et 20 000 à 200 000 DH |
+| Transférer à l'étranger en violation des art. 43 et 44 | 60 | 3 mois à 1 an et 20 000 à 200 000 DH |
+| Causer ou faciliter, même par négligence, un usage abusif des données ou leur remise à des tiers non habilités (responsable, sous-traitant, toute personne chargée du traitement du fait de ses fonctions) | 61 | 3 mois à 1 an et 20 000 à 200 000 DH ; saisie du matériel et effacement des données possibles |
+| Entraver un contrôle de la CNDP, refuser ses contrôleurs ou de lui transmettre les documents demandés | 62 | 3 à 6 mois et 10 000 à 50 000 DH |
+| Refuser d'appliquer une décision de la CNDP | 63 | 3 mois à 1 an et 10 000 à 100 000 DH |
+| Faire commettre l'infraction par une personne morale (l'entreprise) | 64 | amendes doublées, sans préjudice des peines des dirigeants auteurs ; confiscation partielle des biens, confiscation de l'art. 89 du code pénal ou fermeture de l'établissement |
+| Récidive : infraction de même nature dans l'année qui suit une condamnation devenue irrévocable | 65 | peines doublées |
