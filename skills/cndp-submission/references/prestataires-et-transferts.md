@@ -12,7 +12,7 @@ Le prestataire reçoit-il ou peut-il voir des données personnelles du traitemen
 ├─ Non, après vérification (souvent : registraire de domaine, polices auto-hébergées, banque de l'entreprise…)
 │    → rien à déposer, rien à joindre. Une ligne au registre suffit.
 ├─ Il achemine seulement un message demandé par la personne, sans recevoir le fichier
-│  (opérateur téléphonique, messagerie utilisée à la main depuis un téléphone)
+│  (opérateur téléphonique). WhatsApp de l'entreprise : dossier à part, voir formulaires-et-pieces.md §2 ter
 │    → opérateur de communication : ni sous-traitant ni F118 ; citer le moyen de contact.
 └─ Oui → il traite pour le compte du responsable (sous-traitant) ou reçoit pour son propre compte (destinataire)
      ├─ Où sont les données (hébergement, sauvegardes, accès du support, sous-traitants ultérieurs) ?

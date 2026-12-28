@@ -6,6 +6,11 @@
 
 ## Version history
 
+### 1.4.0 — 28 December 2026
+
+- `cndp-submission`: e-mail and WhatsApp now have their own filings, generic for the whole business: “Gestion des courriers” (F113 or F214, deliberation D-113-2020) and “Gestion des clients” through WhatsApp (F112). This replaces the earlier reading that treated WhatsApp as a plain telephone operator.
+- New list of the corrections the CNDP asks for in practice: short names, a single purpose per provider, full provider identity, the commitment on legal continuity for transfers.
+
 ### 1.3.7 — 24 December 2026
 
 - Filing channels: shorter wording.
@@ -86,6 +91,11 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.4.0 — 28 décembre 2026
+
+- `cndp-submission` : la messagerie et WhatsApp ont chacune leur dossier, générique pour toute l'activité : « Gestion des courriers » (F113 ou F214, délibération D-113-2020) et « Gestion des clients » par WhatsApp (F112). Cela remplace la lecture qui assimilait WhatsApp à un simple opérateur téléphonique.
+- Nouvelle liste des corrections que la CNDP demande en pratique : noms courts, une seule finalité par prestataire, identité complète du prestataire, engagement sur la continuité juridique pour les transferts.
 
 ### 1.3.7 — 24 décembre 2026
 
@@ -168,6 +178,11 @@
 
 ## Historial de versiones
 
+### 1.4.0 — 28 de diciembre de 2026
+
+- `cndp-submission`: el correo electrónico y WhatsApp tienen cada uno su expediente, genérico para toda la actividad: «Gestion des courriers» (F113 o F214, deliberación D-113-2020) y «Gestion des clients» por WhatsApp (F112). Sustituye la lectura que equiparaba WhatsApp a un simple operador telefónico.
+- Nueva lista de las correcciones que la CNDP pide en la práctica: nombres cortos, una sola finalidad por proveedor, identidad completa del proveedor, compromiso de continuidad jurídica para las transferencias.
+
 ### 1.3.7 — 24 de diciembre de 2026
 
 - Canales de depósito: redacción más breve.
@@ -248,6 +263,11 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.4.0 — 28 dicembre 2026
+
+- `cndp-submission`: la posta elettronica e WhatsApp hanno ciascuno il proprio fascicolo, generico per tutta l'attività: «Gestion des courriers» (F113 o F214, delibera D-113-2020) e «Gestion des clients» tramite WhatsApp (F112). Sostituisce la lettura che equiparava WhatsApp a un semplice operatore telefonico.
+- Nuovo elenco delle correzioni che la CNDP chiede nella pratica: nomi brevi, una sola finalità per fornitore, identità completa del fornitore, impegno sulla continuità giuridica per i trasferimenti.
 
 ### 1.3.7 — 24 dicembre 2026
 
@@ -331,6 +351,11 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.4.0 — 28 دجنبر 2026
+
+- `cndp-submission`: أصبح لكل من البريد الإلكتروني وواتساب ملف خاص به، عام يشمل نشاط المقاولة كله: «Gestion des courriers» (F113 أو F214، المداولة D-113-2020) و«Gestion des clients» عبر واتساب (F112). ويعوض ذلك القراءة السابقة التي كانت تعتبر واتساب مجرد متعهد هاتف.
+- قائمة جديدة بالتصحيحات التي تطلبها اللجنة الوطنية عمليا: تسميات قصيرة، غاية واحدة لكل مزود، هوية كاملة للمزود، والالتزام بالاستمرارية القانونية عند نقل المعطيات.
 
 ### 1.3.7 — 24 دجنبر 2026
 

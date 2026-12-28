@@ -28,6 +28,29 @@ Un traitement par finalité : ne pas mélanger dans un F211 des finalités sans 
 - F214 et F113 : lire la décision visée en entier et vérifier que le traitement la respecte vraiment (durées, consentement, information) avant de signer.
 - Technique de remplissage, rendu et signature : `catalogue-cndp.md` §6.1.
 
+## 2 bis. Ce que la CNDP demande de corriger en pratique (relevé de décembre 2026)
+
+Constat d'usage, pas un texte : le vérifier au jour du dépôt. L'anticiper évite un aller-retour.
+
+- **Dénomination** : un nom court et courant, celui de la finalité (« Prospection commerciale », « Gestion des clients », « Gestion des courriers »), et non le nom d'un écran ou d'un lancement.
+- **Finalité d'un F118** : une seule, simple, par prestataire (« Hébergement et stockage », « Sécurité des sites Web », « Mesure d'audience »), répétée à l'identique dans le formulaire et ses lignes de données.
+- **Identité du prestataire** : remplir commune, activité, code, numéro d'identifiant, représentant légal et contact principal, à partir de registres et de sites officiels ; laisser vide ce qu'aucune source sûre ne donne.
+- **N° de récépissé** du traitement de base, tant qu'il n'est pas reçu : « En cours ».
+- **Adresse IP** : la déclarer si le site ou un prestataire la traite.
+- **Transfert** : joindre l'engagement sur la continuité juridique des mesures de protection (modèle de la CNDP, V3-20220216), un par prestataire, paraphé, cacheté et signé. Il oblige à notifier tout changement sous huit jours ouvrables.
+- **Mention d'information** : partir du modèle de la CNDP.
+
+## 2 ter. Messagerie et WhatsApp : deux dossiers à part
+
+Une entreprise qui a des adresses e-mail ou un numéro WhatsApp reçoit des données qu'elle ne choisit pas : pièces jointes, photos, audio, vidéo. Faire un dossier par finalité, **générique pour toute l'activité** : ne pas le lier à un site ni à un lancement, pour ne pas avoir à le refaire.
+
+| Canal | Finalité | Formulaire | À joindre |
+|---|---|---|---|
+| Adresses e-mail et courrier papier | Gestion des courriers | F113 ou F214 (délibération D-113-2020). F113 si un courrier peut contenir un numéro de CNIE ou une donnée sensible, ce qui est le cas d'une boîte ouverte au public (interprétation) | F118 de l'hébergeur de messagerie s'il est à l'étranger, engagement, mention d'information, pouvoir de signature |
+| WhatsApp de l'entreprise : messages, audio, vidéo | Gestion des clients | F112 | F118 de l'éditeur, engagement, mention d'information, pouvoir de signature |
+
+Avant de remplir, établir : les adresses et les numéros ; l'application (WhatsApp, WhatsApp Business ou API) ; les personnes et les appareils qui y ont accès ; les sauvegardes dans un nuage ; les copies ou redirections vers une autre messagerie (chacune est un destinataire) ; la durée de conservation réelle. Tant que la messagerie n'est pas couverte, un formulaire en ligne qui envoie des e-mails n'ouvre pas.
+
 ## 3. Pièces
 
 Pièces propres à un type de traitement (vidéosurveillance, RH, biométrie, banque, assurance, recherche…) : tableau officiel dans `catalogue-cndp.md` §2. Codes proposés pour les pièces communes (les reprendre dans le bordereau, les noms de fichiers et le suivi) :
