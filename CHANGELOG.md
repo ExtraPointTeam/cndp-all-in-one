@@ -6,6 +6,12 @@
 
 ## Version history
 
+### 1.5.0 — 29 December 2026
+
+- `cndp-submission`: new method to collect exact provider facts from the start (identity sheet, official registries, identifier type per jurisdiction, related companies, refusals and silence), with a model message announcing what will be declared.
+- Writing rules drawn from the CNDP's requests: one commitment per provider, exact head office and storage location, exact identifier type, short purpose, detailed information notice with room for the authorization number.
+- Oral remarks from the CNDP: record them, correct only what is asked, never modify signed files, check each point.
+
 ### 1.4.1 — 29 December 2026
 
 - `cndp-submission`: e-mail and WhatsApp filings now cover what people send on their own initiative: categories declared as not requested, offences excluded (art. 49), ten-year retention for a trader's business correspondence (Commercial Code, art. 26), mail policy recommended.
@@ -97,6 +103,12 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.5.0 — 29 décembre 2026
+
+- `cndp-submission` : nouvelle méthode pour réunir dès le départ les informations exactes des prestataires (fiche d'identité, registres officiels, type d'identifiant selon la juridiction, société liée, refus et silence), avec un modèle de message annonçant ce qui sera déclaré.
+- Règles de rédaction tirées des demandes de la CNDP : un engagement par prestataire, siège et lieu de stockage exacts, type d'identifiant exact, finalité courte, mention d'information détaillée avec la place du numéro d'autorisation.
+- Remarques orales de la CNDP : les consigner, ne corriger que ce qui est demandé, ne jamais modifier les fichiers signés, contrôler chaque point.
 
 ### 1.4.1 — 29 décembre 2026
 
@@ -190,6 +202,12 @@
 
 ## Historial de versiones
 
+### 1.5.0 — 29 de diciembre de 2026
+
+- `cndp-submission`: nuevo método para reunir desde el principio los datos exactos de los proveedores (ficha de identidad, registros oficiales, tipo de identificador según la jurisdicción, sociedad vinculada, negativa y silencio), con un modelo de mensaje que anuncia lo que se declarará.
+- Reglas de redacción extraídas de las peticiones de la CNDP: un compromiso por proveedor, sede y lugar de almacenamiento exactos, tipo de identificador exacto, finalidad breve, nota informativa detallada con espacio para el número de autorización.
+- Observaciones orales de la CNDP: anotarlas, corregir solo lo pedido, no modificar nunca los archivos firmados, comprobar cada punto.
+
 ### 1.4.1 — 29 de diciembre de 2026
 
 - `cndp-submission`: los expedientes de correo electrónico y WhatsApp cubren lo que las personas envían por iniciativa propia: categorías declaradas como no solicitadas, infracciones excluidas (art. 49), diez años para la correspondencia comercial de un comerciante (Código de Comercio, art. 26), política de gestión del correo recomendada.
@@ -281,6 +299,12 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.5.0 — 29 dicembre 2026
+
+- `cndp-submission`: nuovo metodo per raccogliere fin dall'inizio i dati esatti dei fornitori (scheda identificativa, registri ufficiali, tipo di identificativo secondo la giurisdizione, società collegata, rifiuto e silenzio), con un modello di messaggio che annuncia cosa sarà dichiarato.
+- Regole di redazione tratte dalle richieste della CNDP: un impegno per fornitore, sede e luogo di conservazione esatti, tipo di identificativo esatto, finalità breve, informativa dettagliata con lo spazio per il numero di autorizzazione.
+- Osservazioni orali della CNDP: annotarle, correggere solo quanto richiesto, non modificare mai i file firmati, verificare ogni punto.
 
 ### 1.4.1 — 29 dicembre 2026
 
@@ -375,6 +399,12 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.5.0 — 29 دجنبر 2026
+
+- `cndp-submission`: طريقة جديدة لجمع المعلومات الدقيقة عن مقدمي الخدمات منذ البداية (بطاقة التعريف، السجلات الرسمية، نوع المعرّف حسب الولاية القضائية، الشركة المرتبطة، الرفض والصمت)، مع نموذج رسالة تعلن ما سيتم التصريح به.
+- قواعد صياغة مستخلصة من طلبات اللجنة: التزام لكل مقدم خدمة، العنوان الدقيق للمقر ومكان التخزين، نوع المعرّف الدقيق، غاية قصيرة، إشعار إخبار مفصل مع خانة لرقم الإذن.
+- الملاحظات الشفوية للجنة: تدوينها، تصحيح المطلوب فقط، عدم تعديل الملفات الموقعة أبدا، ومراقبة كل نقطة.
 
 ### 1.4.1 — 29 دجنبر 2026
 

@@ -70,6 +70,8 @@ Dossiers parcourus pour les « non envoyés » : `01-Formulaires`, `03-Pieces` e
 ## 5. Demande de complément
 Demander la référence et le formulaire visés ; répondre par la même voie, avec la pièce ou une preuve équivalente (les pièces internes gardées servent à cela) ; garder le nouvel accusé. Ne pas présumer l'effet sur le délai : le noter, retenir par prudence la date la plus tardive et le faire confirmer (interprétation).
 
+**Remarques orales** (téléphone) : les noter mot pour mot au registre, avec la date, puis les traiter comme une demande de rectification. Corriger **seulement** ce qui est demandé ; préparer une nouvelle version dans un nouveau dossier, sans modifier les fichiers déjà signés ou envoyés ; contrôler chaque remarque une à une sur les nouveaux fichiers ; le courriel de réponse liste en une ligne par point ce qui a changé et les limites connues. Vérifier si la même remarque touche d'autres dossiers déjà envoyés et la signaler à l'utilisateur sans les modifier.
+
 ## 6. Refus
 1. Demander la décision écrite et motivée si elle ne l'est pas.
 2. Répondre point par point (recours gracieux) : pièce déjà fournie et son repère au bordereau ; texte applicable (récépissé : loi art. 19 et décret art. 26 ; transferts : loi art. 43-44 et décret art. 48 ; clauses contractuelles admises par l'art. 44, 3°, sans exigence de citer la loi 09-08).

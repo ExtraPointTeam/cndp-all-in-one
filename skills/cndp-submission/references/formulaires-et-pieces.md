@@ -39,6 +39,11 @@ Constat d'usage, pas un texte : le vérifier au jour du dépôt. L'anticiper év
 - **Adresse IP** : la déclarer si le site ou un prestataire la traite.
 - **Transfert** : joindre l'engagement sur la continuité juridique des mesures de protection (modèle de la CNDP, V3-20220216), un par prestataire, paraphé, cacheté et signé. Il oblige à notifier tout changement sous huit jours ouvrables.
 - **Mention d'information** : partir du modèle de la CNDP.
+- **Engagements** : un document par prestataire, **jamais un engagement groupé**. Chacun nomme le prestataire avec son adresse exacte de siège, le lieu de stockage et d'hébergement des données, et l'identifiant avec son type.
+- **Lieu des données** : distinguer le stockage du siège. Écrire « données stockées et hébergées à <ville, pays> » puis, seulement si c'est vrai, « elles peuvent être envoyées au siège à <ville, pays> ou passer par lui ». La même formule partout.
+- **Identifiant** : type exact selon le pays ou l'État du registre, numéro, juridiction ; jamais « Enregistrement » dans « Autre » ; jamais le registre d'un pays autre que celui que la CNDP demande (`identifier-les-prestataires.md` §3).
+- **Finalité du traitement de base** (F211) : la même formule que sa dénomination, sans phrase descriptive.
+- **Mention d'information** : adresse du siège et lieu de stockage détaillés pour chaque destinataire ; pour chacun, « Ce transfert a fait l'objet d'une demande d'autorisation auprès de la CNDP sous le numéro : … » (ou « déclaration ou autorisation » selon le cas), avec la place du numéro ; la publier à jour à réception.
 
 ## 2 ter. Messagerie et WhatsApp : deux dossiers à part
 

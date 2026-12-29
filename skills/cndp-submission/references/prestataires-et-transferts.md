@@ -45,6 +45,8 @@ Demander un écrit **seulement** si :
 
 Méthode, canal, questions fermées, relances, réponses de robots, modèles et transformation de l'échange en pièce : `ecrire-aux-prestataires.md`. Écrire dès la Phase 4. Le dépôt n'attend pas une réponse de confirmation, qui se transmet en complément ; la signature d'un volet attend quand un élément essentiel (entité, pays, garanties) manque.
 
+**Avant de remplir**, établir la fiche d'identité de chaque prestataire : siège exact, lieu de stockage, type et numéro d'identifiant au registre du pays du siège, sources datées (`identifier-les-prestataires.md`).
+
 ## 4. Remplir le F118 d'un grand prestataire
 - Destinataire : entité contractante exacte (celle de l'accord de traitement), adresse, pays ; contact protection des données tel que publié ; représentant légal « non communiqué » si le prestataire ne le donne pas.
 - Données et personnes : ce qui transite réellement (par exemple adresse IP, agent utilisateur, contenu du formulaire en transit) ; nombre estimé.

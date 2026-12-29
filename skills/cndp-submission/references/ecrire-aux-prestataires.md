@@ -136,6 +136,26 @@ Thank you,
 
 Option A seulement si une clause est réellement jointe ; sinon la retirer et renuméroter. La dernière phrase n'est vraie que si le dossier décrit bien le traitement d'après le DPA public et ne présente aucune acceptation qui n'a pas eu lieu.
 
+### 7.5 Notification de ce qui sera déclaré (refus ou silence sur un fait clé)
+
+```
+Subject: CNDP filing (Morocco) — account <id> — information we will declare unless corrected before <date>
+
+Hello,
+
+Our filing with the CNDP, the Moroccan data protection authority (Law No. 09-08), requires for each foreign provider its head office, storage location and official identifier (type, number, register).
+We asked on <dates>. Your answers: <quote or "none">.
+We checked public sources on <date>: <page or register, what it says>.
+We will declare: <entity>, <address>, storage in <place>, <identifier type> <number> (<register>)<, held by <other company>, status <status>>.
+Please reply before <date, time, zone> with: A. "Correct."  B. The correct information.
+If we receive no correction, we will declare the above in good faith, state what we could not verify, and not present your silence as a confirmation. We will forward any later correction to the CNDP.
+
+Thank you,
+<Company>
+```
+
+Joindre les pièces citées. Vérifier l'échéance : réaliste pour le fuseau du prestataire, et fixée par l'utilisateur. Envoi par l'utilisateur ou sur son accord exprès pour ce message.
+
 ### 7.4 Prestataire marocain ou de petite taille (français)
 
 ```

@@ -24,6 +24,8 @@
 - [ ] Même identité du responsable dans tous les formulaires, conforme à l'extrait du RC.
 - [ ] Noms de traitements identiques entre déclarations et F118.
 - [ ] Aucune formulation trompeuse, même par omission (par exemple « chiffré de bout en bout », « hébergé au Maroc », « aucune donnée transférée »).
+- [ ] Fiche d'identité de chaque prestataire complète et sourcée (`identifier-les-prestataires.md`) ; type d'identifiant et juridiction concordent avec le registre et le pays du siège ; aucun « Enregistrement » ; société liée nommée avec son statut.
+- [ ] Un engagement par prestataire, aucun groupé ; adresse du siège et lieu de stockage identiques dans F118, engagement, mention d'information et courriel.
 
 ## D. Information et consentement (ce que montrent les pièces)
 - [ ] Notice publiée : identité du responsable, finalités, destinataires, transferts et pays, durées, droits et comment les exercer, caractère obligatoire ou facultatif et conséquences d'un défaut de réponse ; avertissement en cas de collecte en réseau ouvert (art. 5) ; information des personnes en cas de collecte indirecte ; emplacement prévu pour les références du récépissé (art. 5).
@@ -37,6 +39,7 @@
 - [ ] Toutes les cases obligatoires remplies ou motivées ; aucun texte tronqué ; pages complètes.
 - [ ] F118 : huit mentions de l'art. 46 ; traitement de base référencé ou « dépôt simultané » ; hors liste, section VI remplie et, pour le cas 3, clauses jointes ; preuve du consentement si c'est la base.
 - [ ] Page de signature prête : nom et fonction du représentant légal, date, place du cachet.
+- [ ] Rendu de chaque page regardé : aucune cellule tronquée ; titre PDF renseigné ; pour une version rectifiée, seuls les champs voulus diffèrent de la précédente et les cases sont inchangées.
 - [ ] Boutons Oui / Non enregistrés comme des noms PDF (`catalogue-cndp.md` §6.1) ; après signature, chaque PDF contrôlé (signature valide sur tout le fichier, champs inchangés) et plus jamais modifié.
 
 ## F. Pièces
