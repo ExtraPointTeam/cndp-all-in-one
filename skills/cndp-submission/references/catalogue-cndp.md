@@ -140,6 +140,8 @@ Registre national de la protection des données (RN-PDP, loi, art. 45 à 48) : h
 3. Faire régénérer l'apparence des champs (option d'apparences du script, ou ouverture et enregistrement dans un lecteur), puis **rendre chaque page en image et la regarder** : texte coupé, accents (é, è, ç, à), cases bien cochées, champs vides oubliés. Le rendu à l'écran et à l'impression fait foi, pas la valeur du champ.
 4. Version à signer, rangée dans `01-Formulaires/` : de préférence aplatie (champs figés), pour un affichage identique partout. La version remplie modifiable se garde dans `04-Interne/` (sinon le contrôle automatique la signale comme non envoyée).
 5. Signature : aucun champ de signature dans les formulaires. Signature électronique qualifiée appliquée au document entier par le service de signature (loi 43-20), ou impression, signature manuscrite, cachet et numérisation, selon la voie de dépôt. Toute modification après signature impose de signer à nouveau.
+6. Choix Oui / Non (boutons radio) : la valeur du groupe (`/V`) et l'état de chaque bouton (`/AS`) s'écrivent comme des **noms** PDF (`/Oui`), pas comme du texte. Un formulaire rempli par script avec une valeur en texte s'affiche bien, mais le service de signature peut le refuser. Si un seul fichier du lot refuse la signature, comparer d'abord ces valeurs avec celles d'un fichier accepté, puis refaire le fichier et le comparer champ par champ.
+7. Après signature, contrôler chaque PDF sans l'enregistrer de nouveau : signature valide qui couvre tout le fichier, certificat en cours de validité, champs identiques à la version préparée. Noter l'empreinte ; le fichier signé ne se modifie plus.
 
 ### 6.2 Formulaires en ligne
 - Par défaut, l'agent prépare la fiche (§5) ; la personne saisit et envoie.

@@ -6,6 +6,12 @@
 
 ## Version history
 
+### 1.4.1 — 29 December 2026
+
+- `cndp-submission`: e-mail and WhatsApp filings now cover what people send on their own initiative: categories declared as not requested, offences excluded (art. 49), ten-year retention for a trader's business correspondence (Commercial Code, art. 26), mail policy recommended.
+- F118: “En cours” goes in the column that matches the base filing (receipt or authorization). PDF forms: Yes/No choices must be stored as PDF names, or the signing service may refuse the file; check of the signed files. List the impacts of each possible CNDP answer before it arrives.
+- `cndp-code-guard`: one gate per filing and per purpose, never named after the form number alone.
+
 ### 1.4.0 — 28 December 2026
 
 - `cndp-submission`: e-mail and WhatsApp now have their own filings, generic for the whole business: “Gestion des courriers” (F113 or F214, deliberation D-113-2020) and “Gestion des clients” through WhatsApp (F112). This replaces the earlier reading that treated WhatsApp as a plain telephone operator.
@@ -91,6 +97,12 @@
 # CNDP All-in-One
 
 ## Historique des versions
+
+### 1.4.1 — 29 décembre 2026
+
+- `cndp-submission` : les dossiers messagerie et WhatsApp couvrent ce que les personnes envoient d'elles-mêmes : catégories déclarées comme non demandées, infractions exclues (art. 49), dix ans pour la correspondance commerciale d'un commerçant (Code de commerce, art. 26), politique de gestion des courriers recommandée.
+- F118 : « En cours » va dans la colonne qui correspond à la formalité de base (récépissé ou autorisation). Formulaires PDF : les choix Oui / Non s'enregistrent comme des noms PDF, sinon le service de signature peut refuser le fichier ; contrôle des fichiers signés. Impacts de chaque réponse possible de la CNDP listés avant sa réception.
+- `cndp-code-guard` : une porte par formalité et par finalité, jamais nommée d'après le seul numéro du formulaire.
 
 ### 1.4.0 — 28 décembre 2026
 
@@ -178,6 +190,12 @@
 
 ## Historial de versiones
 
+### 1.4.1 — 29 de diciembre de 2026
+
+- `cndp-submission`: los expedientes de correo electrónico y WhatsApp cubren lo que las personas envían por iniciativa propia: categorías declaradas como no solicitadas, infracciones excluidas (art. 49), diez años para la correspondencia comercial de un comerciante (Código de Comercio, art. 26), política de gestión del correo recomendada.
+- F118: «En cours» va en la columna que corresponde al trámite de base (recibo o autorización). Formularios PDF: las opciones Sí / No se guardan como nombres PDF; de lo contrario, el servicio de firma puede rechazar el archivo; control de los archivos firmados. Impactos de cada respuesta posible de la CNDP enumerados antes de recibirla.
+- `cndp-code-guard`: una puerta por trámite y por finalidad, nunca nombrada solo por el número del formulario.
+
 ### 1.4.0 — 28 de diciembre de 2026
 
 - `cndp-submission`: el correo electrónico y WhatsApp tienen cada uno su expediente, genérico para toda la actividad: «Gestion des courriers» (F113 o F214, deliberación D-113-2020) y «Gestion des clients» por WhatsApp (F112). Sustituye la lectura que equiparaba WhatsApp a un simple operador telefónico.
@@ -263,6 +281,12 @@
 # CNDP All-in-One
 
 ## Cronologia delle versioni
+
+### 1.4.1 — 29 dicembre 2026
+
+- `cndp-submission`: i fascicoli per posta elettronica e WhatsApp coprono ciò che le persone inviano di propria iniziativa: categorie dichiarate come non richieste, reati esclusi (art. 49), dieci anni per la corrispondenza commerciale di un commerciante (Codice di commercio, art. 26), politica di gestione della corrispondenza raccomandata.
+- F118: «En cours» va nella colonna che corrisponde alla pratica di base (ricevuta o autorizzazione). Moduli PDF: le scelte Sì / No vanno salvate come nomi PDF, altrimenti il servizio di firma può rifiutare il file; controllo dei file firmati. Impatti di ogni possibile risposta della CNDP elencati prima di riceverla.
+- `cndp-code-guard`: una porta per pratica e per finalità, mai denominata solo con il numero del modulo.
 
 ### 1.4.0 — 28 dicembre 2026
 
@@ -351,6 +375,12 @@
 # CNDP All-in-One
 
 ## سجل الإصدارات
+
+### 1.4.1 — 29 دجنبر 2026
+
+- `cndp-submission`: أصبح ملفا البريد الإلكتروني وواتساب يشملان ما يرسله الأشخاص من تلقاء أنفسهم: فئات مصرَّح بها على أنها غير مطلوبة، واستبعاد المخالفات (المادة 49)، وعشر سنوات للمراسلات التجارية للتاجر (مدونة التجارة، المادة 26)، مع التوصية بسياسة لتدبير المراسلات.
+- F118: توضع عبارة «En cours» في العمود المطابق للإجراء الأصلي (وصل أو إذن). استمارات PDF: تُحفَظ اختيارات نعم / لا كأسماء PDF، وإلا فقد ترفض خدمة التوقيع الملف؛ ومراقبة الملفات الموقعة. وتُحصر آثار كل جواب محتمل من CNDP قبل التوصل به.
+- `cndp-code-guard`: بوابة لكل إجراء ولكل غاية، ولا تُسمى أبدًا برقم الاستمارة وحده.
 
 ### 1.4.0 — 28 دجنبر 2026
 

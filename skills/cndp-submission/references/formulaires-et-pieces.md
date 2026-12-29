@@ -35,7 +35,7 @@ Constat d'usage, pas un texte : le vérifier au jour du dépôt. L'anticiper év
 - **Dénomination** : un nom court et courant, celui de la finalité (« Prospection commerciale », « Gestion des clients », « Gestion des courriers »), et non le nom d'un écran ou d'un lancement.
 - **Finalité d'un F118** : une seule, simple, par prestataire (« Hébergement et stockage », « Sécurité des sites Web », « Mesure d'audience »), répétée à l'identique dans le formulaire et ses lignes de données.
 - **Identité du prestataire** : remplir commune, activité, code, numéro d'identifiant, représentant légal et contact principal, à partir de registres et de sites officiels ; laisser vide ce qu'aucune source sûre ne donne.
-- **N° de récépissé** du traitement de base, tant qu'il n'est pas reçu : « En cours ».
+- **N° du traitement de base**, tant qu'il n'est pas reçu : « En cours », dans la bonne colonne du F118. « N° Récépissé » répond à une déclaration (F211, F214) ; « N° Autorisation », à une demande d'autorisation (F112, F113).
 - **Adresse IP** : la déclarer si le site ou un prestataire la traite.
 - **Transfert** : joindre l'engagement sur la continuité juridique des mesures de protection (modèle de la CNDP, V3-20220216), un par prestataire, paraphé, cacheté et signé. Il oblige à notifier tout changement sous huit jours ouvrables.
 - **Mention d'information** : partir du modèle de la CNDP.
@@ -50,6 +50,14 @@ Une entreprise qui a des adresses e-mail ou un numéro WhatsApp reçoit des donn
 | WhatsApp de l'entreprise : messages, audio, vidéo | Gestion des clients | F112 | F118 de l'éditeur, engagement, mention d'information, pouvoir de signature |
 
 Avant de remplir, établir : les adresses et les numéros ; l'application (WhatsApp, WhatsApp Business ou API) ; les personnes et les appareils qui y ont accès ; les sauvegardes dans un nuage ; les copies ou redirections vers une autre messagerie (chacune est un destinataire) ; la durée de conservation réelle. Tant que la messagerie n'est pas couverte, un formulaire en ligne qui envoie des e-mails n'ouvre pas.
+**Ce que les personnes envoient d'elles-mêmes.** Le contenu reçu ne se choisit pas : le déclarer franchement évite un dossier faux.
+- Catégories : cocher celles qui peuvent arriver (identité, copie de pièce d'identité, numéro de CNIE, coordonnées, date de naissance, données sensibles), en écrivant qu'elles **ne sont pas demandées** et que la personne les envoie librement. Personnes concernées : clients, prospects, fournisseurs et tout expéditeur.
+- Infractions, condamnations et mesures de sûreté : ne pas les déclarer pour une entreprise hors des catégories de l'art. 49 ; les supprimer à la lecture. Même règle pour un numéro de carte bancaire et pour la donnée sensible d'un tiers qui n'a pas donné son accord.
+- Données sensibles : consentement exprès (loi, art. 21) ; la mention dit ce que la personne accepte en les envoyant. Position I, à inscrire dans `00-RISQUES.md`.
+- Durée : pour un commerçant, dix ans à compter de leur date pour les correspondances reçues et les copies des correspondances envoyées (Code de commerce, loi 15-95, art. 26, version consolidée du 19/12/2019 lue le 29/12/2026 : à relire au jour du dépôt). Une donnée sensible se garde le temps utile seulement. La CNDP peut retenir moins : appliquer alors sa durée partout.
+- Mention, réponses types et site : « Merci de ne pas nous envoyer de données sensibles », ni numéro de carte, mot de passe ou donnée d'une autre personne sans son accord.
+- Politique de gestion des courriers : la délibération D-113-2020 la recommande sans l'imposer ; la joindre renforce le dossier, si l'entreprise l'applique vraiment.
+- WhatsApp : pas d'usage avec les clients avant l'autorisation. Déclarer l'offre réellement utilisée ; passer de l'application à l'API demande de mettre à jour le F118.
 
 ## 3. Pièces
 

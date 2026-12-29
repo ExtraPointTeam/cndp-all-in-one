@@ -76,6 +76,7 @@ Demander la référence et le formulaire visés ; répondre par la même voie, a
 3. Recours pour excès de pouvoir si le refus tient malgré un dossier suffisant ou repose sur une erreur de droit : délais et règles dans `cadre-juridique.md` §10 (60 jours ; recours gracieux ; tribunal administratif ; sans taxe ; sursis possible). Noter la date de notification dès réception.
 
 ## 7. Après récépissé ou autorisation
+- **Avant la réponse**, écrire au registre les impacts de chaque issue, sans rien mettre en œuvre : accord ; accord avec une autre durée ou une réserve ; complément ; refus. Pour chacune : mentions, sites, modèles d'e-mails, code, prestataires. À la réponse, l'utilisateur choisit ce qui est appliqué.
 - Reporter les références sur les formulaires de collecte, la notice, la politique cookies et le bandeau (art. 5 et 19), avant l'ouverture.
 - Ouvrir le traitement seulement alors ; dater l'ouverture au suivi.
 - Changements : nouvelle demande ou déclaration modificative sans délai (loi, art. 15 ; décret, art. 27), en visant le récépissé initial et avant d'activer le changement ; F118 : huit jours ouvrables (décret, art. 49). Nouveau prestataire étranger = nouveau F118 avant tout transfert.

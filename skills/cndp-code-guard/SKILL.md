@@ -69,6 +69,7 @@ Règles de cette réponse :
 - Un drapeau de configuration, **désactivé par défaut** dans chaque environnement réel ; aucune donnée réelle ne passe par le code tant qu'il est désactivé.
 - Les appels au service tiers ne partent pas quand le drapeau est faux (pas de script chargé, pas de clé configurée, adresse vide).
 - En production, l'application refuse de démarrer si le drapeau est vrai sans la référence du récépissé ou de l'autorisation dans la configuration. Cette référence est saisie par l'opérateur, jamais par l'agent, et il la compare au document de la CNDP : qu'elle soit remplie ne prouve ni son authenticité ni sa portée.
+- Une porte par formalité **et par finalité** : deux F112 (vérification d'identité et messagerie des clients, par exemple) sont deux portes. Ne pas nommer une porte d'après le seul numéro du formulaire : la référence d'une autorisation, saisie sur la mauvaise porte, ouvrirait une fonction qui n'est pas autorisée.
 - Une simulation (faux prestataire, données fictives) n'existe qu'en développement et en intégration continue.
 - L'ouverture est un acte de l'opérateur : l'agent prépare la procédure, il ne bascule pas le drapeau.
 

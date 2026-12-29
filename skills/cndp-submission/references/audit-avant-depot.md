@@ -37,6 +37,7 @@
 - [ ] Toutes les cases obligatoires remplies ou motivées ; aucun texte tronqué ; pages complètes.
 - [ ] F118 : huit mentions de l'art. 46 ; traitement de base référencé ou « dépôt simultané » ; hors liste, section VI remplie et, pour le cas 3, clauses jointes ; preuve du consentement si c'est la base.
 - [ ] Page de signature prête : nom et fonction du représentant légal, date, place du cachet.
+- [ ] Boutons Oui / Non enregistrés comme des noms PDF (`catalogue-cndp.md` §6.1) ; après signature, chaque PDF contrôlé (signature valide sur tout le fichier, champs inchangés) et plus jamais modifié.
 
 ## F. Pièces
 - [ ] Chaque pièce citée existe, s'ouvre, est la bonne version (date, site en ligne au moment de la capture).
